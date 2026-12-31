@@ -25,3 +25,10 @@ dist/
 /pitwall/pemasangan/bahan/
 /pitwall/pemasangan/hasil/
 /pitwall/rilis/
+
+# Catatan kerja dan alat bantu, hanya di laptop
+/catatan-kerja/
+.claude/
+.impeccable/
+CLAUDE.md
+AGENTS.md
