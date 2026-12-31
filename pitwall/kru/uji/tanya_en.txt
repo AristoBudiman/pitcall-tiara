@@ -1,0 +1,205 @@
+gap_depan | What's the gap ahead?
+gap_depan | gap to the car in front
+gap_depan | how far is the car ahead
+gap_depan | how far ahead is he
+gap_depan | distance to the guy in front
+gap_depan | gap front
+gap_depan | how many seconds to the car in front
+gap_belakang | gap behind
+gap_belakang | how close is the car behind
+gap_belakang | how far back is the car behind me
+gap_belakang | is the guy behind close
+gap_belakang | what's the gap to the car behind
+gap_belakang | who's behind and how far
+gap_dua | what are the gaps
+gap_dua | gaps please
+gap_dua | give me the gap
+gap_dua | gap ahead and behind
+gap_nama:NORRIS | gap to Norris
+gap_nama:NORRIS | how far away is Norris
+gap_nama:LECLERC | what's the gap to Leclerc
+gap_nama:LECLERC | how far is Le Clerc
+gap_nama:HADJAR | gap to Hajar
+gap_pemimpin | gap to the leader
+gap_pemimpin | how far off the lead are we
+gap_pemimpin | what's the gap to P1
+posisi | what position am I in
+posisi | where am I
+posisi | what's my position
+posisi | what P are we
+posisi | position
+posisi | where are we running
+posisi_nama:VERSTAPPEN | where is Verstappen
+posisi_nama:HAMILTON | what position is Hamilton in
+posisi_nama:TSUNODA | where's Sunoda
+posisi_nama:HADJAR | what P is Hadjar
+teman | where's my teammate
+teman | how is my team mate doing
+teman | gap to my teammate
+teman | what position is the other car in our team
+ban | how are the tyres
+ban | how are my tires
+ban | tyre wear
+ban | what's the wear like
+ban | how old are these tyres
+ban | are the tyres okay
+ban | tyre temps
+ban | how much life is left in the tyres
+ban | how many laps can these tyres do
+ban | are my tyres gone
+ban | tyre status
+ban | how's the rubber
+ban_lawan:depan | what tyres is the car ahead on
+ban_lawan:depan | what's he on in front
+ban_lawan:belakang | what tyre is the car behind on
+ban_lawan:belakang | which compound is the guy behind on
+ban_lawan:NORRIS | what tyres is Norris on
+ban_lawan:RUSSELL | how old are Russell's tyres
+pit | when do we box
+pit | when are we pitting
+pit | box this lap?
+pit | what lap do we pit
+pit | when's the pit window
+pit | what's the plan
+pit | what's the strategy
+pit | do I need to box
+pit | should I pit now
+pit | when is my stop
+pit | are we still on plan A
+pit | how long until the stop
+ban_ganti | what tyres next
+ban_ganti | what are we going onto
+ban_ganti | which compound at the stop
+ban_ganti | what tyre are we fitting
+ban_ganti | what's the next tyre
+hujan | is it going to rain
+hujan | when does the rain come
+hujan | any rain
+hujan | how's the weather
+hujan | weather update
+hujan | how long until the rain
+hujan | forecast
+hujan | is rain coming
+bbm | how's the fuel
+bbm | fuel status
+bbm | do we have enough fuel
+bbm | are we good on fuel
+bbm | fuel to the end?
+bbm | do I need to lift and coast
+bbm | how much fuel left
+ers | battery level
+ers | how's the battery
+ers | how much ERS do I have
+ers | what's my charge
+ers | is the battery full
+drs | do I have DRS
+drs | is DRS enabled
+drs | am I in DRS range
+drs | DRS available?
+rusak | any damage
+rusak | how's the car
+rusak | is my front wing okay
+rusak | is the wing broken
+rusak | how bad is the damage
+rusak | damage report
+rusak | is the floor damaged
+penalti | do I have a penalty
+penalti | any penalties
+penalti | how many warnings do I have
+penalti | track limits status
+penalti | how many seconds is my penalty
+lap | how many laps left
+lap | laps remaining
+lap | what lap are we on
+lap | how many laps to go
+lap | is this the last lap
+lap | how long left in the race
+laju | what was my last lap
+laju | how was that lap
+laju | how's my pace
+laju | last lap time
+laju | what's my delta
+laju | am I faster than before
+lap_terbaik | what's my best lap
+lap_terbaik | who has fastest lap
+lap_terbaik | what's the fastest lap
+lap_terbaik | personal best
+sc | is the safety car still out
+sc | when does the safety car come in
+sc | is it a VSC
+sc | safety car status
+sc | is there a safety car
+bendera | what's the flag
+- | why the yellow flag
+bendera | where is the yellow
+bendera | are we green
+lawan | who's closest
+lawan | who's my nearest rival
+lawan | who is the closest car
+lawan | who am I fighting
+siapa:depan | who's ahead
+siapa:depan | who is in front of me
+siapa:belakang | who's behind me
+siapa:belakang | who is that behind
+siapa:pemimpin | who's leading
+siapa:pemimpin | who is P1
+siapa:3 | who's in P3
+klasemen | top five
+klasemen | who's in the top 5
+klasemen | give me the standings
+klasemen | running order please
+pit_lawan:depan | has the car ahead pitted
+pit_lawan:NORRIS | has Norris stopped yet
+pit_lawan:LECLERC | when is Leclerc pitting
+tikungan | where am I losing time
+tikungan | which corner am I slow in
+tikungan | worst corner
+rem | brake temps
+rem | how are the brakes
+suhu_trek | track temperature
+suhu_trek | how hot is the track
+ringkasan | summary
+ringkasan | give me a summary
+ringkasan | what's the situation
+ringkasan | give me an update
+ulangi | say again
+ulangi | repeat that
+ulangi | can you repeat
+ulangi | what did you say
+diam | be quiet
+diam | leave me alone
+diam | stop talking
+diam | radio silence
+diam | shut up
+bicara | you can talk again
+bicara | talk to me again
+bicara | resume radio
+copy | copy
+copy | thanks
+copy | okay understood
+- | how much does Hamilton earn
+- | why do the rears wear faster than the fronts
+- | how do I trail brake properly
+- | where's the next race
+- | who won the championship last year
+- | what's a good wing setup
+- | what tyre pressure should I run
+- | turn on the lights
+- | tell me a joke
+- | what is Norris thinking
+- | where should I overtake
+- | why is Verstappen faster
+- | gap to Schumacher
+- | what's the top speed of this car
+- | what time is it
+- | what's for dinner
+- | which team is the best
+- | do you think I can win
+- | order me a pizza
+- | how much does a tyre cost
+- | who made this game
+- | who is the car ahead going to overtake
+- | what's that thing called
+- | how long is this circuit
+- | can we use team orders
+- | what's the driver behind's favourite food

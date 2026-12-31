@@ -1,0 +1,17 @@
+[
+  {"id": "balapan", "ikon": "flag", "tombol": [
+    ["bisu", "volume-x"], ["strategi", "lightbulb"], ["cuaca", "cloud-rain"], ["gap", "arrow-left-right"], ["gulir-naik", "arrow-up"],
+    ["ban", "circle-dot"], ["mobil", "wrench"], ["energi", "battery-charging"], ["klasemen", "list-ordered"], ["gulir-turun", "arrow-down"],
+    ["ringkasan", "scroll-text"], ["ulangi-ucapan", "rotate-ccw"], ["tanya-strategi", "message-circle-question"], ["kejadian", "flag-triangle-right"], ["beranda", "house"]
+  ]},
+  {"id": "lintasan", "ikon": "monitor", "tombol": [
+    ["panggung-otomatis", "sparkles"], ["panggung-lintasan", "route"], ["panggung-mobil", "car-front"], ["spion", "rectangle-horizontal"], ["strip", "activity"],
+    ["kamera-sutradara", "clapperboard"], ["kamera-semua", "expand"], ["kamera-mobilku", "camera"], ["kamera-duel", "swords"], ["kamera-atas", "drone"],
+    ["lintasan", "map"], ["tampilkan", "app-window"], ["layar-penuh", "fullscreen"], ["hemat", "leaf"], ["beranda", "house"]
+  ]},
+  {"id": "latihan", "ikon": "chart-line", "tombol": [
+    ["analisis", "chart-line"], ["pelatih", "graduation-cap"], ["mengemudi", "life-buoy"], ["ban", "circle-dot"], ["gulir-naik", "arrow-up"],
+    ["semua-fitur", "layout-grid"], ["radio", "headphones"], ["lebarkan", "maximize-2"], ["cerewet", "messages-square"], ["gulir-turun", "arrow-down"],
+    ["pengaturan", "settings"], ["kejadian", "flag-triangle-right"], ["ringkasan", "scroll-text"], ["ulangi-ucapan", "rotate-ccw"], ["beranda", "house"]
+  ]}
+]

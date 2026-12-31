@@ -1,0 +1,17 @@
+{"deckit": "tab", "page": {"name": "Tampilan", "icon": "monitor", "columns": 5, "buttons": [
+  {"label": "Otomatis", "icon": "sparkles", "action": {"type": "hotkey", "keys": "ctrl+f13"}},
+  {"label": "Lintasan 3D", "icon": "route", "action": {"type": "hotkey", "keys": "ctrl+f14"}},
+  {"label": "Mobil besar", "icon": "car-front", "action": {"type": "hotkey", "keys": "ctrl+f15"}},
+  {"label": "Spion", "icon": "rectangle-horizontal", "action": {"type": "hotkey", "keys": "ctrl+f21"}},
+  {"label": "Grafik", "icon": "activity", "action": {"type": "hotkey", "keys": "ctrl+f22"}},
+  {"label": "Sutradara", "icon": "clapperboard", "action": {"type": "hotkey", "keys": "ctrl+f16"}},
+  {"label": "Seluruh trek", "icon": "expand", "action": {"type": "hotkey", "keys": "ctrl+f17"}},
+  {"label": "Ikuti aku", "icon": "camera", "action": {"type": "hotkey", "keys": "ctrl+f18"}},
+  {"label": "Duel", "icon": "swords", "action": {"type": "hotkey", "keys": "ctrl+f19"}},
+  {"label": "Dari atas", "icon": "drone", "action": {"type": "hotkey", "keys": "ctrl+f20"}},
+  {"label": "Peta", "icon": "map", "action": {"type": "hotkey", "keys": "f17"}},
+  {"label": "Jendela", "icon": "app-window", "action": {"type": "hotkey", "keys": "ctrl+shift+f24"}},
+  {"label": "Penuh", "icon": "fullscreen", "action": {"type": "hotkey", "keys": "ctrl+shift+f23"}},
+  {"label": "Hemat", "icon": "leaf", "action": {"type": "hotkey", "keys": "ctrl+f24"}},
+  {"label": "Utama", "icon": "house", "action": {"type": "hotkey", "keys": "ctrl+shift+f18"}}
+]}}

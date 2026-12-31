@@ -1,0 +1,40 @@
+- | how hot are Hamilton's tyres
+- | what's the fastest tyre here
+- | whose tyres are the most worn
+- | what's Norris's battery
+- | gap between Norris and Leclerc
+- | who has a penalty
+pit_tercepat | what was the fastest pit stop
+- | who hasn't pitted yet
+- | what's Norris's best lap
+- | what was Verstappen's last lap
+- | which front wing angle should I use
+- | what's my brake bias
+- | when is DRS enabled after the safety car
+- | who's behind Norris
+- | who's ahead of Hamilton
+- | where did I start
+ban_lawan:NORRIS | how many laps has Norris done on that tyre
+pit_keluar | where do I come out if I pit now
+- | how long is a pit stop
+- | who went off track
+- | how many cars are still running
+- | who crashed
+- | how many sets of tyres do I have
+- | what's the weather in London
+- | is the gearbox okay
+- | is the engine okay
+- | engine temperature
+- | what's turn four called
+- | is the next corner left or right
+- | is Norris damaged
+- | how big is Leclerc's penalty
+- | who's fastest in sector two
+- | is the gap to Norris going up or down
+- | how many points do I have
+- | what's the lap record here
+- | should I let him by
+- | do I have to give the position back
+- | can Leclerc catch me
+- | is my teammate on fuel saving
+- | how many stops is Hamilton doing

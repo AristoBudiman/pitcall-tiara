@@ -1,0 +1,108 @@
+# Kumpulan kedua, ditulis setelah aturannya jadi dan tidak dipakai untuk menyetelnya. Angkanya dilaporkan apa adanya di LAPORAN.
+gap_depan | berapa sih gap ke mobil di depanku
+gap_depan | yang di depan jaraknya berapa detik
+gap_depan | bro gap depan sekarang
+gap_depan | jarak depan tolong
+gap_depan | aku ketinggalan berapa dari mobil depan
+gap_belakang | dia di belakang seberapa dekat
+gap_belakang | belakang aman nggak jaraknya
+gap_belakang | gap ke belakang masih jauh?
+gap_belakang | yang belakang berapa detik
+gap_dua | kasih gap
+gap_dua | info gap depan dan belakang
+gap_nama:PIASTRI | gap ke Piastri
+gap_nama:RUSSELL | berapa detik ke Rasel
+gap_nama:VERSTAPPEN | jarak Ferstapen dari aku berapa
+gap_pemimpin | berapa detik ke pemimpin balapan
+posisi | kita P berapa nih
+posisi | sekarang aku urutan ke berapa
+posisi | posisiku sekarang
+posisi_nama:ALONSO | Alonso P berapa
+posisi_nama:SAINZ | Sains di posisi mana
+teman | teman setimku di mana
+teman | rekan tim posisinya gimana
+ban | ban aku aman?
+ban | wear ban berapa persen sekarang
+ban | ban ini udah berapa lap
+ban | kondisi ban kiri depan gimana
+ban | masih bisa berapa lap ban ini
+ban | ban kepanasan nggak
+ban_lawan:depan | dia di depan pakai ban apa
+ban_lawan:belakang | kompon mobil di belakang apa
+ban_lawan:PIASTRI | Piastri lagi pakai kompon apa
+pit | kapan kita box
+pit | jadwal pit lap berapa
+pit | jadi box lap ini nggak
+pit | rencananya masih sama
+pit | aku harus masuk sekarang?
+pit | strategi kita gimana
+ban_ganti | abis pit pakai ban apa
+ban_ganti | kita ganti ke kompon apa nanti
+ban_ganti | perlu inters nggak
+hujan | hujannya kapan dateng
+hujan | cuaca ke depan gimana
+hujan | peluang hujan berapa
+hujan | bakal basah nggak nih
+bbm | fuel aku gimana
+bbm | bensin kita kurang berapa
+bbm | bensinnya cukup kan
+ers | baterai aku tinggal berapa
+ers | ers masih banyak nggak
+drs | bisa buka DRS sekarang
+drs | DRS nyala nggak
+rusak | sayap depanku masih utuh nggak
+rusak | mobilku ada yang rusak
+rusak | floor kena nggak
+penalti | aku dapat penalti berapa detik
+penalti | udah berapa kali track limit
+lap | tinggal berapa putaran
+lap | sekarang lap ke berapa
+lap | masih lama nggak finisnya
+laju | lap barusan berapa detik
+laju | pace kita dibanding best gimana
+laju | delta ku sekarang
+lap_terbaik | lap terbaik aku tadi berapa
+lap_terbaik | fastest lap punya siapa
+sc | safety car udah masuk belum
+sc | masih VSC?
+bendera | bendera kuning masih ada
+bendera:biru | ada blue flag
+lawan | siapa yang paling deket sama aku
+siapa:depan | yang di depanku siapa
+siapa:belakang | mobil belakang itu siapa
+siapa:pemimpin | siapa yang P1 sekarang
+siapa:5 | P5 siapa
+klasemen | top 10 dong
+klasemen | urutan balapan sekarang
+pit_lawan:belakang | yang belakang udah masuk pit belum
+pit_lawan:HAMILTON | Hamilton udah box
+tikungan | paling lambat di tikungan berapa
+rem | rem aku panas nggak
+suhu_trek | suhu lintasan sekarang
+ringkasan | update dong
+ringkasan | gimana situasi balapan
+ulangi | nggak kedengeran ulangi
+ulangi | apa tadi
+diam | udah diem dulu
+bicara | oke boleh bicara lagi
+copy | siap makasih
+- | kenapa gap makin jauh
+- | berapa lap yang bagus buat undercut Norris
+- | mobil depan rusak nggak
+- | baterai mobil depan berapa
+- | siapa yang bakal menang
+- | ban soft bagus nggak buat kualifikasi
+- | kapan Norris ganti pacar
+- | cariin lagu dong
+- | berapa tinggi badan Verstappen
+- | kamu siapa
+- | nama kamu siapa
+- | berapa jumlah penonton
+- | tikungan ini harus gigi berapa
+- | gimana rasanya menang
+- | mesinnya bunyi aneh kenapa
+- | setirku getar
+- | kapan balapan berikutnya
+- | gap ke Alesi berapa
+- | anginnya kencang nggak
+- | bensin mobil depan cukup nggak

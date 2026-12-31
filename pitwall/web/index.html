@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="theme-color" content="#12161c" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PitCall</title>
+    <link rel="icon" type="image/svg+xml" href="./ikon.svg">
+  </head>
+  <body>
+    <div id="root"><p id="awal" style="position:fixed;inset:0;display:grid;place-content:center;margin:0;background:#12161c;color:#f1f4f5;font:600 18px system-ui,sans-serif;text-align:center"><svg viewBox="13 7 76 87" width="56" height="64" fill="none" stroke-width="16" aria-hidden="true" style="margin:0 auto 18px"><path d="M21 94V32a17 17 0 0 1 17-17h22a21 21 0 0 1 0 42" stroke="#f2efe6"/><path d="M60 57H57a14 14 0 0 0-14 14V94" stroke="#ff7a3c"/></svg><span>Membuka garasi</span></p></div>
+    <script>
+      // berkas utama gagal dimuat: beri tahu dan tawarkan memuat ulang, jangan tinggalkan layar kosong
+      (function () {
+        function gagal() { var a = document.getElementById("awal"); if (!a) return; a.innerHTML = 'PitCall tidak bisa dibuka. Sebagian berkasnya gagal dimuat.<br><button style="margin:16px auto;padding:10px 18px;font:inherit;cursor:pointer">Coba lagi</button>'; a.querySelector("button").onclick = function () { location.reload(); }; }
+        addEventListener("error", function (e) { if (e.target && e.target.tagName === "SCRIPT") gagal(); }, true);
+        addEventListener("vite:preloadError", gagal); addEventListener("unhandledrejection", gagal);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

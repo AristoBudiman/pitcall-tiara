@@ -1,0 +1,27 @@
+@font-face { font-family: Barlow; font-weight: 600; src: url(barlow-600.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 500; src: url(barlow-500.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Padat"; font-weight: 700; src: url(barlow-padat-700.woff2) format("woff2"); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { background: #12161c url(garasi.jpg) 50% 50% / cover no-repeat; color: #f1f4f5; font: 500 17px/1.4 Barlow, "Segoe UI", sans-serif; overflow: hidden; user-select: none; }
+/* lampu garasi menyala pelan sejalan dengan langkahnya */
+body::after { content: ""; position: fixed; inset: 0; background: #0c0f13; opacity: calc(.82 - var(--maju, 0) * .72); transition: opacity 1.1s cubic-bezier(.2, .7, .2, 1); }
+body::before { content: ""; position: fixed; inset: 0; background: linear-gradient(90deg, #12161c 0, rgba(18, 22, 28, .9) 34%, rgba(18, 22, 28, 0) 74%); z-index: 1; }
+main { position: fixed; z-index: 2; left: clamp(32px, 6vw, 96px); bottom: clamp(36px, 9vh, 96px); width: min(560px, calc(100vw - 64px)); }
+#logo { display: block; height: 84px; margin: 0 0 20px; fill: none; stroke-width: 16; } .lintasan { stroke: #f2efe6; }
+/* jalur pit digambar sekali, dari lintasan masuk ke pit */
+.jalur-pit { stroke: #ff7a3c; stroke-dasharray: 100 200; animation: masuk-pit .75s .25s cubic-bezier(.3, .1, .2, 1) backwards; } @keyframes masuk-pit { from { stroke-dashoffset: 100; } }
+h1 { font: 700 clamp(46px, 7.4vh, 74px)/1 "Barlow Padat", Barlow, sans-serif; letter-spacing: -.01em; }
+#kini { font-size: 22px; font-weight: 600; margin: 14px 0 22px; }
+ol { list-style: none; padding: 0; display: grid; gap: 9px; }
+li { display: grid; grid-template-columns: 26px 1fr; align-items: baseline; color: #8f9ca6; }
+li svg { width: 16px; height: 16px; align-self: center; }
+li[data-k="ok"] { color: #dbe2e6; } li[data-k="ok"] svg { color: #6fd08c; }
+li[data-k="jalan"] { color: #f1f4f5; font-weight: 600; } li[data-k="jalan"] svg { color: #ff7a3c; animation: putar 1s linear infinite; }
+li[data-k="awas"] { color: #f3c04d; } li[data-k="gagal"] { color: #ff9c87; font-weight: 600; }
+@keyframes putar { to { transform: rotate(360deg); } }
+#galat { margin-top: 24px; } #galat p { max-width: 52ch; color: #ffb3a4; font-size: 19px; overflow-wrap: anywhere; user-select: text; }
+#galat div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+button { min-height: 44px; padding: 0 20px 1px; border: 0; background: #2a333d; color: #f1f4f5; font: 600 17px/1 Barlow, sans-serif; cursor: pointer; }
+button:first-child { background: #ff7a3c; color: #14181d; } button:hover { filter: brightness(1.12); } button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { li svg, .jalur-pit { animation: none !important; } body::after { transition: none; } }

@@ -1,0 +1,41 @@
+# Kalimat yang menyebut kata pokok tetapi maksudnya lain, atau menanyakan mobil orang.
+- | ban mobil Hamilton berapa derajat suhunya
+- | ban apa yang paling cepat di sirkuit ini
+- | siapa yang bannya paling aus
+- | baterai Norris berapa persen
+- | gap antara Norris dan Leclerc berapa
+- | siapa yang kena penalti
+pit_tercepat | berapa pit stop tercepat hari ini
+- | siapa yang belum pit
+- | lap terbaik Norris berapa
+- | waktu lap Verstappen tadi
+- | berapa sayap depan yang harus kupakai
+- | rem bias berapa
+- | brake bias yang pas berapa
+- | kapan DRS dibuka setelah safety car
+- | siapa di belakang Norris
+- | mobil di depan Hamilton siapa
+- | posisi start aku berapa
+ban_lawan:NORRIS | berapa lap Norris pakai ban itu
+pit_keluar | kalau aku pit sekarang keluar di posisi berapa
+- | berapa lama pit stop
+- | mobil mana yang keluar trek
+- | berapa mobil yang masih jalan
+- | siapa yang crash
+- | ban cadangan masih berapa set
+- | cuaca di Jakarta gimana
+- | hujan kemarin deras ya
+- | bensin mobil di rumah habis
+- | gearbox aman nggak
+- | mesin aman nggak
+- | mesin panas nggak
+- | berapa derajat setirnya
+- | tikungan 4 namanya apa
+- | tikungan berikutnya ke kanan atau kiri
+- | Norris rusak nggak
+- | Leclerc kena penalti berapa
+- | siapa yang paling cepat di sektor dua
+- | gap ke Norris naik atau turun
+- | berapa poin aku sekarang
+- | rekor lap sirkuit ini berapa
+- | aku harus kasih jalan nggak

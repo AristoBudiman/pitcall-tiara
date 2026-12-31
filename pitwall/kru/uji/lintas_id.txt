@@ -1,0 +1,31 @@
+# mobil yang di-lap, yang akan melewati, overtake, dan pit stop tercepat
+lap_depan | berapa jarak dengan mobil depan yang mau aku lap
+lap_depan | mobil yang mau aku lap berapa jauh
+lap_depan | jarak ke mobil yang mau aku lap berapa
+lap_depan | siapa yang mau aku lap
+lap_depan | ada backmarker di depan
+lap_depan | ada traffic di depan nggak
+lap_depan | mobil depan yang tertinggal satu lap berapa detik
+siapa:depan | di depan ada siapa
+siapa:depan | siapa di depanku
+bendera:biru | ada blue flag?
+bendera:biru | ada bendera biru nggak
+melap | siapa di belakang yang mau lewat
+melap | siapa yang mau nge-lap aku
+melap | ada yang mau nge-lap aku nggak
+melap | siapa yang mau melewati aku
+jumlah_lap | berapa mobil yang sudah aku lap
+jumlah_lap | sudah berapa mobil yang aku lap
+jumlah_lap | berapa mobil yang tertinggal satu lap
+jumlah_salip | berapa mobil yang sudah aku lewati
+jumlah_salip | sudah berapa mobil yang aku salip
+jumlah_salip | berapa kali aku overtake
+pit_tercepat | pit stop tercepat siapa
+pit_tercepat | siapa pit stop paling cepat
+lap | berapa lap lagi
+lap | lap berapa sekarang
+gap_depan | berapa jarak ke mobil depan
+lap_terbaik | fastest lap punya siapa
+- | aku harus nyalip di mana
+- | mobil depan mau nyalip siapa
+- | berapa mobil yang disalip Norris

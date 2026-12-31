@@ -1,0 +1,22 @@
+{
+  "name": "pitwall-desktop",
+  "productName": "PitCall",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Garasi F1 dengan telemetri F1 25",
+  "main": "app/utama.cjs",
+  "scripts": {
+    "coba": "electron .",
+    "bangun": "node bangun.mjs",
+    "uji": "node --test uji/layar.test.mjs",
+    "installer": "node bangun-installer.mjs",
+    "uji-installer": "node uji/uji-installer.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.66.1",
+    "resedit": "3.1.1"
+  },
+  "author": "Tiara"
+}

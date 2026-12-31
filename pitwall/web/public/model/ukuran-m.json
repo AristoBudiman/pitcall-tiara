@@ -1,0 +1,166 @@
+{
+ "Duduk_Diam": {
+  "sol": 0.0322,
+  "pantat": 0.5122,
+  "paha": 0.6685,
+  "pinggulY": 0.3368,
+  "durasi": 1.667
+ },
+ "Duduk_Bicara": {
+  "sol": 0.0322,
+  "pantat": 0.5117,
+  "paha": 0.6685,
+  "pinggulY": 0.3368,
+  "durasi": 2.933
+ },
+ "Berdiri_Bicara": {
+  "sol": -0.007,
+  "pantat": 0.4665,
+  "paha": 0,
+  "pinggulY": 0.0815,
+  "durasi": 2.933
+ },
+ "Berdiri_Lipat": {
+  "sol": -0.018,
+  "pantat": 0.4665,
+  "paha": 0,
+  "pinggulY": 0.0815,
+  "durasi": 2.5
+ },
+ "Berdiri_Diam": {
+  "sol": -0.0077,
+  "pantat": 0.4665,
+  "paha": 0,
+  "pinggulY": 0.0815,
+  "durasi": 2.5
+ },
+ "Jalan": {
+  "sol": -0.0323,
+  "pantat": 0.0675,
+  "paha": 0.3268,
+  "pinggulY": 0.0431,
+  "durasi": 1.333,
+  "laju": 1.023
+ },
+ "Jalan_Santai": {
+  "sol": -0.0332,
+  "pantat": 0.0683,
+  "paha": 0.2878,
+  "pinggulY": 0.0433,
+  "durasi": 1.333,
+  "laju": 1.024
+ },
+ "Lari": {
+  "sol": 0.037,
+  "pantat": 0.4554,
+  "paha": 0.9674,
+  "pinggulY": 0.052,
+  "durasi": 0.933,
+  "laju": 6.122
+ },
+ "Telepon": {
+  "sol": -0.007,
+  "pantat": 0.4665,
+  "paha": 0,
+  "pinggulY": 0.0815,
+  "durasi": 2.933
+ },
+ "Ambil": {
+  "sol": -0.009,
+  "pantat": 0.4991,
+  "paha": 0,
+  "pinggulY": 0.0695,
+  "durasi": 0.833
+ },
+ "Sentuh": {
+  "sol": -0.0076,
+  "pantat": 0.4673,
+  "paha": 0,
+  "pinggulY": 0.0822,
+  "durasi": 2.0
+ },
+ "Jongkok": {
+  "sol": -0.0075,
+  "pantat": -0.002,
+  "paha": 0.6166,
+  "pinggulY": 0.0656,
+  "durasi": 5.2
+ },
+ "Joget": {
+  "sol": -0.0062,
+  "pantat": 0.0622,
+  "paha": 0,
+  "pinggulY": 0.1024,
+  "durasi": 1.0
+ },
+ "Setuju": {
+  "sol": -0.0116,
+  "pantat": 0.3481,
+  "paha": 0,
+  "pinggulY": 0.0806,
+  "durasi": 2.5
+ },
+ "Geleng": {
+  "sol": -0.0077,
+  "pantat": 0.4665,
+  "paha": 0,
+  "pinggulY": 0.0815,
+  "durasi": 2.5
+ },
+ "Duduk_Masuk": {
+  "sol": -0.0074,
+  "pantat": 0.1314,
+  "paha": 0.6948,
+  "pinggulY": 0.3354,
+  "durasi": 1.3
+ },
+ "Duduk_Keluar": {
+  "sol": 0.0173,
+  "pantat": 0.5122,
+  "paha": 0.6919,
+  "pinggulY": 0.0937,
+  "durasi": 1.033
+ },
+ "Menyetir": {
+  "sol": 0.0164,
+  "pantat": 0.5061,
+  "paha": 0.6489,
+  "pinggulY": 0.3157,
+  "durasi": 1.667
+ },
+ "Mengetik": {
+  "sol": 0.0322,
+  "pantat": 0.5122,
+  "paha": 0.6685,
+  "pinggulY": 0.3368,
+  "durasi": 6.667
+ },
+ "Mengetik_Mouse": {
+  "sol": 0.0322,
+  "pantat": 0.5122,
+  "paha": 0.6685,
+  "pinggulY": 0.3368,
+  "durasi": 6.667
+ },
+ "Peregangan": {
+  "sol": -0.0077,
+  "pantat": 0.4665,
+  "paha": 0,
+  "pinggulY": 0.081,
+  "durasi": 4.0
+ },
+ "Minum": {
+  "sol": -0.0077,
+  "pantat": 0.4671,
+  "paha": 0,
+  "pinggulY": 0.0814,
+  "durasi": 2.0
+ },
+ "Pegang_Cangkir": {
+  "sol": -0.0074,
+  "pantat": 0.4991,
+  "paha": 0,
+  "pinggulY": 0.0807,
+  "durasi": 0.083
+ }
+}

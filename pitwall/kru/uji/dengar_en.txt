@@ -1,0 +1,34 @@
+gap_depan | gap a head
+gap_depan | what's the gab ahead
+gap_belakang | gap be hind
+ban | how are the tires doing
+ban | how are the tyers
+ban | tyre where
+pit | when do we books
+pit | pit windo
+bbm | how is the fuels
+ers | battery percentage
+drs | do I have D R S
+sc | is the safety car out
+sc | virtual safety car still on
+teman | where is my team made
+teman | where's my team-mate
+hujan | is it gonna rain
+hujan | any rain coming mate
+penalti | any penaltys
+lap | how many laps remaining please
+posisi | what's our position mate
+posisi_nama:VERSTAPPEN | where is Ver stappen
+gap_nama:ANTONELLI | gap to Antonelly
+gap_nama:NORRIS | gap to Noris please
+ulangi | say that again please
+- | how much
+- | what
+- | and then
+- | how about now
+- | ahead
+- | the other one
+- | what do you mean
+- | is it
+- | where
+- | how long

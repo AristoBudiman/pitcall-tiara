@@ -1,0 +1,2516 @@
+{
+ "bahasa": {
+  "nama": "Indonesia",
+  "kode": "id",
+  "lokal": "id-ID",
+  "desimal": ",",
+  "jamak": "satu_bentuk",
+  "dan": "dan"
+ },
+ "roda": {
+  "RL": "belakang kiri",
+  "RR": "belakang kanan",
+  "FL": "depan kiri",
+  "FR": "depan kanan"
+ },
+ "bagian": {
+  "front_left_wing": "sayap depan kiri",
+  "front_right_wing": "sayap depan kanan",
+  "rear_wing": "sayap belakang",
+  "floor": "lantai",
+  "diffuser": "diffuser",
+  "sidepod": "sidepod"
+ },
+ "akibat": {
+  "front_left_wing": "pelan di tikungan cepat",
+  "front_right_wing": "pelan di tikungan cepat",
+  "rear_wing": "bagian belakang licin, rem lebih awal",
+  "floor": "cengkeraman turun di tikungan cepat",
+  "diffuser": "traksi keluar tikungan berkurang",
+  "sidepod": "mesin bisa cepat panas"
+ },
+ "tempat": {
+  "km": "km {x, n1}"
+ },
+ "arti": {
+  "tanya": {
+   "keadaan": "Aku sedang bagaimana?",
+   "ancaman": "Siapa yang mengancam?",
+   "ban": "Banku masih kuat?",
+   "pit": "Kapan masuk pit?",
+   "waktu": "Aku kehilangan waktu di mana?",
+   "energi": "Bensin dan baterai cukup?",
+   "mobil": "Mobil rusak?"
+  },
+  "keadaan": {
+   "sc": "Safety Car di trek, jangan menyalip",
+   "vsc": "Virtual Safety Car, ikuti delta",
+   "sc_lanjut": "Jaga suhu ban dan rem sampai lintasan hijau lagi.",
+   "di_pit": "Sedang di pit{ban, select, kosong {} other {, ganti {ban}}}",
+   "memimpin": "Memimpin balapan",
+   "sendiri": "Belum ada mobil di depan",
+   "bebas_lanjut": "Jaga ritme, tidak perlu mengambil risiko.",
+   "pembuka": "Lap pembuka, hindari kontak dan jaga ban",
+   "pembuka_lanjut": "Rem dan ban masih dingin.",
+   "terjepit": "Terjepit: serang {depan}, jaga {belakang}",
+   "terjepit_lanjut": "Menyerang lebih dulu biasanya juga melepaskan yang di belakang.",
+   "menempel": "Menempel {kode}, {basah, select, ya {cari celah tanpa DRS} other {serang di lurusan berikutnya}}",
+   "menempel_lanjut": "Simpan baterai sampai keluar tikungan terakhir sebelum lurusan.",
+   "mengejar": "Mengejar {kode}, sekitar {lap} lap lagi bisa menyerang",
+   "mengejar_jauh": "Mengejar {kode}, tetapi masih jauh",
+   "mengejar_lanjut": "Pertahankan ritme ini.",
+   "menjauh": "{kode} menjauh, jaga ritme sendiri",
+   "tetap": "Jarak ke {kode} tetap, belum bisa menyerang",
+   "tetap_lanjut": "Hemat ban sambil menunggu kesempatan.",
+   "lap_depan": "{n, select, 1 {{kode} di depan, tertinggal lap} other {{n} mobil tertinggal lap di depan}}",
+   "lap_lanjut": "Harusnya memberi jalan.{rugi, select, kosong {} other { Tertahan berarti rugi sekitar {rugi, n1} detik per lap.}}",
+   "jalan_bebas": "{jenis, select, tt {Time trial, lintasan milikmu sendiri} other {Lintasan di depanmu bebas}}",
+   "jalan_bebas_lanjut": "Kejar delta terhadap lap terbaikmu."
+  },
+  "ancaman": {
+   "kosong": "Tidak ada mobil di belakang",
+   "di_pit": "Sedang di pit",
+   "sc": "{kode} di belakang, belum boleh menyalip",
+   "sc_lanjut": "Siap-siap saat lintasan hijau lagi.",
+   "menyerang": "{kode} bisa menyerang, tutup sisi dalam",
+   "menyerang_lanjut": "Simpan baterai untuk lurusan berikutnya.",
+   "mendekat": "{kode} mendekat, sekitar {lap} lap lagi bisa menyerang",
+   "mendekat_lanjut": "Jangan buang waktu di tikungan lambat.",
+   "aman": "{kode} belum berbahaya",
+   "melap": "{biru, select, ya {Blue flag, beri jalan {kode}} other {{kode} akan melewati, unggul satu lap}}",
+   "melap_lanjut": "{tempat, select, kini {Kamu sedang di lurusan, waktunya memberi jalan.} nanti {Lurusan berikutnya {meter} meter lagi.} other {Jaga garis yang mudah ditebak.}}",
+   "cepat": "{kode} mendekat cepat, beri jalan"
+  },
+  "ban": {
+   "di_pit": "Dinilai lagi setelah keluar pit",
+   "tanpa_data": "Belum tahu, data ban belum masuk",
+   "basah": "Ban {ban} tidak cocok di trek basah",
+   "basah_lanjut": "Rem lebih awal dan hindari kerb.",
+   "habis": "Ban habis, {roda, @roda} paling parah",
+   "habis_lanjut": "Cengkeraman bisa hilang tiba-tiba.",
+   "panas": "Ban {roda, @roda} terlalu panas, kurangi geseran",
+   "panas_lanjut": "Beri jarak dari mobil depan supaya ban dingin.",
+   "segar": "Masih segar, {umur} lap dipakai",
+   "laju_belum": "Belum tahu laju ausnya",
+   "laju_lanjut": "Laju ausnya terbaca setelah satu lap penuh.",
+   "kurang": "Hanya kuat sampai lap {lap}, hemat ban {roda, @roda}",
+   "kurang_lanjut": "Lebih halus saat keluar tikungan.",
+   "aman_finis": "Aman sampai finis, {roda, @roda} paling lelah",
+   "aman": "Aman sampai lap {lap}, {roda, @roda} paling lelah"
+  },
+  "pit": {
+   "tanpa": "Sesi ini tidak butuh rencana pit",
+   "jalan": "Sedang dijalani",
+   "box_ganti": "Box lap ini, ganti {ban, select, kosong {slick} other {{ban}}}",
+   "box_sayap": "Box lap ini, ganti sayap{ban, select, kosong {} other {, pakai {ban}}}",
+   "box_lap": "Box lap {lap}{ban, select, kosong {} other {, ganti {ban}}}",
+   "box_kini": "Box lap ini{ban, select, kosong {} other {, ganti {ban}}}",
+   "box_sekarang": "Box sekarang{ban, select, kosong {} other {, ganti {ban}}}",
+   "box_undercut": "Box lap ini, undercut {kode}{ban, select, kosong {} other {, ganti {ban}}}",
+   "tahan_hujan": "Tahan, hujan datang sekitar lap {lap}",
+   "jadwal": "Box lap {lap}{ban, select, kosong {} other {, ganti {ban}}}",
+   "lanjut_finis": "Tidak perlu, lanjut sampai finis",
+   "belum": "Belum tahu, menunggu data keausan"
+  },
+  "waktu": {
+   "basah": "Lap basah tidak dibandingkan dengan lap kering",
+   "rem": "Rem terlalu awal di {di}, rugi {rugi, n2}",
+   "tengah": "Terlalu pelan di tengah {di}, rugi {rugi, n2}",
+   "gas": "Gas terlambat keluar {di}, rugi {rugi, n2}",
+   "hilang": "Waktu hilang di {di}, rugi {rugi, n2}",
+   "jejak": "Rugi {rugi, n2} di {di}",
+   "belum": "Belum tahu, butuh dua lap bersih",
+   "setara": "Lap terakhir setara yang terbaik",
+   "rata": "Tidak ada tikungan yang menonjol"
+  },
+  "energi": {
+   "belum": "Belum tahu, data bensin belum masuk",
+   "kurang": "Bensin kurang {lap, n1} lap, lift and coast",
+   "kurang_lanjut": "Lepas gas sebelum titik rem di ujung lurusan.",
+   "tipis": "Bensin pas-pasan, jangan boros",
+   "baterai": "Baterai hampir habis, isi dulu",
+   "baterai_lanjut": "Bensin cukup.",
+   "cukup": "Cukup, bensin lebih {lap, n1} lap"
+  },
+  "mobil": {
+   "ganggu": "{apa} bermasalah",
+   "utuh": "Mobil utuh",
+   "berat": "{bagian, @bagian, ^} rusak berat, {bagian, @akibat}",
+   "ringan": "{bagian, @bagian, ^} rusak, {bagian, @akibat}",
+   "diganti": "Diganti saat pit stop.",
+   "tak_sempat": "Tidak sempat diganti, bawa pelan sampai finis.",
+   "berikut": "Diganti saat pit stop berikutnya."
+  }
+ },
+ "bukti": {
+  "posisi": "posisi",
+  "ke_depan": "ke depan",
+  "ke_belakang": "ke belakang",
+  "batas": "batas",
+  "gap": "gap",
+  "ke": "ke {kode}",
+  "dari": "dari {kode}",
+  "tren": "tren",
+  "ban_lawan": "ban lawan",
+  "bannya": "bannya",
+  "aus": "aus",
+  "suhu": "suhu",
+  "habis": "habis",
+  "trek": "trek",
+  "pit_stop": "pit stop",
+  "keluar": "keluar di",
+  "hujan": "hujan",
+  "lap_akhir": "lap terakhir",
+  "rem": "rem",
+  "tengah": "tengah tikungan",
+  "gas": "gas",
+  "laju": "laju",
+  "baterai": "baterai",
+  "bensin": "bensin",
+  "rusak": "rusak",
+  "lain": "bagian lain",
+  "drs": "DRS",
+  "pesaing": "{kode} di belakang"
+ },
+ "nilai": {
+  "detik": "{v, n1} dtk",
+  "detik_bulat": "{v} dtk",
+  "detik_beda": "{v, n2+} dtk",
+  "posisi": "P{v}",
+  "persen": "{v}%",
+  "persen1": "{v, n1}%",
+  "suhu": "{v}°",
+  "laju": "{v} km/h",
+  "bilangan": "{v}",
+  "stabil": "stabil",
+  "mendekat": "mendekat {v, n1}",
+  "menjauh": "menjauh {v, n1}",
+  "lebih_tua": "{v} lap lebih tua",
+  "lebih_segar": "{v} lap lebih segar",
+  "basah": "basah",
+  "rem_awal": "{v} m lebih awal",
+  "lebih_pelan": "{v} km/h lebih pelan",
+  "lebih_cepat": "{v} km/h lebih cepat",
+  "lebih_lambat": "{v} m lebih lambat",
+  "lap_beda": "{v, n1+} lap"
+ },
+ "banding": {
+  "tetap_posisi": "tetap di posisi ini",
+  "rapat": "rapatkan tanpa menyalip",
+  "pit_lane": "di pit lane",
+  "saat_ini": "saat ini",
+  "dekat": "dekat bila di bawah 1,0",
+  "drs": "DRS di bawah 1,0",
+  "banmu": "dari banmu",
+  "tiap_lap": "tiap lap",
+  "jarak_tetap": "jarak tidak berubah",
+  "batas_persen": "batas {v}%",
+  "batas_suhu": "batas {v}°",
+  "slick": "slick tidak punya alur",
+  "hilang": "waktu yang hilang",
+  "box_kini": "bila box sekarang",
+  "sekitar_lap": "sekitar lap {v}",
+  "sebelum_finis": "sebelum finis",
+  "lap_terbaik": "dari lap terbaikmu",
+  "lap_acuan": "dari lap acuan",
+  "penuh": "penuh 100%",
+  "finis": "terhadap finis",
+  "berat": "berat di atas 40%",
+  "ikut_rusak": "ikut rusak",
+  "tertinggal_lap": "tertinggal {v} lap",
+  "unggul_lap": "unggul {v} lap",
+  "posisi_ini": "lawan posisi"
+ },
+ "rencana": {
+  "lanjut_ban": "Lanjut dengan {ban}",
+  "tahan_finis": "Tahan sampai finis",
+  "box_ganti": "Box, ganti {ban, select, kosong {slick} other {{ban}}}",
+  "box_sayap": "Box, ganti sayap",
+  "tahan_hujan": "Tahan, hujan lap {lap}",
+  "box_lap": "Box lap {lap}",
+  "box_kini": "Box lap ini",
+  "box_sekarang": "Box sekarang",
+  "tunda": "Tunda sampai lap {lap}",
+  "box_undercut": "Box, undercut {kode}",
+  "lanjut_finis": "Lanjut sampai finis",
+  "belum": "Belum ada rencana"
+ },
+ "alasan": {
+  "basah_cocok": "Trek basah dan bannya sudah cocok.",
+  "basah_selesai": "Hujan turun, tetapi balapan hampir selesai.",
+  "basah_slick": "Trek basah dan ban slick kehilangan grip.",
+  "hujan_telat": "Hujan baru datang lap {lap}, tidak sempat menebus satu pit stop.",
+  "sayap_hujan": "{bagian, @bagian, ^} rusak berat, terlalu lama bila menunggu hujan lap {lap}.",
+  "dua_kali": "Box sekarang berarti pit dua kali; {terbaca, select, ya {ban masih kuat sampai sana} other {belum terbaca sampai mana ban kuat}}.",
+  "habis_hujan": "Ban sudah habis, tetapi hujan tinggal satu lap lagi. Langsung ke Inters.",
+  "tak_sampai_hujan": "Ban tidak sanggup sampai hujan di lap {lap}.",
+  "kering": "Trek sudah kering, ban basah cepat habis.",
+  "habis": "Keausan ban melewati batas aman.",
+  "sayap": "{bagian, @bagian, ^} rusak berat.",
+  "sayap_lanjut": "{bagian, @bagian, ^} rusak berat, tetapi sisa lap terlalu sedikit untuk menebus pit stop.",
+  "sc": "Semua mobil melambat, jadi pit stop lebih murah.",
+  "mungkin": "Hujan mungkin datang, peluang {persen}%. Ulur selama ban kuat.",
+  "undercut": "Ban {kode} sudah tua dan gapnya kecil.",
+  "jendela_kini": "Jendela pit terbuka dan tidak ada alasan menunggu.",
+  "tak_finis": "Ban tidak akan sampai finis.",
+  "jendela": "Waktu tercepat menurut jendela pit.",
+  "habis_setelah": "Ban diperkirakan habis setelah itu.",
+  "kuat_finis": "Ban diperkirakan kuat sampai finis.",
+  "sudah_pit": "Pit stop sudah dijalani.",
+  "belum": "Keausan ban belum cukup terbaca."
+ },
+ "kejadian": {
+  "safety_car": "{tipe} keluar",
+  "hijau": "Lintasan hijau lagi",
+  "hujan_turun": "Hujan turun",
+  "hujan": "Hujan mendekat",
+  "ban_kritis": "Ban hampir habis",
+  "kerusakan": "{bagian, @bagian, ^} rusak {pct}%",
+  "penalti": "Penalti {detik} detik",
+  "jendela_pit": "Jendela pit terbuka",
+  "undercut": "Peluang undercut {kode}",
+  "bbm": "Fuel kurang",
+  "naik": "Naik ke P{ke}",
+  "turun": "Turun ke P{ke}",
+  "lap_depan": "Menyusul {n, select, kosong {{nama}} other {{n} mobil beriringan}}, tertinggal lap",
+  "akan_dilap": "{nama} akan melewati, unggul satu lap",
+  "sudah_lewat": "{nama} sudah lewat",
+  "blue_flag": "Blue flag, {nama} di belakang",
+  "mobil_cepat": "{nama} mendekat cepat"
+ },
+ "rapat": {
+  "rencana": "{rencana}.",
+  "ban": {
+   "kondisi": {
+    "u": "{ban} aus {aus}%, {sisa, select, kosong {belum terbaca sisa umurnya.} other {masih kuat sekitar {sisa} lap.}}",
+    "a": "Dari keausan ban paling parah."
+   },
+   "kosong": {
+    "u": "Data keausan belum cukup. Aku pantau dulu.",
+    "a": "Belum satu lap penuh."
+   }
+  },
+  "biaya": {
+   "u": "{loss, select, kosong {Pit loss belum terukur} other {Pit loss sekitar {loss} detik}}{keluar, select, kosong {} other {, keluar di P{keluar}}}.",
+   "a": "{loss, select, kosong {Belum ada mobil lain yang pit.} other {Dari mobil lain yang sudah pit.}}"
+  },
+  "hujan": {
+   "awan1": {
+    "u": "Hujan sekitar {menit} menit lagi, peluang {persen}%."
+   },
+   "awan2": {
+    "u": "Awan mendekat. Kira-kira {menit} menit lagi basah, peluang {persen}%."
+   },
+   "awan": {
+    "a": "Dari prakiraan sesi ini."
+   },
+   "setuju": {
+    "u": "Setuju. Jangan paksa ban yang sudah habis.",
+    "a": "Ban tidak sampai ke hujan."
+   },
+   "maju": {
+    "u": "Aku kabari kalau hujannya maju.",
+    "a": "Prakiraan masih bisa bergeser."
+   },
+   "rugi1": {
+    "u": "Jangan box ke slick dulu. Nanti rugi dua kali."
+   },
+   "rugi2": {
+    "u": "Tahan. Kalau box sekarang, kita bisa masuk pit lagi saat hujan."
+   },
+   "rugi": {
+    "a": "Satu pit stop lebih murah daripada dua."
+   },
+   "radar": {
+    "u": "Aku kabari begitu radar berubah."
+   },
+   "radio_tetap": "Hujan sekitar {menit} menit lagi. Rencana tetap: {rencana, _}.",
+   "putus": "Tahan ban sekarang, siapkan inters.",
+   "radio": "Hujan sekitar {menit} menit lagi. Tahan dulu, inters disiapkan."
+  },
+  "hujan_turun": {
+   "turun": {
+    "u": "Hujan sudah turun di trek.",
+    "a": "Cuaca sesi berubah basah."
+   },
+   "grip": {
+    "u": "{ban} akan kehilangan grip. Rem lebih awal.",
+    "a": "Ban slick di trek basah."
+   },
+   "siap1": {
+    "u": "Kalau makin licin, langsung box inters."
+   },
+   "siap2": {
+    "u": "Inters siap. Tinggal tunggu trek cukup basah."
+   },
+   "siap": {
+    "a": "Waktu terbaik saat slick mulai lebih lambat."
+   },
+   "putus_box": "Box, ganti Inters.",
+   "radio_box": "Hujan turun. Box lap ini untuk inters, hati-hati.",
+   "putus": "Siap box inters begitu trek cukup basah.",
+   "radio": "Hujan turun. Hati-hati, bilang kalau butuh inters."
+  },
+  "safety_car": {
+   "murah": {
+    "u": "{tipe} keluar. Pit sekarang lebih murah.",
+    "a": "Semua mobil melambat."
+   },
+   "ambil1": {
+    "u": "Kita ambil kesempatan ini."
+   },
+   "ambil2": {
+    "u": "Aku setuju box. Jarang dapat diskon begini."
+   },
+   "ambil": {
+    "a": "Ban tidak sampai finis dengan nyaman."
+   },
+   "oke": {
+    "u": "Oke, aku sampaikan ke radio.",
+    "a": "Keputusan bulat."
+   },
+   "putus_box": "Box selama Safety Car.",
+   "radio_box": "{tipe} keluar. Box, box. Ganti ban sekarang.",
+   "tunggu": {
+    "u": "Tunggu. Hujan diperkirakan lap {lap}.",
+    "a": "Kalau box sekarang, nanti box lagi."
+   },
+   "hangus": {
+    "u": "Benar. Diskonnya hangus kalau pit dua kali. Tahan."
+   },
+   "putus_hujan": "Tetap di trek sampai hujan.",
+   "radio_hujan": "{tipe} keluar. Tetap di trek, hujan datang lap {lap}.",
+   "segar": {
+    "u": "Ban masih segar. Jaga posisi saja.",
+    "a": "Pit belum memberi keuntungan."
+   },
+   "suhu": {
+    "u": "Setuju. Jaga suhu ban.",
+    "a": "Ban cepat dingin saat pelan."
+   },
+   "putus": "Tetap di trek.",
+   "radio": "{tipe} keluar. Tetap di trek, jaga suhu ban."
+  },
+  "jendela_pit": {
+   "buka": {
+    "u": "Jendela pit buka di lap {ideal}{akhir, select, kosong {} other { sampai {akhir}}}.",
+    "a": "Dari data strategi game."
+   },
+   "bersih1": {
+    "u": "Lap masuk harus bersih. Jangan buang waktu di pit entry."
+   },
+   "bersih2": {
+    "u": "Kita dorong di lap masuk, lalu serahkan ke mekanik."
+   },
+   "bersih": {
+    "a": "Lap masuk dan keluar paling menentukan."
+   },
+   "hujan": {
+    "u": "{lap, select, kosong {Tapi hujan masih mungkin datang.} other {Tapi hujan diperkirakan lap {lap}.}}"
+   },
+   "satu_stop": {
+    "u": "{rencana}. Satu pit stop saja."
+   },
+   "radio_tahan": "Jendela pit terbuka, tapi {rencana, _}.",
+   "radio_lanjut": "Jendela pit terbuka. {rencana}.",
+   "radio_box": "Jendela pit terbuka. Box lap ini.",
+   "radio_nanti": "Jendela pit terbuka. Rencana box lap {lap}."
+  },
+  "undercut": {
+   "dekat": {
+    "u": "{kode} cuma {gap, n1~} detik di depan. Undercut terbuka.",
+    "a": "Gap kecil dan bannya sudah tua."
+   },
+   "umur": {
+    "u": "Ban {kode} sudah {umur} lap. Punya kita akan lebih segar.",
+    "a": "Umur ban lawan."
+   },
+   "untung": {
+    "u": "Hitunganku untung sekitar {untung, n1~} detik.",
+    "a": "Degradasi dikali umur ban, dikurangi gap."
+   },
+   "putus": "Undercut {kode}.",
+   "radio": "Undercut {kode} terbuka. Box lap ini, push di lap masuk."
+  },
+  "ban_kritis": {
+   "batas": {
+    "u": "Ban sudah aus {aus, n1~}%. Ini batasnya.",
+    "a": "Melewati ambang aman."
+   },
+   "geser1": {
+    "u": "Kelihatan di tikungan cepat. Mobil mulai geser."
+   },
+   "geser2": {
+    "u": "Traksi keluar tikungan mulai hilang."
+   },
+   "geser": {
+    "a": "Grip turun bersama keausan."
+   },
+   "box": {
+    "u": "Lebih baik box sekarang daripada kehilangan ban.",
+    "a": "Risiko lebih besar dari pit loss."
+   },
+   "inters": {
+    "u": "{rencana}. Langsung ke Inters."
+   },
+   "putus": "Box secepatnya.",
+   "radio": "Ban sudah habis. Box lap ini, jaga traksi.",
+   "radio_tahan": "Ban habis, tapi {rencana, _}. Pelan dulu."
+  },
+  "kerusakan": {
+   "rusak": {
+    "u": "{bagian, @bagian, ^} rusak {pct}%.",
+    "a": "Dari data kerusakan mobil."
+   },
+   "depan": {
+    "u": "Keseimbangan berubah. Ban depan bisa cepat panas."
+   },
+   "belakang": {
+    "u": "Bagian belakang jadi lebih gelisah."
+   },
+   "imbang": {
+    "a": "Downforce berkurang."
+   },
+   "nanti": {
+    "u": "Kita ganti saat pit berikutnya."
+   },
+   "masuk": {
+    "u": "Terlalu berat. Kita harus masuk."
+   },
+   "ganti": {
+    "a": "Penggantian menambah waktu pit."
+   },
+   "sekalian": {
+    "u": "{rencana}. Sekalian ganti di sana."
+   },
+   "putus_box": "Box untuk perbaikan.",
+   "radio_box": "{bagian, @bagian, ^} rusak berat. Box untuk ganti.",
+   "putus": "Lanjut, perbaiki di pit berikutnya.",
+   "radio": "{bagian, @bagian, ^} rusak {pct} persen. {berat, select, ya {Main aman sampai pit berikutnya.} other {Masih aman, lanjut.}}"
+  },
+  "penalti": {
+   "kena": {
+    "u": "Kita kena penalti, total {total} detik.",
+    "a": "Dari keputusan steward."
+   },
+   "gap": {
+    "u": "{gap, select, kosong {Kita butuh jarak ke belakang.} other {Gap belakang {gap, n1~} detik. {aman, select, ya {Masih aman.} other {Belum cukup.}}}}",
+    "a": "Penalti dijalani saat pit atau di akhir."
+   },
+   "putus": "Cari jarak lebih dari {total} detik.",
+   "radio": "Penalti {total} detik. Jaga track limits, kita cari jarak."
+  },
+  "bbm": {
+   "kurang": {
+    "u": "Fuel kurang sekitar {lap, n1~} lap.",
+    "a": "Dari sisa fuel di mobil."
+   },
+   "hemat": {
+    "u": "Lift and coast di ujung lurus paling hemat.",
+    "a": "Waktu hilang paling sedikit."
+   },
+   "pelan": {
+    "u": "Oke. Aku minta pelan-pelan, jangan sekaligus.",
+    "a": "Supaya ritme tetap terjaga."
+   },
+   "putus": "Lift and coast.",
+   "radio": "Fuel kurang {lap, n1~} lap. Lift and coast di ujung lurus."
+  },
+  "lain": {
+   "u": "{judul}.",
+   "a": "Kejadian balapan.",
+   "putus": "Lanjut.",
+   "radio": "{judul}. Lanjut."
+  }
+ },
+ "perintah": {
+  "tanpa_rencana": "belum ada",
+  "tanpa_alasan": "data belum cukup",
+  "rapat": "Kamu menulis debat singkat lima agent pit wall F1: engineer, strategi, ban, cuaca, performa.\nKejadian: {judul}. Agent yang utama: {utama}.\n\nData (satu-satunya yang boleh dipakai):\n{data}\n\nAturan:\n- 3 sampai 5 baris. Boleh berbeda pendapat, lalu sepakat.\n- Bahasa Indonesia santai, istilah F1 tetap bahasa Inggris. Tiap ucapan paling banyak 14 kata.\n- Dilarang membuat, menghitung, atau membulatkan angka baru. Angka hanya boleh disalin dari data di atas.\n- Isi \"data\" dengan nama data yang dipakai di baris itu.\n- Keputusan sudah diambil dan tidak boleh diubah: {rencana}. Alasannya: {alasan} Debatnya menjelaskan keputusan itu.\n- \"radio\" adalah ucapan Race Engineer ke pembalap, paling banyak 15 kata, tegas, berisi satu keputusan."
+ },
+ "fakta": {
+  "kejadian": "kejadian",
+  "lap": "lap",
+  "posisi": "posisi",
+  "ban": "ban",
+  "umur_ban": "umur ban",
+  "suhu_trek": "suhu trek",
+  "cuaca": "cuaca",
+  "total_lap": "total lap",
+  "lap_tersisa": "lap tersisa",
+  "aus_ban": "aus ban",
+  "laju_aus_per_lap": "laju aus per lap",
+  "sisa_umur_ban": "sisa umur ban",
+  "pit_loss": "pit loss",
+  "keluar_pit_di_posisi": "keluar pit di posisi",
+  "lap_box": "lap box",
+  "fuel_lebih_lap": "fuel lebih",
+  "ers_persen": "baterai",
+  "gap_depan": "gap depan",
+  "gap_belakang": "gap belakang",
+  "mobil_depan": "mobil depan",
+  "mobil_belakang": "mobil belakang",
+  "ban_depan": "ban mobil depan",
+  "ban_belakang": "ban mobil belakang",
+  "umur_ban_depan": "umur ban mobil depan",
+  "umur_ban_belakang": "umur ban mobil belakang",
+  "tren_gap_depan_per_lap": "tren gap depan",
+  "tren_gap_belakang_per_lap": "tren gap belakang",
+  "rencana_tim": "rencana tim",
+  "rencana_aksi": "aksi rencana",
+  "rencana_alasan": "alasan rencana",
+  "rencana_sebab": "sebab rencana",
+  "lap_hujan": "lap hujan",
+  "ban_berikutnya": "ban berikutnya",
+  "hujan_menit": "hujan dalam menit",
+  "hujan_persen": "peluang hujan",
+  "kejadian_tipe": "jenis",
+  "kejadian_bagian": "bagian",
+  "kejadian_pct": "rusak",
+  "kejadian_detik": "penalti",
+  "kejadian_total": "total penalti",
+  "kejadian_menit": "menit",
+  "kejadian_persen": "persen",
+  "kejadian_aus": "aus",
+  "kejadian_sisa": "sisa",
+  "kejadian_ideal": "lap ideal",
+  "kejadian_terakhir": "lap terakhir jendela",
+  "kejadian_lawan": "lawan",
+  "kejadian_gap": "gap",
+  "kejadian_untung": "untung",
+  "kejadian_lebih": "fuel lebih"
+ },
+ "kuota": {
+  "siap": "siap",
+  "istirahat": "Gemini sedang diistirahatkan",
+  "penuh": "Gemini penuh, dicoba lagi nanti",
+  "balapan": "batas balapan ini tercapai",
+  "hari": "batas hari ini tercapai"
+ },
+ "telemetri": {
+  "tak_menjawab": "Tidak ada yang menjawab di {alamat}",
+  "macet": "Aplikasi telemetri di {alamat} macet, tidak menjawab dalam 3 detik",
+  "port_lain": "Port {port} dipakai program lain (jawabannya {kode})",
+  "terputus": "Sempat terputus"
+ },
+ "galat": {
+  "hanya_laptop": "Hanya dari komputer ini.",
+  "aksi_asing": "Aksi {id} tidak dikenal. Lihat GET /pitwall/aksi.",
+  "fase": "Fase harus tekan, tahan, atau lepas.",
+  "garasi_tutup": "Garasi belum terbuka. Buka PitCall dulu.",
+  "hanya_lihat": "Dari perangkat lain hanya bisa melihat. Ubah pengaturan dari laptop.",
+  "unduh_rusak": "Berkas yang diterima tidak cocok dengan aslinya, jadi dibuang. Coba lagi.",
+  "unduh_disk": "Ruang di disk tidak cukup.",
+  "unduh_sambungan": "Unduhan terputus. Periksa internet, lalu coba lagi.",
+  "unduh_tidak_perlu": "Pengenal ucapan di pemasangan ini tidak perlu diunduh dari sini.",
+  "setir_gagal": "Setir tidak bisa dibaca. Cabut dan pasang lagi, lalu ulangi.",
+  "mode_asing": "Mode tidak dikenal",
+  "keadaan_asing": "Keadaan tidak dikenal",
+  "replay_kosong": "Replay tidak ada",
+  "tak_diteruskan": "Tidak diteruskan",
+  "telemetri_mati": "Aplikasi telemetri belum menyala.",
+  "sumber_laptop": "Ganti sumber data hanya bisa dari laptop.",
+  "server_diam": "Server pit wall tidak menjawab.",
+  "key_bentuk": "Itu tidak terlihat seperti key Gemini. Salin lagi seluruhnya dari Google AI Studio.",
+  "key_kosong": "Belum ada key yang bisa dicoba.",
+  "key_simpan": "Windows menolak menyimpan key. Key belum terpasang.",
+  "key_hapus": "Windows menolak menghapus key. Hapus \"PitCall/Gemini\" lewat Credential Manager.",
+  "key_batas": "Batas harian harus berupa angka.",
+  "setelan_asing": "Pilihan itu tidak dikenal."
+ },
+ "jaringan": {
+  "tanpa_wifi": "Laptop tidak tersambung ke Wi-Fi atau jaringan.",
+  "port": "Port {port} di {ip} tidak bisa dibuka ({sebab})."
+ },
+ "aksi_kelompok": {
+  "fitur": "Fitur",
+  "gulir": "Gulir",
+  "panel": "Panel",
+  "panggung": "Panggung",
+  "kamera": "Kamera",
+  "susunan": "Susunan",
+  "suara": "Suara",
+  "aplikasi": "Aplikasi"
+ },
+ "aksi": {
+  "buka_panel": "Buka panel {nama}; tekan lagi untuk menutup.",
+  "mengemudi": {
+   "nama": "Mengemudi",
+   "label": "Setir"
+  },
+  "ban": {
+   "nama": "Ban",
+   "label": "Ban"
+  },
+  "energi": {
+   "nama": "Energi",
+   "label": "Energi"
+  },
+  "klasemen": {
+   "nama": "Klasemen",
+   "label": "Klasemen"
+  },
+  "lintasan": {
+   "nama": "Lintasan",
+   "label": "Peta"
+  },
+  "strategi": {
+   "nama": "Strategi",
+   "label": "Strategi"
+  },
+  "cuaca": {
+   "nama": "Cuaca",
+   "label": "Cuaca"
+  },
+  "mobil": {
+   "nama": "Mobil",
+   "label": "Rusak"
+  },
+  "analisis": {
+   "nama": "Analisis lap",
+   "label": "Analisis"
+  },
+  "pelatih": {
+   "nama": "Pelatih",
+   "label": "Pelatih"
+  },
+  "gap": {
+   "nama": "Gap",
+   "label": "Gap"
+  },
+  "kejadian": {
+   "nama": "Kejadian",
+   "label": "Kejadian"
+  },
+  "radio": {
+   "nama": "Radio",
+   "label": "Radio"
+  },
+  "pengaturan": {
+   "nama": "Pengaturan",
+   "label": "Setelan"
+  },
+  "gulir-naik": {
+   "nama": "Gulir naik",
+   "label": "Naik",
+   "penjelasan": "Menggulir bagian yang sedang dibuka ke atas, tiga perempat layar."
+  },
+  "gulir-turun": {
+   "nama": "Gulir turun",
+   "label": "Turun",
+   "penjelasan": "Menggulir bagian yang sedang dibuka ke bawah, tiga perempat layar."
+  },
+  "kembali": {
+   "nama": "Kembali",
+   "label": "Kembali",
+   "penjelasan": "Mundur satu langkah. Di langkah terakhir berhenti di tampilan utama."
+  },
+  "lebarkan": {
+   "nama": "Lebarkan",
+   "label": "Lebarkan",
+   "penjelasan": "Melebarkan panel; tekan lagi untuk mengecilkan."
+  },
+  "sematkan": {
+   "nama": "Tahan panel",
+   "label": "Tahan",
+   "penjelasan": "Menahan panel yang terbuka supaya panel berikutnya muncul di sebelahnya, bukan menggantikannya; tekan lagi untuk melepas."
+  },
+  "semua-fitur": {
+   "nama": "Semua fitur",
+   "label": "Semua",
+   "penjelasan": "Daftar semua fitur; tekan lagi untuk menutup."
+  },
+  "panggung-otomatis": {
+   "nama": "Panggung otomatis",
+   "label": "Otomatis",
+   "penjelasan": "Panggung mengikuti keadaan: lintasan, atau mobilku saat ada masalah."
+  },
+  "panggung-lintasan": {
+   "nama": "Kunci lintasan",
+   "label": "Lintasan 3D",
+   "penjelasan": "Panggung tetap lintasan. Lepas dengan Utama atau Panggung otomatis."
+  },
+  "panggung-mobil": {
+   "nama": "Kunci mobilku",
+   "label": "Mobil besar",
+   "penjelasan": "Panggung tetap mobilku. Lepas dengan Utama atau Panggung otomatis."
+  },
+  "kamera-sutradara": {
+   "nama": "Kamera sutradara",
+   "label": "Sutradara",
+   "penjelasan": "Kamera lintasan mengikuti cerita balapan."
+  },
+  "kamera-semua": {
+   "nama": "Kamera seluruh trek",
+   "label": "Seluruh trek",
+   "penjelasan": "Kamera seluruh trek, di mana pun lintasan sedang tampil."
+  },
+  "kamera-mobilku": {
+   "nama": "Kamera mobilku",
+   "label": "Ikuti aku",
+   "penjelasan": "Kamera mengikuti mobilku dari dekat, di mana pun lintasan sedang tampil."
+  },
+  "kamera-duel": {
+   "nama": "Kamera duel",
+   "label": "Duel",
+   "penjelasan": "Kamera pada dua mobil yang paling rapat di dekatku, di mana pun lintasan sedang tampil."
+  },
+  "kamera-atas": {
+   "nama": "Kamera dari atas",
+   "label": "Dari atas",
+   "penjelasan": "Kamera tegak lurus dari atas, di mana pun lintasan sedang tampil."
+  },
+  "spion": {
+   "nama": "Spion",
+   "label": "Spion",
+   "penjelasan": "Spion selalu tampil; tekan lagi supaya hanya muncul saat ada ancaman."
+  },
+  "strip": {
+   "nama": "Grafik lap",
+   "label": "Grafik",
+   "penjelasan": "Strip grafik lap selalu tampil; tekan lagi supaya hanya muncul saat berguna."
+  },
+  "susunan-otomatis": {
+   "nama": "Susunan otomatis",
+   "label": "Susunan",
+   "penjelasan": "Susunan layar mengikuti sesi."
+  },
+  "susunan-santai": {
+   "nama": "Susunan Santai",
+   "label": "Santai",
+   "penjelasan": "Kunci susunan Santai. Lepas dengan Utama, Susunan otomatis, atau sesi baru."
+  },
+  "susunan-balapan": {
+   "nama": "Susunan Balapan",
+   "label": "Balapan",
+   "penjelasan": "Kunci susunan Balapan. Lepas dengan Utama, Susunan otomatis, atau sesi baru."
+  },
+  "susunan-rapat": {
+   "nama": "Susunan Rapat",
+   "label": "Rapat",
+   "penjelasan": "Kunci susunan Rapat. Lepas dengan Utama, Susunan otomatis, atau sesi baru."
+  },
+  "ulangi-ucapan": {
+   "nama": "Ulangi ucapan",
+   "label": "Ulangi",
+   "penjelasan": "Race Engineer mengulang ucapan terakhirnya; tekan lagi untuk menyembunyikan."
+  },
+  "bisu": {
+   "nama": "Bisukan suara",
+   "label": "Bisukan",
+   "penjelasan": "Membisukan suara engineer dan pelatih; tekan lagi untuk membunyikan."
+  },
+  "ringkasan": {
+   "nama": "Ringkasan",
+   "label": "Ringkasan",
+   "penjelasan": "Keadaan sekarang dalam dua kalimat, tampil dan diucapkan; tekan lagi untuk menyembunyikan."
+  },
+  "tanya-strategi": {
+   "nama": "Tanya strategi",
+   "label": "Tanya",
+   "penjelasan": "Pendapat Ahli Strategi dari aturan, tanpa Gemini; tekan lagi untuk menyembunyikan."
+  },
+  "cerewet": {
+   "nama": "Obrolan kru",
+   "label": "Obrolan",
+   "penjelasan": "Mendiamkan obrolan kru; tekan lagi untuk mengembalikannya."
+  },
+  "hemat": {
+   "nama": "Mode hemat",
+   "label": "Hemat",
+   "penjelasan": "Tanpa pantulan dan bayangan, 30 fps; tekan lagi untuk normal."
+  },
+  "bahasa": {
+   "nama": "Ganti bahasa",
+   "label": "Bahasa",
+   "penjelasan": "Berganti antara Indonesia dan English, untuk layar dan suara; tekan lagi untuk kembali."
+  },
+  "layar-penuh": {
+   "nama": "Layar penuh",
+   "label": "Penuh",
+   "penjelasan": "Layar penuh di aplikasi desktop; tekan lagi untuk keluar."
+  },
+  "tampilkan": {
+   "nama": "Tampilkan jendela",
+   "label": "Jendela",
+   "penjelasan": "Jendela tampil di depan tanpa mengambil fokus dari game; tekan lagi untuk melepas."
+  },
+  "beranda": {
+   "nama": "Utama",
+   "label": "Utama",
+   "penjelasan": "Kembali ke tampilan terbaik saat itu: semua panel tertutup, dan susunan, panggung, kamera, spion, serta grafik otomatis lagi. Suara, bahasa, dan mode hemat tidak ikut berubah."
+  }
+ },
+ "halaman": {
+  "balapan": {
+   "nama": "Balapan",
+   "berkas": "pitwall-balapan.json"
+  },
+  "lintasan": {
+   "nama": "Tampilan",
+   "berkas": "pitwall-lintasan-kamera.json"
+  },
+  "latihan": {
+   "nama": "Latihan",
+   "berkas": "pitwall-latihan-analisis.json"
+  }
+ },
+ "pendapat": {
+  "ban_lewat": "Sudah lewat batas aman. Sebaiknya box.",
+  "ban_kuat": "{ban} masih kuat sekitar {lap} lap.",
+  "ban_belum": "Aku butuh satu lap penuh untuk membaca laju ausnya.",
+  "memimpin": "Kita memimpin. Jaga ritme.",
+  "gap_stabil": "Gap ke {kode} stabil.",
+  "tanpa_pit": "Sesi ini tidak butuh strategi pit.",
+  "tanpa_prakiraan": "Game tidak mengirim prakiraan untuk sesi ini.",
+  "trek_basah": "Trek basah. Inters yang paling aman.",
+  "hujan_menit": "Hujan sekitar {menit} menit lagi.",
+  "tanpa_hujan": "Tidak ada tanda hujan.",
+  "bbm_kurang": "Fuel kurang. Lift and coast di ujung lurus.",
+  "bbm_tipis": "Fuel pas-pasan. Jangan boros.",
+  "bbm_aman": "Fuel aman. ERS boleh dipakai menyerang.",
+  "mobil_utuh": "Mobil utuh.",
+  "lap_setara": "Lap terakhir setara yang terbaik.",
+  "rugi_di": "Rugi terbesar di {di}.",
+  "kejadian_kosong": "Belum ada yang perlu dicatat.",
+  "mendengar": "Aku dengar, bicaralah.",
+  "tanya": "Tanya apa saja, aku jawab dari data.",
+  "tidak_hijau": "Hati-hati, trek tidak hijau.",
+  "dekat": "Ada {n} mobil dalam tiga detik darimu.",
+  "sendiri": "Kamu sendirian di bagian trek ini.",
+  "pengaturan": "Suara, tombol, dan tampilan diatur dari sini.",
+  "gap_tren": "Ke {kode} {dekat, select, ya {mendekat} other {menjauh}} {s, n1} detik per lap.",
+  "strategi": "{rencana}. {alasan}",
+  "rusak": "{bagian, @bagian, ^} rusak {pct}%. {ganti, select, ya {Harus diganti.} other {Masih bisa lanjut.}}",
+  "lap_lambat": "Lap terakhir {s, n2} detik lebih lambat dari terbaik.",
+  "kejadian": "Terakhir: {judul, _}, lap {lap}."
+ },
+ "sumber": {
+  "menyambung": {
+   "judul": "Menyambung ke server garasi",
+   "rinci": "Biasanya kurang dari sedetik.",
+   "kata": "menyambung"
+  },
+  "putus": {
+   "kata": "server terputus",
+   "judul": "Server garasi terputus",
+   "rinci": "Dicoba lagi terus sampai tersambung."
+  },
+  "gagal": {
+   "kata": "telemetri gagal",
+   "judul": "Aplikasi telemetri gagal menyala",
+   "rinci": "{sebab, select, kosong {Sebabnya belum diketahui} other {{sebab}}}."
+  },
+  "menyala": {
+   "kata": "telemetri menyala",
+   "judul": "Aplikasi telemetri sedang menyala",
+   "rinci": "Biasanya beberapa detik.",
+   "sebab": "{sebab}."
+  },
+  "game": {
+   "kata": "siap, menunggu game",
+   "judul": "Siap, menunggu game",
+   "rinci": "Masuk ke lintasan di F1 25, datanya muncul sendiri."
+  },
+  "sesi": {
+   "kata": "siap, menunggu sesi",
+   "judul": "Siap, menunggu sesi",
+   "rinci": "Game sudah mengirim data. Mulai sesi di lintasan."
+  },
+  "istirahat": {
+   "judul": "Kru sedang istirahat",
+   "rinci": "Belum ada sesi yang berjalan."
+  }
+ },
+ "balapan": {
+  "spion": "Spion: {kode, select, kosong {mobil} other {{kode}}} tepat di belakangmu"
+ },
+ "kamera": {
+  "siaran": "Sutradara",
+  "semua": "Seluruh trek",
+  "ikuti": "Mobilku",
+  "duel": "Duel",
+  "atas": "Dari atas"
+ },
+ "panggung": {
+  "otomatis": "Panggung otomatis",
+  "lintasan": "Tetap di lintasan",
+  "mobil": "Tetap di mobilku",
+  "mobilku": "Mobilku",
+  "trek": "Lintasan",
+  "aria": "Panggung dan kamera",
+  "grafik": "Grafik lap",
+  "kemudi": "Data mengemudi"
+ },
+ "tingkat": {
+  "0": "Aman",
+  "1": "Perhatikan",
+  "2": "Bertindak",
+  "belum": "Belum tahu"
+ },
+ "tajuk": {
+  "awal": "Membaca data pertama",
+  "aria": "{t, select, 2 {Bertindak} 1 {Perhatikan} other {Aman}}: {teks}"
+ },
+ "tur": {
+  "awal": {
+   "judul": "Selamat datang di PitCall",
+   "isi": "Ini garasi timmu. Lima orang mengurus balapanmu, dan semua yang ada di sini bisa diklik."
+  },
+  "dinding": {
+   "judul": "Dinding layar",
+   "isi": "Klasemen, peta trek, ban, dan cuaca. Klik satu layar untuk membesarkannya."
+  },
+  "meja": {
+   "judul": "Meja lintasan",
+   "isi": "Trek 3D dengan semua mobil. Di sini tim berdebat saat ada kejadian."
+  },
+  "papan": {
+   "judul": "Papan strategi",
+   "isi": "Kapan masuk pit dan alasannya, dari Ahli Strategi."
+  },
+  "mobil": {
+   "judul": "Mobilmu",
+   "isi": "Bagian yang rusak menyala di sini. Setelan mobil juga ada di sini."
+  },
+  "performa": {
+   "judul": "Performance Engineer",
+   "isi": "Mencari tempat waktumu hilang, dan membandingkan lap."
+  },
+  "baris": {
+   "judul": "Baris di bawah selalu ada",
+   "isi": "Semua fitur dan keadaannya sekarang. Yang butuh perhatian akan menyala."
+  },
+  "nama": "Perkenalan",
+  "langkah": "Langkah {i} dari {n}",
+  "lanjut": "Lanjut",
+  "selesai": "Selesai",
+  "lewati": "Lewati",
+  "ai": {
+   "judul": "Kru sudah bisa menjawab",
+   "isi": "Semuanya jalan tanpa AI online. Bila mau bertanya bebas, pasang key Gemini milikmu, sekarang atau nanti di Pengaturan.",
+   "tombol": "Pasang key Gemini",
+   "lanjut": "Lanjut"
+  },
+  "game": {
+   "judul": "Sambungkan gamenya",
+   "isi": "Di F1 25, telemetri dinyalakan sekali saja. Setelah itu PitCall ikut hidup setiap kamu balapan.",
+   "tombol": "Lihat caranya"
+  }
+ },
+ "fitur": {
+  "gap": {
+   "guna": "Seberapa jauh mobil depan dan belakang, mendekat atau menjauh, dan apakah undercut masuk akal.",
+   "rel": "Gap",
+   "judul": "Gap depan dan belakang",
+   "kata": "interval undercut tren lawan mobil depan belakang"
+  },
+  "mengemudi": {
+   "guna": "Kecepatan, gigi, gas, rem, setir, dan delta terhadap lap terbaikmu.",
+   "rel": "Mengemudi",
+   "judul": "Kecepatan dan pedal",
+   "kata": "live driving speed gigi gear rpm rev throttle gas brake rem steer setir drs brake bias suhu mesin delta sektor lap time invalid"
+  },
+  "kejadian": {
+   "guna": "Catatan semua yang terjadi: penalti, bendera, salip-salipan, dan yang dirapatkan tim.",
+   "rel": "Kejadian",
+   "judul": "Kejadian balapan",
+   "kata": "event log overtake penalti fastest lap bendera"
+  },
+  "radio": {
+   "guna": "Tanya Race Engineer lewat tulisan atau tombol di setir, dan baca lagi jawabannya.",
+   "rel": "Radio",
+   "judul": "Radio",
+   "kata": "race engineer push to talk ptt jawaban latensi stt llm tts tanya"
+  },
+  "pengaturan": {
+   "guna": "Suara, tombol setir, sambungan ke game, dan ambang peringatan.",
+   "rel": "Pengaturan",
+   "judul": "Pengaturan",
+   "kata": "settings udp port forwarder rekam ptt tombol setir volume suara edge piper whisper ambang wear steering lock pelatih cerewet api key bahasa language inggris english"
+  },
+  "strategi": {
+   "guna": "Kapan masuk pit, pakai ban apa, dan alasannya. Menimbang hujan, sisa ban, dan waktu pit stop.",
+   "rel": "Strategi",
+   "judul": "Strategi",
+   "kata": "pit window jendela box stint set ban tyre sets rejoin safety car vsc red flag speed limit undercut"
+  },
+  "klasemen": {
+   "guna": "Urutan semua mobil dengan jarak, ban, pit stop, dan penaltinya.",
+   "rel": "Klasemen",
+   "judul": "Klasemen",
+   "kata": "timing tower standings posisi gap interval pit penalti warning drs hasil akhir final classification grafik posisi"
+  },
+  "lintasan": {
+   "guna": "Peta 3D dengan semua mobil. Kamera bisa mengikutimu, duel terdekat, atau dari atas.",
+   "rel": "Lintasan",
+   "judul": "Lintasan",
+   "kata": "peta trek track map 3d 2d mobil teammate mini sektor"
+  },
+  "ban": {
+   "guna": "Suhu, tekanan, keausan, rem, dan perkiraan sisa umur tiap ban.",
+   "rel": "Ban",
+   "judul": "Ban dan rem",
+   "kata": "tyre tire keausan wear suhu surface inner tekanan pressure blister rem brake temp kompon umur"
+  },
+  "mobil": {
+   "guna": "Bagian mana yang rusak, keausan mesin, dan setelan mobilmu.",
+   "rel": "Mobil",
+   "judul": "Kerusakan dan setup",
+   "kata": "damage rusak sayap wing floor diffuser sidepod gearbox engine mesin mgu ice fault setup camber toe suspensi ride height slip roll aero"
+  },
+  "cuaca": {
+   "guna": "Hujan datang kapan dan seberapa yakin, ditambah suhu trek dan udara.",
+   "rel": "Cuaca",
+   "judul": "Cuaca",
+   "kata": "hujan rain prakiraan forecast suhu trek udara akurasi"
+  },
+  "energi": {
+   "guna": "Baterai ERS yang tersisa dan apakah bensin cukup sampai finis.",
+   "rel": "Energi",
+   "judul": "ERS dan fuel",
+   "kata": "ers baterai battery deploy harvest mgu fuel bensin mix lap tersisa"
+  },
+  "pelatih": {
+   "guna": "Tikungan tempat waktumu hilang, penyebabnya, dan aba-aba suara menjelang tikungan itu.",
+   "rel": "Pelatih",
+   "judul": "Pelatih",
+   "kata": "coach tikungan corner aba-aba time loss acuan reference ideal"
+  },
+  "analisis": {
+   "guna": "Bandingkan dua lap tersimpan meter demi meter dengan grafik yang bisa diperbesar.",
+   "rel": "Analisis lap",
+   "judul": "Analisis lap",
+   "kata": "lap analysis bandingkan compare delta grafik telemetri zoom mini sektor best last"
+  }
+ },
+ "semua": {
+  "judul": "Semua fitur",
+  "cari": "Cari: suhu rem, undercut, volume",
+  "cari_aria": "Cari fitur atau data",
+  "tur": "Putar perkenalan",
+  "tunjuk": "Tunjukkan",
+  "kosong": "Tidak ada yang cocok dengan “{q}”. Coba kata lain, misalnya ban, hujan, atau suara.",
+  "cocok": "Cocok: {kata}"
+ },
+ "umum": {
+  "tutup": "Tutup",
+  "muat_ulang": "Muat ulang",
+  "kembali": "Kembali",
+  "lihat": "Lihat",
+  "menunggu_data": "menunggu data",
+  "memuat": "Memuat",
+  "kamu": "Kamu",
+  "beda_lap": "{n, n0+} LAP",
+  "utama": "Utama"
+ },
+ "akar": {
+  "menyala": "Menyalakan lampu garasi",
+  "batas": "Geser batas garasi dan data",
+  "gagal": "Garasi gagal dimuat. {galat}",
+  "rapat": "Rapat: {judul}"
+ },
+ "rel": {
+  "tombol": "Tombol {n}",
+  "nama": "Fitur",
+  "lihat": "Lihat {nama}",
+  "aria": "{judul}: {teks}{t, select, 2 {, bertindak} 1 {, perhatikan} other {}}"
+ },
+ "ban": {
+  "kuat_finis": "kuat sampai finis",
+  "nama": "Ban",
+  "umur": "{n} lap",
+  "umur_kosong": "– lap",
+  "kuat_lap": "kuat sampai lap {lap}"
+ },
+ "keadaan": {
+  "suara": "suara, tombol",
+  "tampilan": "tampilan",
+  "lap_rugi": "lap {lap} {rugi, select, ya {rugi} other {untung}} {s, n2}",
+  "lap_siap": "{n} lap siap",
+  "lap_contoh": "2 lap contoh",
+  "mendengar": "mendengarkan",
+  "bicara": "berbicara",
+  "siap": "siap ditanya",
+  "menunggu": "menunggu sesi",
+  "di_pit": "di pit",
+  "gigi": "gigi {g}",
+  "setara": "seperti terbaik",
+  "beda_laju": "{n} lebih {cepat, select, ya {cepat} other {pelan}}",
+  "gap": "{kode} {s, n1} dtk",
+  "sendirian": "sendirian",
+  "tenang": "tenang",
+  "posisi": "P{p}{arah, select, naik {, naik {n}} turun {, turun {n}} other {}}",
+  "sc": "Safety Car",
+  "vsc": "Virtual SC",
+  "hijau": "hijau",
+  "box": "box lap ini",
+  "tahan": "tahan dulu",
+  "jadwal": "{rencana, _}",
+  "finis": "sampai finis",
+  "tanpa_pit": "tanpa pit",
+  "ban_segar": "masih segar",
+  "ban_finis": "sampai finis",
+  "ban_sampai": "sampai lap {lap}",
+  "ban_salah": "salah ban",
+  "ban_habis": "habis",
+  "ban_panas": "terlalu panas",
+  "ban_hemat": "perlu dihemat",
+  "rusak": "{bagian, @bagian_pendek} {pct}%",
+  "gangguan": "ada gangguan",
+  "utuh": "utuh",
+  "tanpa_prakiraan": "tanpa prakiraan",
+  "hujan_kini": "sedang hujan",
+  "hujan_menit": "hujan {n} mnt",
+  "hujan_mungkin": "mungkin {n}%",
+  "kering": "kering",
+  "cukup": "cukup",
+  "bbm": "bensin kurang",
+  "baterai": "baterai rendah",
+  "rugi_di": "{di} rugi {rugi, n2}",
+  "dua_lap": "butuh dua lap",
+  "rapi": "lap rapi",
+  "kejadian": {
+   "hujan": "hujan dekat",
+   "hujan_turun": "hujan turun",
+   "safety_car": "Safety Car",
+   "hijau": "hijau lagi",
+   "kerusakan": "kerusakan",
+   "penalti": "penalti",
+   "jendela_pit": "jendela pit",
+   "undercut": "undercut",
+   "ban_kritis": "ban habis",
+   "bbm": "bensin kurang",
+   "lain": "{judul, _}"
+  }
+ },
+ "bagian_pendek": {
+  "front_left_wing": "sayap",
+  "front_right_wing": "sayap",
+  "rear_wing": "sayap",
+  "floor": "lantai",
+  "diffuser": "diffuser",
+  "sidepod": "sidepod"
+ },
+ "peran": {
+  "engineer": {
+   "nama": "Race Engineer",
+   "pendek": "Engineer",
+   "bidang": "Merangkum tim dan bicara di radio"
+  },
+  "strategi": {
+   "nama": "Ahli Strategi",
+   "pendek": "Strategi",
+   "bidang": "Pit, undercut, dan rencana stint"
+  },
+  "ban": {
+   "nama": "Ahli Ban",
+   "pendek": "Ban",
+   "bidang": "Suhu, keausan, dan kerusakan"
+  },
+  "cuaca": {
+   "nama": "Ahli Cuaca",
+   "pendek": "Cuaca",
+   "bidang": "Hujan dan suhu trek"
+  },
+  "performa": {
+   "nama": "Performance Engineer",
+   "pendek": "Performa",
+   "bidang": "Waktu lap dan tikungan"
+  }
+ },
+ "istilah": {
+  "drs": {
+   "kata": "DRS",
+   "isi": "Sayap belakang yang boleh dibuka di lurusan bila jaraknya di bawah 1 detik dari mobil depan. Laju bertambah sekitar 10 sampai 15 km/h."
+  },
+  "ers": {
+   "kata": "ERS",
+   "isi": "Baterai yang diisi saat mengerem dan dipakai untuk tenaga tambahan di lurusan."
+  },
+  "undercut": {
+   "kata": "undercut",
+   "isi": "Masuk pit lebih dulu dari lawan supaya ban baru membuatmu lebih cepat, lalu keluar di depannya."
+  },
+  "delta": {
+   "kata": "delta",
+   "isi": "Selisih waktumu sekarang dengan lap terbaikmu di titik yang sama. Minus berarti lebih cepat."
+  },
+  "pit_stop": {
+   "kata": "pit stop",
+   "isi": "Waktu yang hilang untuk masuk pit, ganti ban, dan keluar lagi, dibanding tetap di trek."
+  },
+  "lift_and_coast": {
+   "kata": "lift and coast",
+   "isi": "Lepas gas sebelum titik rem supaya bensin hemat, lalu mengerem seperti biasa."
+  },
+  "inters": {
+   "kata": "Inters",
+   "isi": "Ban untuk trek basah ringan. Ban slick licin saat hujan, ban wet untuk hujan deras."
+  },
+  "safety_car": {
+   "kata": "Safety Car",
+   "isi": "Mobil resmi yang memimpin rombongan pelan saat ada bahaya. Dilarang menyalip."
+  },
+  "aus": {
+   "kata": "aus",
+   "isi": "Karet ban yang sudah habis. Makin aus, cengkeramannya makin turun."
+  },
+  "lap_acuan": {
+   "kata": "lap acuan",
+   "isi": "Lap terbaikmu di sesi ini, atau lap yang dipilih di panel Pelatih."
+  },
+  "grip": {
+   "kata": "grip",
+   "isi": "Cengkeraman ban ke aspal."
+  }
+ },
+ "ucap": {
+  "ringkasan": "P{posisi}, lap {lap}{dari, select, kosong {} other { dari {dari}}}. {satu}. {dua}.",
+  "strategi": "Strategi bilang: {rencana}. {alasan, select, kosong {} other {{alasan}}}",
+  "tadi": "Tadi aku bilang: {ucapan}",
+  "suara_kembali": "Suara kru menyala lagi."
+ },
+ "aksi_teks": {
+  "mentok": "mentok",
+  "mati": "mati",
+  "diam": "diam",
+  "penting": "penting",
+  "ramai": "ramai",
+  "bisu": "bisu",
+  "bersuara": "bersuara",
+  "otomatis": "otomatis",
+  "santai": "santai",
+  "balapan": "balapan",
+  "rapat": "rapat",
+  "lintasan": "lintasan",
+  "mobil": "mobil"
+ },
+ "bahasa_asal": "Teks aslinya berbahasa {bahasa, select, en {Inggris} other {Indonesia}}",
+ "contoh": {
+  "radio": "Gap ke depan 0,9. Push, DRS sudah dekat."
+ },
+ "laptop": {
+  "gagal": "Tidak tersimpan. Coba lagi.",
+  "diam": "Server garasi tidak menjawab. Coba lagi.",
+  "judul": "Laptop ini",
+  "suara": "Race Engineer mengucapkan hasil rapat",
+  "hanya_live": " (hanya di Live)",
+  "hp": "Bisa dilihat dari HP di Wi-Fi yang sama",
+  "buka_hp": "Buka di HP:",
+  "tanpa_alamat": "alamat Wi-Fi tidak ditemukan",
+  "izin": ". HP hanya bisa melihat. Bila tidak terbuka, izinkan Python saat Windows Firewall bertanya, untuk jaringan pribadi saja.",
+  "telemetri_mati": "Aplikasi telemetri mati, jadi data dari game tidak masuk.",
+  "menyalakan": "Menyalakan",
+  "nyalakan": "Nyalakan",
+  "penuh": "Layar penuh (F11)",
+  "log": "Buka log"
+ },
+ "pita": {
+  "kerja": "Kembali kerja",
+  "nyalakan": "Nyalakan lagi",
+  "simulasi": "Lihat balapan simulasi dulu",
+  "trek_lap": ", lap <b>{lap}</b> dari {n}",
+  "trek_ke": ", lap ke-<b>{lap}</b>",
+  "posisi": "Kamu di <p>P{p}</p>{kode, select, kosong {} other {, {gap} detik di belakang <k>{kode}</k>}}.",
+  "terbaik": "Lap terbaikmu <b>{ms, lap}</b>.",
+  "ucapan": "Race Engineer: “{teks}”"
+ },
+ "ucapan": {
+  "rapat": "hasil rapat",
+  "dengar": "Aku dengar, bicaralah",
+  "ptt": "menjawabmu",
+  "menjawab": "Kru sedang menjawab…",
+  "bisu": "suara dibisukan, jawabannya hanya di layar"
+ },
+ "replay": {
+  "kendali": "Kendali replay",
+  "jeda": "Jeda",
+  "putar": "Putar",
+  "laju": "Kecepatan {n} kali",
+  "sebelum": "Kejadian sebelumnya",
+  "waktu": "Waktu replay",
+  "berikut": "Kejadian berikutnya",
+  "tanda": "{jam} {judul}"
+ },
+ "mode": {
+  "live": "Live",
+  "simulasi": "Simulasi",
+  "replay": "Replay",
+  "contoh": "Data contoh"
+ },
+ "kendali": {
+  "cari_tombol": "Cari data (/)",
+  "cari_data": "Cari data",
+  "cari": "Cari",
+  "nama": "Kendali",
+  "sumber": "Sumber data",
+  "replay_simulasi": "Replay simulasi",
+  "replay_asli": "Replay rekaman asli",
+  "replay_simpan": "Replay tersimpan",
+  "siaran": "Kembali ke siaran dari laptop",
+  "pilih_laptop": "Live atau Simulasi dipilih dari laptop.",
+  "susunan": "Susunan layar",
+  "sutradara": "Kamera mengikuti yang berbicara",
+  "santai": "Kru bersantai sekarang",
+  "tampil": "Tampil saat balapan",
+  "selalu_lintasan": "Selalu lintasan",
+  "selalu_mobil": "Selalu mobilku",
+  "lima": "Lima mobil terdekat",
+  "ucapan": "Ucapan Race Engineer",
+  "strip": "Grafik lap selalu tampil",
+  "spion": "Spion saat ada yang mengancam",
+  "warna": "Warna tim",
+  "tweaks": "Tweaks",
+  "kredit": "Kredit mobil: “F1 2026 concept (polygon model)” oleh Qvist_designs, CC BY 4.0, dimodifikasi",
+  "sesi": "{trek}, {sesi}, format {format}, {jam}",
+  "simpanan": "Replay tersimpan ({n})",
+  "tim": "Otomatis, ikut game{tim, select, kosong {} other { ({tim})}}",
+  "kuota": "Rapat dengan Gemini: {balapan} dari {batas_balapan} di balapan ini, {hari} dari {batas_hari} hari ini.",
+  "kuota_aturan": "Sekarang memakai dialog aturan: {status}.",
+  "bahasa": "Bahasa",
+  "bahasa_otomatis": "Ikuti Windows ({nama})",
+  "bahasa_kru": "Bahasa suara dan tombol bicara",
+  "bahasa_sama": "Sama dengan tampilan",
+  "bahasa_hp": "Bahasa dipilih dari laptop dan berlaku untuk semua layar.",
+  "bahasa_gagal": "Bahasa tidak tersimpan. Coba lagi.",
+  "tembaga": "Tembaga",
+  "suara_kru": "Suara kru"
+ },
+ "susunan": {
+  "otomatis": "Otomatis",
+  "santai": "Santai",
+  "balapan": "Balapan",
+  "rapat": "Rapat"
+ },
+ "tweaks": {
+  "cahaya": "Kecerahan",
+  "teks": "Ukuran teks",
+  "putar": "Putar kamera",
+  "obrolan": "Obrolan agent",
+  "diam": "Diam, hanya radio",
+  "penting": "Rapat dan radio",
+  "ramai": "Ramai, termasuk obrolan santai",
+  "fps": "Batas fps",
+  "layar": "Ikut layar",
+  "hemat": "Mode hemat: tanpa pantulan dan bayangan, 30 fps",
+  "ulang": "Kembalikan semua",
+  "tutup": "Tutup tweaks"
+ },
+ "bentang": {
+  "dibanding": "Lap ini dibanding lap terbaikmu",
+  "tanpa_acuan": "Belum ada lap acuan",
+  "acuan": "Lap {lap} jadi acuanmu",
+  "buka_di": "Buka grafiknya di {di}",
+  "buka": "Buka grafik lap",
+  "rugi": "{nama} rugi {s, n2}",
+  "lap_rugi": "Lap {lap} rugi {s, n2}{di, select, kosong {} other {, terbanyak di {di}}}",
+  "lap_terbaik": "Lap {lap} terbaikmu, {s, n2} lebih cepat"
+ },
+ "delta": {
+  "batal_ini": "Lap ini batal",
+  "basah": "Trek basah, lap terbaikmu yang kering bukan pembanding",
+  "belum": "Lap pembanding ada setelah satu lap bersih",
+  "batal": "lap ini batal",
+  "dari": "dari lap terbaikmu",
+  "aria": "{s, n2} detik {cepat, select, ya {lebih cepat} other {lebih lambat}} dari lap terbaik"
+ },
+ "finis": {
+  "tanpa_batas": "Lap ke-{lap}, sesi tanpa batas lap",
+  "slick": "slick licin di trek basah",
+  "belum": "umur ban belum terbaca",
+  "cukup": "ban cukup sampai finis",
+  "habis": "ban habis di lap {lap}",
+  "lap": "Lap {lap} dari {n}",
+  "aria": "Lap {lap} dari {n}. {ban}",
+  "bbm_habis": "bensin habis",
+  "bbm_tipis": "bensin pas-pasan",
+  "finis": "finis",
+  "sisa": "<b>{jam}</b> tersisa di sesi ini, lap ke-{lap}",
+  "lap_b": "Lap {lap}<k> dari {n}</k>",
+  "pintu": "{box, select, ya {box sekarang} other {pit}}{pakai, select, kosong {} other {, {pakai}}}"
+ },
+ "jalan": {
+  "memimpin": "memimpin, jalan kosong di depan",
+  "terakhir": "paling belakang",
+  "tetap": "tetap",
+  "tren": "{dekat, select, ya {mendekat} other {menjauh}} {s, n1}/lap",
+  "aria": "Jarak depan {d, select, kosong {kosong} other {{d}}}, belakang {b, select, kosong {kosong} other {{b}}}",
+  "memimpin_pendek": "memimpin",
+  "lap_depan": "{n, select, 1 {tertinggal lap} other {{n} beriringan, tertinggal lap}}",
+  "lap_belakang": "{biru, select, ya {blue flag, beri jalan} other {unggul satu lap}}",
+  "bebas": "jalan kosong di depan",
+  "bebas_pendek": "kosong"
+ },
+ "setir": {
+  "pit": "batas laju pit",
+  "delta": "ikuti delta",
+  "basah": "trek basah",
+  "setara": "seperti lap terbaik",
+  "drs": "DRS buka",
+  "rem": "rem",
+  "gas": "gas",
+  "aria": "{ada, select, ya {Laju {laju}, gigi {gigi}, gas {gas} persen, rem {rem} persen} other {Laju dan gigi tidak ada}}",
+  "satuan": "km/jam",
+  "baterai": "baterai"
+ },
+ "lap": {
+  "sesi": "Sesi ini",
+  "simulasi": "Simulasi ini, fiktif",
+  "replay": "Replay ini",
+  "contoh": "Contoh, fiktif",
+  "tak_bisa": "Lap ini tidak bisa dibandingkan ({kode}).",
+  "menyiapkan": "Menyiapkan lap contoh",
+  "fiktif": "data fiktif",
+  "dari": "dari",
+  "dengan": "dengan",
+  "banding": "Bandingkan",
+  "terbaik_terakhir": "Terbaik lawan terakhir",
+  "seluruh": "Lihat seluruh lap",
+  "sektor": "Waktu sektor dan mini-sektor",
+  "panjang": "Panjang mini-sektor",
+  "lap": "Lap",
+  "waktu": "Waktu",
+  "s1": "Sektor 1",
+  "s2": "Sektor 2",
+  "s3": "Sektor 3",
+  "acuan": "Acuan",
+  "dilihat": "Dilihat",
+  "grafik": "Grafik waktu, laju, gas, rem, gigi, dan setir di sepanjang lap",
+  "sama": "Hampir sama persis.",
+  "milik": "Milikmu, trek {trek}, {tanggal}",
+  "replay_nama": "Replay ini, {nama}",
+  "rekaman": "rekaman",
+  "opsi": "Lap {lap}, {ms, lap}{terbaik, select, ya {, terbaik} other {}}{batal, select, ya {, batal} other {}}{pit, select, ya {, pit} other {}}",
+  "kepala": "Lap {lap}: ",
+  "ruas_rugi": "{nama} rugi {s, n2}",
+  "ruas_untung": "{nama} untung {s, n2}",
+  "grup": "{nama} ({n} lap)",
+  "baris": "{nama}, lap {lap}",
+  "cerita": "{rugi, select, ya {Rugi} other {Untung}} {s, n2} detik{a, select, kosong {} other {, paling banyak di {a} ({as, n2})}}{b, select, kosong {} other { dan {b} ({bs, n2})}}.",
+  "petunjuk": "Garis tebal lap yang dilihat, putus-putus lap acuan. Seret untuk memperbesar, klik dua kali untuk kembali. {n} titik, tiap {m, n1} m. Setir −1 kiri, +1 kanan.",
+  "laju": "laju <b>{b, n1}</b> / {a, n1} km/h",
+  "gas": "gas <b>{b, n1}</b> / {a, n1}%",
+  "rem": "rem <b>{b, n1}</b> / {a, n1}%",
+  "gigi": "gigi <b>{b}</b> / {a}",
+  "beda": "waktu <b>{s, n3+}</b>"
+ },
+ "jalur": {
+  "waktu": "Waktu",
+  "laju": "Laju",
+  "gas": "Gas",
+  "rem": "Rem",
+  "gigi": "Gigi",
+  "setir": "Setir"
+ },
+ "lintas": {
+  "semua": "Semua",
+  "atas": "Atas",
+  "tersimpan": "Bentuk trek dari lap tersimpan",
+  "digambar": "Bentuk trek sedang digambar",
+  "tunggu": "Bentuk trek digambar begitu mobil berjalan.",
+  "kosong": "Lintasan muncul saat sesi berjalan.",
+  "kamera": "Kamera lintasan",
+  "vsc": "VSC",
+  "formasi": "Formation",
+  "perbesar": "Perbesar",
+  "tutup": "Tutup rincian mobil",
+  "interval": "Interval",
+  "leader": "Leader",
+  "lap_terakhir": "Lap terakhir",
+  "pit": "Pit",
+  "peta_tunggu": "Peta muncul begitu posisi mobil masuk.",
+  "peta": "Peta lintasan dua dimensi",
+  "ban": "{ban}, {n} lap",
+  "peta_mobil": "{ban} {n} lap, terakhir {akhir}",
+  "bentuk": "Bentuk peta",
+  "hemat": "2D hemat",
+  "mobilmu": "Mobilmu",
+  "teammate": "Teammate",
+  "warna": "Warna nama mengikuti timnya",
+  "depan": "{nama} di depan, tertinggal {beda, select, 1 {satu} other {{beda}}} lap, {detik, n1} detik. {belakang, select, kosong {Harusnya memberi jalan.} other {Jangan tertahan, {belakang} {gap, n1} detik di belakang.}}",
+  "rombongan": "{n, select, 2 {Dua} 3 {Tiga} 4 {Empat} 5 {Lima} 6 {Enam} 7 {Tujuh} 8 {Delapan} other {{n}}} mobil beriringan di depan, semuanya tertinggal lap.{belakang, select, kosong {} other { Jangan tertahan, {belakang} dekat di belakang.}}",
+  "akan_dilap": "{nama} {detik, n1} detik di belakang, unggul satu lap. {tempat, select, kini {Beri jalan sekarang.} nanti {Beri jalan di lurusan, {meter} meter lagi.} other {Siap beri jalan.}}",
+  "sudah_lewat": "{lagi, select, kosong {{nama} sudah lewat, lanjut.} other {{nama} sudah lewat. {lagi} menyusul, {detik, n1} detik di belakang.}}",
+  "biru": "Blue flag, {nama} {detik, n1} detik di belakang.",
+  "cepat": "{nama} mendekat cepat, {detik, n1} detik di belakang. Beri jalan.",
+  "bendera_biru": "BLUE FLAG"
+ },
+ "jalur_posisi": {
+  "aria": "Posisi {p, select, kosong {belum ada} other {{p}}}. {isi}"
+ },
+ "klas": {
+  "grafik_kosong": "Terisi setelah lap pertama selesai.",
+  "grafik": "Posisi tiap mobil per lap",
+  "akhir": "Hasil akhir",
+  "pos": "Pos",
+  "pembalap": "Pembalap",
+  "grid": "Grid",
+  "pit": "Pit",
+  "terbaik": "Lap terbaik",
+  "poin": "Poin",
+  "kosong": "Klasemen muncul saat sesi berjalan.",
+  "setim": "setim",
+  "per_lap": "Posisi per lap",
+  "kejadian": "Lihat kejadian balapan",
+  "lap": "lap {n}",
+  "di_pit": "di pit ({n})",
+  "n_pit": "{n} pit",
+  "penalti": "+{n} dtk",
+  "peringatan": "{n} peringatan",
+  "drs": "DRS",
+  "pemimpin": "pemimpin"
+ },
+ "strat": {
+  "kosong": "Rencana muncul saat sesi berjalan.",
+  "tanpa_jendela": "Tidak ada jendela pit di sesi ini.",
+  "jendela_lewat": "Jendela pit lap {i} sampai {j} sudah lewat.",
+  "loss_belum": "Lama pit stop belum terukur",
+  "stint": "Stint",
+  "jendela": "jendela",
+  "set": "Set ban",
+  "set_kosong": "Daftar set ban belum dikirim game.",
+  "segmen": "Satu segmen cincin sama dengan satu lap yang masih disarankan.",
+  "bendera": "Bendera",
+  "hijau": "Lintasan hijau",
+  "jendela_buka": "Jendela pit terbuka sampai lap {j, select, kosong {–} other {{j}}}, idealnya lap {i}.",
+  "jendela_nanti": "Jendela pit buka di lap {i}, terakhir lap {j, select, kosong {–} other {{j}}}.",
+  "loss": "{s, select, kosong {Lama pit stop belum terukur} other {Pit stop menghabiskan sekitar <b>{s} detik</b>}}{keluar, select, kosong {} other {, keluar di <b>P{keluar}</b>}}.",
+  "undercut": "{pakai, select, ya {Peluang undercut} other {Secara gap bisa undercut}} ke <b>{kode}</b>{untung, select, kosong {} other {, untung sekitar {untung, n1} detik}}.",
+  "tak_dipakai": "Tidak dipakai: {alasan, _}",
+  "lap": "Lap <b>{lap}</b>{n, select, kosong {} other { dari {n}}}. {ban} sudah {umur} lap, paling aus <k>{aus, n1}%</k>{sisa, select, kosong {} other {, kira-kira kuat <b>{sisa} lap</b> lagi}}. Bensin {kg, n1} kg ({lebih, n2+} lap).",
+  "stint_daftar": "Stint: {isi}.",
+  "stint_satu": "{no} {ban} {akhir, select, kosong {sekarang} other {sampai lap {akhir}}}",
+  "set_satu": "set {n}, aus {aus}%",
+  "set_umur": "{a} / {b} lap",
+  "set_beda": "{s, n2+} dtk",
+  "terpasang": "terpasang",
+  "terpakai": "terpakai",
+  "sesi": "Sesi ini sudah {sc}× Safety Car, {vsc}× VSC, dan {merah}× red flag. Batas laju pit lane {laju} km/jam."
+ },
+ "papan": {
+  "box": "BOX",
+  "tahan": "TAHAN",
+  "nanti": "BOX NANTI",
+  "lanjut": "LANJUT",
+  "aria": "Papan pit: {aksi}",
+  "lap": "LAP {lap}",
+  "sisa": "{n} LAP LAGI"
+ },
+ "cuaca_p": {
+  "kosong": "Prakiraan muncul saat sesi berjalan.",
+  "tanpa": "Sesi ini tidak punya prakiraan cuaca.",
+  "aria": "Prakiraan cuaca",
+  "trek": "garis atas suhu trek",
+  "udara": "garis bawah suhu udara",
+  "waktu": ", angka waktu dalam menit dari sekarang.",
+  "redup": " Yang redup milik sesi berikutnya.",
+  "kini": "<b>{cuaca}</b>. Trek <b>{trek}°C</b>, udara <b>{udara}°C</b>.{dekat, select, kosong {} other { <k>Hujan bisa turun {dekat, plural, =0 {sekarang} other {# menit lagi}}.</k>}}",
+  "tepat": "Prakiraannya tepat.",
+  "meleset": "Prakiraan bisa meleset.",
+  "judul": "Prakiraan",
+  "sekarang": "kini",
+  "naik": "naik",
+  "turun": "turun"
+ },
+ "kej": {
+  "dari_game": "Dari game ({n})",
+  "kosong": "Belum ada kejadian di sesi ini.",
+  "kepala": "{trek}, {sesi}. <k>Jam sesi {jam}, trek {km, n3} km, format data {format}{hz, select, 0 {} other {, {hz} Hz}}.</k>",
+  "rapat": "Yang dirapatkan tim",
+  "tombol": "{semua, select, ya {Sembunyikan} other {Tampilkan}} {n} tekanan tombol"
+ },
+ "rad": {
+  "hanya_laptop": "Bertanya hanya bisa dari laptop.",
+  "mati": "Aplikasi telemetri belum menyala.",
+  "contoh": "Tanya apa saja, misalnya kondisi ban",
+  "pertanyaan": "Pertanyaan ke engineer",
+  "menunggu": "Menunggu",
+  "tanya": "Tanya",
+  "kosong": "Radio belum dipakai di sesi ini. Tahan tombol push-to-talk di setir untuk bertanya.",
+  "jawaban": "Jawaban push-to-talk dan kecepatannya",
+  "kamu": "Kamu: “{teks}”",
+  "tak_jelas": "(suara tidak jelas)",
+  "latensi": "STT {stt, n2}, LLM {llm, n2}, TTS {tts, n2}{mesin, select, kosong {} other { ({mesin})}}, total {total, n2} dtk, target {target, n1}",
+  "otomatis": "otomatis",
+  "judul_tanya": "Tanya engineer",
+  "percakapan": "Percakapan",
+  "rapat": "Rapat terakhir",
+  "rapat_judul": "Rapat: {judul}"
+ },
+ "ban_p": {
+  "kosong": "Data ban belum masuk dari game.",
+  "laju_belum": "laju aus belum terukur",
+  "rusak": "ban rusak",
+  "rem": "rem rusak",
+  "aria": "Ban {roda} aus {aus, n1} persen",
+  "dipakai": "{n} lap dipakai",
+  "laju": "aus <b>{n, n1}%</b> tiap lap",
+  "sisa": "kira-kira <b>{n} lap</b> lagi",
+  "blister": "blister",
+  "aus": "<b>{n, n1}%</b> aus",
+  "suhu": "permukaan <b>{luar}°</b>, dalam <k>{dalam}°C</k>",
+  "suhu_rem": "rem <k>{n}°C</k>",
+  "psi": "<b>{n, n1}</b> psi",
+  "nilai": "{nama} {v}%"
+ },
+ "energi_p": {
+  "rem": "dari rem (MGU-K)",
+  "turbo": "dari turbo (MGU-H)",
+  "bensin": "Bensin",
+  "aria": "Baterai {n} persen, bensin {kg, n1} kilogram",
+  "mj": "{n, n2} MJ",
+  "roda": "ke roda lap ini, mode {mode}",
+  "baterai": "baterai {n, n1}%, {mj, n2} MJ",
+  "bensin_lap": "Bensin <k>{n, n2+} lap</k> {kurang, select, ya {terhadap finis, harus dihemat} other {melewati finis}}",
+  "finis": "finis, {n, n0} lap lagi",
+  "tangki": "{kg, n1} kg di tangki, campuran {mode}."
+ },
+ "gap_p": {
+  "aria": "Riwayat jarak ke mobil depan dan belakang",
+  "drs": "jarak DRS, 1 detik",
+  "kamu": "kamu",
+  "depan": "di depan",
+  "ditahan": "Ahli Strategi menahannya.",
+  "belum": "Undercut belum masuk akal dari jarak ini.",
+  "strategi": "Lihat strategi",
+  "belakang": "di belakang, {n} menit terakhir",
+  "tren": "{dekat, select, ya {mendekat} other {menjauh}} {s, n1}",
+  "banding": "Perbandingan",
+  "lap_terakhir": "lap terakhir <b>{t}</b>",
+  "lap_ini": "lap ini {t}",
+  "undercut": "{pakai, select, ya {Undercut} other {Secara gap bisa undercut}} ke <b>{kode}</b>{untung, select, kosong {} other {, untung sekitar <b>{untung, n1} detik</b>}}.",
+  "tetap": "tetap",
+  "judul_undercut": "Undercut"
+ },
+ "kemudi": {
+  "setir": "Setir {n} derajat",
+  "putaran": "putaran setir",
+  "boleh": "boleh dibuka",
+  "bias": "rem ke depan",
+  "garis": "setir",
+  "kosong": "Belum ada data mobil. Panel ini terisi begitu sesi berjalan.",
+  "drs": "{ada, select, buka {terbuka} boleh {boleh dibuka} other {tertutup}}",
+  "rpm": "/ {n} rpm",
+  "mesin": "mesin <b>{n}°C</b>",
+  "gigi": "gigi saran <b>{n}</b>",
+  "gas": "gas <b>{n}%</b>",
+  "rem": "rem <b>{n}%</b>",
+  "delta": "delta <k>{d}</k>",
+  "sektor": "sektor {n} <b>{t}</b>",
+  "lap": "terakhir <b>{a}</b>, terbaik <b>{b}</b>",
+  "waktu": "Waktu lap"
+ },
+ "mobil_p": {
+  "baterai": "baterai (ES)",
+  "elektronik": "elektronik (CE)",
+  "meledak": "mesin meledak",
+  "macet": "mesin macet",
+  "arb": "anti-roll bar",
+  "tinggi": "ride height",
+  "bodi_aria": "Kerusakan bodi",
+  "tanpa_gangguan": "DRS, ERS, dan mesin tanpa gangguan.",
+  "setup_kosong": "Setup belum dikirim game.",
+  "depan": "depan",
+  "belakang": "belakang",
+  "kunci": "roda mengunci",
+  "selip": "roda selip",
+  "badan": "badan",
+  "gerak_kosong": "Data gerak tambahan belum dikirim game.",
+  "gearbox": "gearbox",
+  "mesin": "mesin",
+  "ice": "ICE",
+  "mguk": "MGU-K",
+  "mguh": "MGU-H",
+  "turbo": "turbo",
+  "drs": "DRS",
+  "ers": "ERS",
+  "gangguan": "Gangguan: {isi, daftar}",
+  "sayap": "sayap",
+  "camber": "camber",
+  "toe": "toe",
+  "suspensi": "suspensi",
+  "bodi": "Bodi",
+  "penggerak": "Penggerak",
+  "setup": "Setup",
+  "roda": "Roda dan suspensi",
+  "setel": "Diferensial <b>{a}%</b> saat gas, <b>{b}%</b> saat lepas gas. Tekanan rem <b>{c}%</b>, bias <b>{d}%</b> ke depan, engine braking <b>{e}%</b>. Bensin awal <b>{f, n1} kg</b>.",
+  "cengkeram": "mencengkeram",
+  "slip": "{keadaan}, slip {n, n1}%",
+  "gerak": "suspensi {mm, n1} mm, laju {v, n1}",
+  "aus": "aus {a, n1}%, ban rusak {b}%, rem rusak {c}%, blister {d}%",
+  "aero": "tinggi aero depan {a, n1} mm, belakang {b, n1} mm",
+  "roll": "roll depan {a, n3} rad, belakang {b, n3} rad"
+ },
+ "pelatih_p": {
+  "rem": "rem terlalu awal",
+  "gas": "gas terlambat",
+  "tengah": "terlalu pelan di tengah",
+  "hilang": "waktu hilang",
+  "buka": "Buka grafik {nama}",
+  "kosong": "Belum ada tikungan yang menonjol. Terisi setelah dua lap bersih.",
+  "lihat": "Lihat grafik lap yang sudah ada",
+  "petunjuk": "Detik yang hilang dibanding lap acuan. Sentuh tikungannya untuk membuka grafik tepat di sana.",
+  "live": "Aba-aba suara dan pilihan lap acuan diatur saat mode Live.",
+  "aba": "Aba-aba terakhir",
+  "semua": "Semua tikungan",
+  "tempat": "Tempat waktumu hilang",
+  "rugi_lap": "rugi di lap {lap}"
+ },
+ "atur": {
+  "deck": "Stream deck dan pintasan",
+  "simpan_tab": "Simpan tab untuk DecKit:",
+  "masukkan": "Masukkan di editor DecKit lewat Tambah tab, lalu Dari berkas.",
+  "global": "Pintasan global aktif",
+  "pintasan": "Pintasan {nama}",
+  "tanpa": "tanpa pintasan",
+  "bawaan": "Kembalikan pintasan bawaan",
+  "isi1": "Volume dan suara Race Engineer",
+  "isi2": "Tombol setir untuk push-to-talk",
+  "isi3": "Port dan format data dari game",
+  "isi4": "Batas keausan, suhu, dan jarak peringatan",
+  "isi5": "Forwarder ke aplikasi lain",
+  "tampilan": "Tampilan garasi",
+  "telemetri": "Aplikasi telemetri",
+  "membaca": "Membaca pengaturan",
+  "demo": "Di demo ini tidak ada aplikasi telemetri. Di laptop, bagian ini mengatur:",
+  "simpan": "Nilai di bawah dibaca dari config.toml. Pilih mode Live untuk mengubahnya.",
+  "hp": "Dari perangkat ini hanya bisa dilihat. Ubah dari laptop.",
+  "semua": "Semua yang ada di layar ini bisa ditekan dari stream deck saat game sedang aktif: {n} aksi lewat <b>http://127.0.0.1:{port}/pitwall/aksi</b>{desktop, select, ya {, atau lewat tombol F13 sampai F24.} other {. Pintasan F13 sampai F24 ada di aplikasi desktop.}}",
+  "gagal": "Dipakai aplikasi lain, jadi tidak bekerja: {isi}. Pilih tombol lain di bawah.",
+  "bahasa": "Bahasa"
+ },
+ "panel": {
+  "juga": "Juga di sini:",
+  "urus": "{nama} yang mengurus ini.",
+  "lepas": "Lepas panel ini, panel berikutnya menggantikannya",
+  "semat": "Tahan panel ini, panel berikutnya terbuka di sebelahnya",
+  "semat_panel": "Tahan panel ini, panel berikutnya terbuka di sebelahnya",
+  "kecil": "Kecilkan",
+  "lebar": "Lebarkan",
+  "kecil_panel": "Kecilkan panel",
+  "lebar_panel": "Lebarkan panel",
+  "tutup": "Tutup (Esc)",
+  "tutup_panel": "Tutup panel",
+  "siap": "Menyiapkan data"
+ },
+ "papan_nama": {
+  "rakban": "Rak ban",
+  "sim": "Simulator",
+  "tv": "Klasemen",
+  "lintasan2d": "Peta",
+  "cuaca_kecil": "Suhu"
+ },
+ "layar": {
+  "kecepatan": "Kecepatan",
+  "ban_belum": "data belum masuk",
+  "aus": "aus {n, n0}%",
+  "ers": "ERS",
+  "fuel": "Fuel",
+  "lap_lebih": "{tanda}{n} lap",
+  "drs_aktif": "DRS aktif",
+  "drs_siap": "DRS siap",
+  "drs_mati": "DRS mati",
+  "tanpa_depan": "tidak ada di depan",
+  "tanpa_belakang": "tidak ada di belakang",
+  "pit": "PIT",
+  "trek_belum": "trek belum terbentuk",
+  "trek": "Trek",
+  "udara": "Udara",
+  "peluang": "Peluang hujan",
+  "tanpa_prakiraan": "Tanpa prakiraan",
+  "race_control": "Race control",
+  "belum_sesi": "Belum ada sesi",
+  "tanpa_rencana": "Tanpa rencana pit",
+  "stint": "Stint",
+  "jendela": "Jendela",
+  "loss": "Pit loss ±{n} dtk",
+  "loss_belum": "Pit loss belum terukur",
+  "keluar": "keluar P{p}",
+  "buka": "buka untuk banding lap",
+  "dua_lap": "butuh dua lap dulu",
+  "terburuk": "Tikungan terburuk",
+  "lap": "lap {lap}{n, select, kosong {} other {/{n}}}",
+  "lap_dari": "lap {lap}{n, select, kosong {} other { dari {n}}}",
+  "terakhir": "terakhir",
+  "terbaik": "terbaik",
+  "tv_lap": "Lap {lap}{n, select, kosong {} other {/{n}}}",
+  "kmh": "km/h"
+ },
+ "cuaca": {
+  "clear": "Cerah",
+  "light_cloud": "Berawan tipis",
+  "overcast": "Mendung",
+  "light_rain": "Hujan ringan",
+  "heavy_rain": "Hujan deras",
+  "storm": "Badai"
+ },
+ "peristiwa": {
+  "SSTA": "Sesi dimulai",
+  "SEND": "Sesi berakhir",
+  "DRSE": "DRS boleh dipakai",
+  "DRSD": "DRS dilarang",
+  "CHQF": "Bendera finis",
+  "LGOT": "Lampu padam, balapan dimulai",
+  "RDFL": "Red flag",
+  "FTLP": "Lap tercepat: {a} ({ms, lap})",
+  "RTMT": "{a} berhenti balapan",
+  "TMPT": "Teammate masuk pit: {a}",
+  "RCWN": "Pemenang balapan: {a}",
+  "PENA": "{jenis, select, waktu {Penalti{s, select, kosong {} other { +{s} dtk}}} drive_through {Drive through} stop_go {Stop and go} grid {Penalti grid} ingat {Penalti belum dijalani} steward {Peringatan steward} dsq {Diskualifikasi} lap {Lap tidak dihitung} keluar {Keluar dari balapan} hitam {Black flag} other {Catatan steward}}: {a}",
+  "SPTP": "Speed trap {v, n1} km/h: {a}",
+  "OVTK": "{a} menyalip {b}",
+  "SCAR": "{vsc, select, ya {VSC} other {Safety Car}} {tahap, select, 0 {keluar} 1 {masuk di lap ini} 2 {ditarik} other {selesai}}",
+  "FLBK": "Flashback",
+  "COLL": "{b, select, kosong {Kontak dengan mobil lain} other {Kontak: {a} dan {b}}}",
+  "BUTN": "Tombol ditekan",
+  "STLG": "Lampu start: {n}",
+  "DTSV": "Drive-through dijalani: {a}",
+  "SGSV": "Stop-go dijalani: {a}",
+  "lain": "Kejadian {kode}"
+ },
+ "obrolan": {
+  "umum": {
+   "0": {
+    "0": "Kopi siapa ini di atas meja lintasan?",
+    "1": "Bukan aku. Punyaku ada namanya.",
+    "2": "Berarti sudah jadi milik umum."
+   },
+   "1": {
+    "0": "Sofa ini terlalu empuk.",
+    "1": "Itu jebakan. Banyak yang tidak bangun lagi."
+   },
+   "2": {
+    "0": "Tadi malam tidur nyenyak?",
+    "1": "Nyenyak. Mimpi pit stop, tapi rapi."
+   },
+   "3": {
+    "0": "Mesin kopinya diservis kapan?",
+    "1": "Lebih sering dari mobilnya."
+   },
+   "4": {
+    "0": "Kamu lihat langit senja tadi?",
+    "1": "Lihat. Sayang garasi cuma punya satu jendela."
+   },
+   "5": {
+    "0": "Makan siang ada apa?",
+    "1": "Nasi goreng. Lagi.",
+    "2": "Aku tidak akan protes."
+   },
+   "6": {
+    "0": "Headset barumu enak?",
+    "1": "Enak. Suara mesin jadi seperti musik."
+   },
+   "7": {
+    "0": "Siapa yang ganti saluran TV?",
+    "1": "Yang bertanya biasanya pelakunya."
+   },
+   "8": {
+    "0": "Lampu garasi ini bikin semua kelihatan bersih.",
+    "1": "Tunggu sampai mekanik datang."
+   },
+   "9": {
+    "0": "Aku mau stretching dulu.",
+    "1": "Bagus. Kursi balap itu tidak ramah punggung."
+   },
+   "10": {
+    "0": "Kamu pernah coba sirkuit ini di simulator?",
+    "1": "Pernah. Temboknya ramah sekali."
+   },
+   "11": {
+    "0": "Tanaman di pojok itu asli?",
+    "1": "Asli. Satu-satunya yang tidak pernah telat rapat."
+   },
+   "12": {
+    "0": "Radio kita jernih sekali hari ini.",
+    "1": "Jangan bilang begitu, nanti rusak."
+   },
+   "13": {
+    "0": "Giliran siapa beli biji kopi?",
+    "1": "Yang terakhir minum.",
+    "2": "Aku baru saja haus."
+   }
+  },
+  "khas": {
+   "cuaca": {
+    "0": {
+     "0": "Awannya bentuknya seperti kelinci.",
+     "1": "Itu laporan resmi?",
+     "2": "Resmi, tapi tidak penting."
+    },
+    "1": {
+     "0": "Anginnya enak sore ini.",
+     "1": "Kamu selalu bilang begitu."
+    }
+   },
+   "performa": {
+    "0": {
+     "0": "Aku hampir pecah rekor di simulator.",
+     "1": "Hampir itu kata yang panjang."
+    },
+    "1": {
+     "0": "Rem lebih lambat, percaya diri lebih banyak.",
+     "1": "Itu juga nasihat hidup?"
+    }
+   },
+   "ban": {
+    "0": {
+     "0": "Ban itu seperti roti. Harus hangat.",
+     "1": "Sekarang aku jadi lapar."
+    },
+    "1": {
+     "0": "Aku suka bau karet baru.",
+     "1": "Kita semua khawatir soal itu."
+    }
+   },
+   "strategi": {
+    "0": {
+     "0": "Rencana A bagus. Rencana B juga bagus.",
+     "1": "Rencana C apa?",
+     "2": "Kopi."
+    },
+    "1": {
+     "0": "Aku menyusun jadwal piket kopi.",
+     "1": "Ada undercut-nya?"
+    }
+   },
+   "engineer": {
+    "0": {
+     "0": "Suaraku enak tidak di radio?",
+     "1": "Seperti penyiar malam."
+    },
+    "1": {
+     "0": "Kalau tenang begini, aku malah curiga.",
+     "1": "Nikmati saja dulu."
+    }
+   }
+  },
+  "sendiri": {
+   "cuaca": {
+    "0": "Awan tipis di barat. Cantik.",
+    "1": "Langitnya bersahabat."
+   },
+   "performa": {
+    "0": "Satu lap lagi. Janji.",
+    "1": "Rem, putar, gas. Rem, putar, gas."
+   },
+   "ban": {
+    "0": "Set ini masih mulus.",
+    "1": "Halo, soft."
+   },
+   "strategi": {
+    "0": "Lebih enak dipikir sambil jalan.",
+    "1": "Papannya sudah rapi."
+   },
+   "engineer": {
+    "0": "Radio aman. Kopi aman.",
+    "1": "Tes, satu dua."
+   }
+  },
+  "telepon": {
+   "0": "Iya, nanti aku kabari.",
+   "1": "Tidak, bukan ban bekas untuk pot.",
+   "2": "Salam untuk orang rumah.",
+   "3": "Paketnya taruh di depan saja."
+  }
+ },
+ "lama": {
+  "pelatih": {
+   "ref": "(ref G",
+   "k_gigi": "Min Gear",
+   "k_keluar": "Exit +100m (Δ)",
+   "k_gas": "Throttle-On (Δ)",
+   "k_min": "Min Speed (Δ)",
+   "k_puncak": "Brake Peak",
+   "k_rem": "Brake Start (Δ)",
+   "k_loss": "Time Loss",
+   "tikungan": "Tikungan",
+   "metrik_kosong": "Belum ada analisis tikungan.",
+   "metrik": "Metrik Per Tikungan (",
+   "keluar": "Exit +100m:",
+   "min": "Min Speed:",
+   "gas": "Throttle Δ:",
+   "rem": "Brake Δ:",
+   "buruk_kosong": "Belum ada kehilangan waktu signifikan yang tercatat.",
+   "buruk": "Ringkasan 3 Tikungan Terburuk",
+   "riwayat": "RIWAYAT ABA-ABA (",
+   "jadwal": "DIJADWALKAN UNTUK LAP BERIKUTNYA (",
+   "aba_kosong": "Belum ada aba-aba yang dikirim. Selesaikan minimal 2 lap untuk melihat koreksi tikungan.",
+   "pemicu": "s · Pemicu",
+   "loss": "Time loss +",
+   "aba_lap": "· LAP",
+   "aba_terakhir": "ABA-ABA TERAKHIR ·",
+   "aba": "Aba-Aba Pelatih (Radio Stub)",
+   "kondisi": "KONDISI RADIO",
+   "terdeteksi": "TIKUNGAN TERDETEKSI",
+   "acuan_pil": "ACUAN (",
+   "delta": "DELTA LIVE",
+   "segarkan": "Refresh",
+   "deteksi": "Deteksi Ulang Tikungan",
+   "lap": "· Lap",
+   "live": "Live (Lap Terakhir",
+   "dianalisis": "Lap Dianalisis",
+   "ambang": "Ambang Loss (detik)",
+   "ideal": "Ideal Lap (Mini-Sektor Terbaik)",
+   "best": "Best Lap (Valid Terbaik)",
+   "acuan": "Lap Acuan",
+   "status": "Status Pelatih",
+   "deteksi_gagal": "Gagal mendeteksi tikungan (pastikan sudah ada lap acuan valid).",
+   "deteksi_ok": "Tikungan berhasil dideteksi ulang dari lap acuan."
+  },
+  "umum": {
+   "mati_off": "NONAKTIF (OFF)",
+   "nyala_on": "AKTIF (ON)"
+  },
+  "radio": {
+   "siap": "SIAP MEMBERI ABA-ABA",
+   "pit": "DIAM (DI PIT)",
+   "bicara": "DIAM (ENGINEER BICARA)",
+   "battle": "DIAM (BATTLE)",
+   "sc": "DIAM (SAFETY CAR / VSC)",
+   "nonaktif": "NONAKTIF"
+  },
+  "mini": {
+   "petunjuk": "Arahkan kursor atau klik segmen lintasan untuk men-zoom grafik ke mini-sektor.",
+   "klik": "s) · Klik untuk zoom grafik",
+   "aria": "Peta Lintasan Mini-Sektor",
+   "netral": "Netral (",
+   "lambat": "B lebih lambat (",
+   "cepat": "B lebih cepat (",
+   "kosong": "Data koordinat lintasan tidak tersedia untuk mini-sektor."
+  },
+  "atur": {
+   "log_kosong": "Belum ada peringatan radio otomatis pada sesi ini.",
+   "log": "Log Radio Otomatis Terbaru",
+   "jawaban": "JAWABAN ENGINEER · LLM",
+   "tombol_tanya": "Tanya Engineer",
+   "memproses": "Memproses...",
+   "tanya": "Pertanyaan ke Engineer",
+   "uji": "Uji Cepat Race Engineer",
+   "lock": "Steering Lock (°)",
+   "hujan": "Info Hujan (menit)",
+   "drs": "DRS Gap (detik)",
+   "fuel": "Margin Fuel (lap)",
+   "suhu_rem": "Suhu Rem (°C)",
+   "suhu_ban": "Suhu Ban (°C)",
+   "wear": "Wear Ban (%)",
+   "kabar_full": "Full (Update Lap + Lap Time + Kejadian)",
+   "kabar_normal": "Normal (Update Lap + Kejadian)",
+   "kabar_minimal": "Minimal (Kejadian Penting)",
+   "kabar_off": "Off (Mati)",
+   "kabar": "Kabar Otomatis Engineer",
+   "nyala": "AKTIF",
+   "status_otomatis": "Status Radio Otomatis",
+   "otomatis": "Radio Otomatis (Tanpa LLM)",
+   "battle": "Diam Battle (< detik)",
+   "jarak": "Jarak Aba-aba (m)",
+   "ambang": "Ambang Loss (detik)",
+   "cerewet_opsi": "Cerewet",
+   "normal": "Normal",
+   "pendiam": "Pendiam",
+   "preset": "Preset Cerewet",
+   "status_pelatih": "Status Pelatih",
+   "cerewet": "Cerewet Pelatih AI",
+   "tidak_ada": "tidak ada",
+   "controller": "Perangkat setir/controller terdeteksi:",
+   "failover": "Failover TTS aktif ke",
+   "frasa": "frasa",
+   "cache": "· Cache:",
+   "terakhir": "· Terakhir:",
+   "aktif": "Status aktif: PTT",
+   "batas": "Timeout Edge (detik)",
+   "laju": "Kecepatan Edge",
+   "suara": "Suara Edge TTS",
+   "tts_mock": "Mock (Teks saja)",
+   "tts_piper": "Piper Lokal (Offline)",
+   "tts_edge": "Edge TTS (Online · ArdiNeural)",
+   "tts": "Engine TTS",
+   "tiny": "tiny (tercepat)",
+   "model": "Model Whisper (Cadangan)",
+   "mock": "Mock (Tes)",
+   "stt_whisper": "Whisper Lokal (Offline)",
+   "stt_gemini": "Gemini Audio (1 Panggilan · Utama)",
+   "stt": "Engine STT",
+   "volume": "Volume Suara Radio (",
+   "cadangan": "Keyboard Fallback",
+   "tombol": "Nomor Tombol Setir",
+   "filter": "Filter Nama Setir",
+   "keyboard": "Keyboard",
+   "setir": "Setir / Joystick (setir USB)",
+   "perangkat": "Perangkat PTT",
+   "ptt": "Push-to-Talk (PTT) & Suara",
+   "rekam": "REKAM AKTIF",
+   "perekam": "Perekam .bin",
+   "target": "Target Forwarder (pisahkan koma)",
+   "teruskan": "AKTIF (TERUSKAN)",
+   "forwarder": "Forwarder UDP",
+   "tidak": "False",
+   "ya": "True",
+   "tukar_auto": "Auto (Deteksi otomatis)",
+   "tukar": "Swap Grid/DriverStatus",
+   "f2026": "2026 (Season Pack · 24 mobil)",
+   "f2025": "2025 (F1 25 Standar · 22 mobil)",
+   "format": "Format UDP",
+   "port": "UDP Port",
+   "host": "UDP Listen Host",
+   "udp": "Koneksi UDP & Forwarder (AiMotor)",
+   "awas_isi": "Aplikasi tetap berjalan penuh — dashboard telemetri & pelatih AI tetap aktif.",
+   "awas": "Peringatan Perangkat & Layanan (",
+   "awas_aria": "Peringatan Perangkat dan Layanan",
+   "simpan": "Simpan Pengaturan",
+   "menyimpan": "Menyimpan...",
+   "muat": "Muat Ulang",
+   "belum_isi": "BELUM DIISI (MODE MOCK)",
+   "terisi": "TERISI",
+   "kunci_dari": ". API Key Gemini dibaca dari",
+   "disimpan_ke": "Semua perubahan disimpan ke",
+   "kepala": "Pengaturan Aplikasi & Radio",
+   "memuat": "Memuat konfigurasi...",
+   "judul": "Pengaturan",
+   "simpan_ok": "Pengaturan disimpan ke config.toml dan langsung diterapkan.",
+   "simpan_ulang": "Pengaturan disimpan ke config.toml. Restart aplikasi agar perubahan port/format UDP atau engine suara aktif.",
+   "gagal_simpan": "Gagal menyimpan pengaturan.",
+   "gagal_muat": "Gagal memuat konfigurasi dari backend.",
+   "contoh_tanya": "Gimana kondisi ban sekarang?",
+   "lokal": "jawaban lokal"
+  }
+ },
+ "bagian_radio": {
+  "front_left_wing": "front wing kiri",
+  "front_right_wing": "front wing kanan",
+  "rear_wing": "rear wing",
+  "floor": "floor",
+  "diffuser": "diffuser",
+  "sidepod": "sidepod"
+ },
+ "peringatan": {
+  "red_flag": "Red Flag! Balapan dihentikan, masuk pit lane.",
+  "penalti": "Penalti {detik} detik diterima.",
+  "batas_trek": "Warning track limit diterima, jaga garis trek.",
+  "teman_pit": "Rekan setim {nama} masuk pit.",
+  "sc": "Full Safety Car keluar, jaga delta positif.",
+  "vsc": "VSC aktif, patuhi delta di setir.",
+  "sc_masuk": "Safety Car masuk, siap restart.",
+  "kuning": "Yellow flag di sektor depan, dilarang overtake.",
+  "biru": "{nama, select, kosong {Blue flag, beri jalan mobil di belakang.} other {Blue flag, {nama} {gap, n1} detik di belakang. Beri jalan.}}",
+  "aus": "Wear ban {ban} {pct, n0} persen. Pertimbangkan box.",
+  "mesin": "Mesin rusak serius, segera menepi.",
+  "drs_rusak": "DRS fault terdeteksi, DRS tidak tersedia.",
+  "ers_rusak": "ERS fault terdeteksi, cek mode baterai.",
+  "rusak": "Kerusakan baru {bagian, @bagian_radio} {pct} persen.",
+  "suhu_ban": "Suhu ban {ban} {suhu} derajat, dinginkan ban.",
+  "suhu_rem": "Suhu rem {ban} {suhu} derajat, atur brake bias.",
+  "hujan": "Hujan diperkirakan {menit} menit lagi, siap inters.",
+  "bbm_kurang": "Fuel defisit {lap, n1~} lap ke finis! Lift and coast.",
+  "bbm_tipis": "Fuel tipis, margin plus {lap, n1~} lap. Jaga konsumsi.",
+  "bbm_tangki": "Fuel tangki sisa {lap, n1~} lap, siap box.",
+  "lawan_pit": "{nama} di {arah} masuk pit lap ini.",
+  "drs_depan": "DRS range ke {nama}, gap {gap, n1~} detik.",
+  "drs_belakang": "{nama} di belakang masuk DRS, gap {gap, n1~}.",
+  "penalti_tambah": "Penalti +{detik} detik, total {total} detik.",
+  "drive_through": "Penalti drive through diterima, box dalam tiga lap.",
+  "stop_go": "Penalti stop and go diterima, masuk pit segera.",
+  "lap_cepat_kamu": "Fastest lap! {ms, lap1}{pendek, select, ya { detik} other {}}.",
+  "lap_cepat": "Fastest lap baru oleh {nama}, {ms, lap1}{pendek, select, ya { detik} other {}}.",
+  "cuaca": "Cuaca berubah ke {kode, select, 0 {Clear} 1 {Light Cloud} 2 {Overcast} 3 {Light Rain} 4 {Heavy Rain} 5 {Storm} other {Weather {kode}}}.",
+  "naik": "Mantap, naik ke P{posisi}.",
+  "turun": "Turun ke P{posisi}, jaga pace.",
+  "lap_akhir": "Last lap! P{posisi}{belakang, select, kosong {} other {, belakang {belakang, n1~} detik}}, push sampai finis.",
+  "kabar_lap": "P{posisi}.{depan, select, kosong {} other { depan {depan} {gap_depan, n1~} detik{tren_depan, select, dekat {, makin dekat} jauh {, makin jauh} other {}}.}}{belakang, select, kosong {} other { belakang {belakang} {gap_belakang, n1~} detik{tren_belakang, select, dekat {, makin dekat} jauh {, makin jauh} other {}}.}}{sisa, select, kosong {} other { sisa {sisa} lap lagi.}}{ms, select, kosong {} other { lap tadi {ms, lap1}{pendek, select, ya { detik} other {}}{banding, select, pb {, personal best} cepat {, lebih cepat {beda, n1~} detik} lambat {, plus {beda, n1~} dari best} other {}}.}}",
+  "sc_jaga": "Safety Car keluar. Jaga delta.",
+  "vsc_jaga": "VSC aktif. Jaga delta.",
+  "hijau": "Lintasan hijau. Push.",
+  "rusak_ringan": "{bagian, @bagian, ^} rusak ringan. Masih bisa lanjut.",
+  "penalti_jaga": "Penalti {detik} detik. Jaga track limits.",
+  "penalti_waktu": "Penalti waktu diterima.",
+  "penalti_grid": "Penalti grid untuk balapan berikutnya.",
+  "penalti_ingat": "Ingat, penaltimu belum dijalani.",
+  "steward": "Peringatan steward{sebab, select, tabrakan {: tabrakan. Hati-hati} batas_trek {: track limits. Jaga garis trek} biru {: blue flag diabaikan. Beri jalan} kuning {: yellow flag diabaikan} pit {: terlalu cepat di pit lane} sc {: terlalu cepat saat Safety Car} other {}}.",
+  "diskualifikasi": "Kita didiskualifikasi.",
+  "lap_dihapus": "Lap ini{ikut, select, berikut { dan berikutnya} sebelum { dan sebelumnya} other {}} tidak dihitung.",
+  "black_flag": "Black flag, steward memanggil kita.",
+  "pelanggaran": "Steward mencatat pelanggaran."
+ },
+ "aba": {
+  "lockup": "{t}, tadi lock-up. Haluskan trail braking.",
+  "wheelspin": "{t}, tadi wheelspin. Haluskan throttle di exit.",
+  "rem_awal": "{t}, brake {m} meter lebih awal.",
+  "gas_awal": "{t}, on throttle {m} meter lebih awal.",
+  "rem_dalam": "{t}, brake {m} meter lebih dalam.",
+  "apex": "{t}, bawa {kph} kph lebih cepat lewat apex.",
+  "gigi": "{t}, coba pakai gear {gigi} di apex.",
+  "keluar": "{t}, buka throttle lebih halus dan awal di exit.",
+  "lepas": "{t}, lepas rem lebih halus menuju apex.",
+  "rem_lambat": "{t}, rem lebih lambat sedikit."
+ },
+ "jawab": {
+  "radio": "Radio bermasalah{sebab, select, kosong {} other {. {sebab}}}",
+  "tak_jelas": "Ulangi pesan, suara tidak jelas.",
+  "dengan_sebab": "{sebab} {jawab}",
+  "belum_ada": "Data belum tersedia.",
+  "sebab": {
+   "sertifikat": "Sertifikat Gemini ditolak, cek antivirus.",
+   "kunci": "Kunci Gemini ditolak.",
+   "kuota": "Kuota Gemini habis.",
+   "lama": "Gemini terlalu lama menjawab.",
+   "penuh": "Gemini sedang penuh.",
+   "internet": "Internet putus.",
+   "batas": "Batas Gemini hari ini tercapai."
+  },
+  "tak_tahu": "Itu di luar dataku. Tanya gap, ban, pit, hujan, atau bensin.",
+  "nama_ragu": "Namanya kurang jelas. Sebut posisinya saja.",
+  "nama_asing": "Nama itu tidak ada di sesi ini.",
+  "kosong_ulang": "Belum ada yang bisa diulang.",
+  "diam": "Oke, aku diam. Yang genting tetap kusampaikan.",
+  "bicara": "Oke, aku bicara lagi.",
+  "copy": "Copy.",
+  "dua": "{a} {b}",
+  "tiga": "{a} {b} {c}",
+  "memimpin": "Kamu P1, tidak ada mobil di depan.",
+  "paling_belakang": "Tidak ada mobil di belakangmu.",
+  "gap_depan": "Gap ke depan {gap, n1} detik, {nama}{tren, select, dekat {, makin dekat} jauh {, makin jauh} other {}}.{drs, select, ya { Kamu dalam jarak DRS.} other {}}",
+  "gap_belakang": "Gap ke belakang {gap, n1} detik, {nama}{tren, select, dekat {, makin dekat} jauh {, makin jauh} other {}}.{drs, select, ya { Dia dalam jarak DRS.} other {}}",
+  "gap_nama": "{nama} P{posisi}, {gap, n1} detik di {arah, select, depan {depan} other {belakang}}mu.",
+  "posisi": "Kamu P{posisi}, lap {lap}{dari, select, kosong {} other { dari {dari}}}.",
+  "teman_kosong": "Teammate tidak ada di sesi ini.",
+  "klasemen": "{daftar}.",
+  "ban": "Ban {ban}, {umur} lap, aus {aus, n0} persen di {roda, @roda}.{suhu, select, kosong {} other {{panas, select, ya { Kepanasan, {suhu} derajat.} other { Suhu {suhu} derajat.}}}}",
+  "ban_lawan": "{nama} pakai {ban}, umur {umur} lap.",
+  "pit_lawan": "{nama} {di_pit, select, ya {sedang di pit} other {{n, plural, =0 {belum pit} other {sudah pit # kali}}}}. Ban {ban}, {umur} lap.",
+  "rencana": "{rencana}.{alasan, select, kosong {} other { {alasan}}}",
+  "pit_jendela": "Pit window lap {awal} sampai {akhir}.",
+  "pit_kosong": "Tidak ada jadwal pit sekarang.",
+  "pit_sebab": "{sebab, select, pit_window_open {Pit window sudah buka} high_tyre_wear {Ban sudah aus, pertimbangkan box} heavy_wing_damage {Sayap rusak berat, pertimbangkan box} unserved_pit_penalty {Penalti pit belum dijalani} rain_on_slicks {Trek basah, pertimbangkan inters} dry_on_wets {Trek kering, pertimbangkan slick} other {Data mendukung box}}.",
+  "pit_keluar": "Kalau box sekarang, perkiraan keluar di P{posisi}.",
+  "pit_keluar_kosong": "Perkiraan keluar pit belum terbaca.",
+  "ban_ganti": "Berikutnya {ban}. {rencana}.",
+  "ban_ganti_kosong": "Ban berikutnya belum diputuskan.",
+  "hujan_kini": "{cuaca, @cuaca} sekarang.{menit, select, kosong {} other { Reda sekitar {menit} menit lagi.}}",
+  "hujan_nanti": "Hujan sekitar {menit} menit lagi, peluang {persen} persen. Sekarang {cuaca, @cuaca, _}.",
+  "kering": "{cuaca, @cuaca}. {ada, select, ya {Belum ada tanda hujan{persen, select, kosong {} 0 {} other {, peluang tertinggi {persen} persen}}.} other {Prakiraannya belum terbaca.}}",
+  "bbm": "{keadaan, select, kurang {Bensin kurang {lap, n1} lap. Lift and coast.} tipis {Bensin pas-pasan, lebih {lap, n1} lap.} other {Bensin aman, lebih {lap, n1} lap.}}",
+  "bbm_tangki": "Bensin cukup untuk {lap, n1} lap.",
+  "ers": "Baterai {pct, n0} persen.",
+  "drs_boleh": "DRS bisa dipakai.",
+  "drs_rusak": "DRS rusak, tidak bisa dipakai.",
+  "drs_belum": "DRS belum bisa dipakai.{dekat, select, ya { Jaraknya sudah cukup, tunggu zona DRS.} other {{gap, select, kosong {} other { Gap ke depan {gap, n1} detik.}}}}",
+  "utuh": "Mobil bersih, tidak ada kerusakan.",
+  "rusak": "{bagian, @bagian, ^} rusak {pct} persen{dua, select, kosong {} other {, {dua, @bagian} {pct_dua} persen}}.",
+  "rem": "Rem {roda, @roda} paling panas, {suhu} derajat.{panas, select, ya { Dinginkan dulu.} other {}}",
+  "suhu_trek": "Trek {trek} derajat, udara {udara} derajat.",
+  "penalti": "{detik, select, 0 {{jalani, select, drive_through {Ada drive through yang belum dijalani} stop_go {Ada stop and go yang belum dijalani} other {Tidak ada penalti}}} other {Penalti {detik} detik{jalani, select, drive_through {, ditambah drive through} stop_go {, ditambah stop and go} other {}}}}{warning, select, 0 {, tidak ada warning} other {, {warning} warning}}.",
+  "lap": "Sisa {sisa} lap, sekarang lap {lap} dari {dari}.",
+  "lap_akhir": "Ini lap terakhir.",
+  "lap_waktu": "Lap {lap}{menit, select, kosong {} other {, sisa {menit} menit}}.",
+  "laju": "Lap tadi {ms, lap1}{arah, select, cepat {, {beda, n1} detik lebih cepat dari acuan} lambat {, {beda, n1} detik di atas acuan} sama {, sama dengan acuan} other {}}.",
+  "delta": "Sekarang {detik, n1} detik lebih {arah, select, cepat {cepat} other {lambat}} dari acuan.",
+  "lap_pertama": "Belum ada lap yang selesai.",
+  "lap_terbaik": "{ms, select, kosong {Kamu belum punya waktu lap.} other {Lap terbaikmu {ms, lap1}.}} {nama, select, kosong {Itu yang tercepat.} other {Tercepat {nama}, {tercepat, lap1}.}}",
+  "sc": "{tipe, select, sc {Safety Car masih di trek.} vsc {VSC masih aktif.} formasi {Masih formation lap.} other {Tidak ada Safety Car.}}{kapan, select, ya {{tipe, select, sc { Belum ada tanda masuk.} vsc { Belum ada tanda selesai.} other {}}} other {}}",
+  "bendera": "{warna, select, kuning {Bendera kuning di sekitarmu. Dilarang overtake.} biru {Blue flag, beri jalan mobil di belakang.} other {Tidak ada bendera, lintasan bebas.}}",
+  "tikungan": "{t} paling rugi, {detik, n2} detik{dua, select, kosong {} other {, lalu {dua}}}.",
+  "tikungan_kosong": "Belum ada pembanding tikungan.",
+  "mikrofon": "Mikrofon tidak terdeteksi.",
+  "tak_bisa_dengar": "Pengenal ucapan belum terpasang di laptop ini.",
+  "belum_diunduh": "Tanpa Gemini, pengenal ucapan perlu diunduh dulu di Pengaturan.",
+  "memimpin_lap": "Kamu P1. {isi}",
+  "lap_depan": "{n, select, 1 {{nama} {detik, n1} detik di depan, tertinggal {beda, select, 1 {satu} other {{beda}}} lap.} other {{n} mobil tertinggal lap di depan, terdekat {nama}, {detik, n1} detik.}}",
+  "lap_depan_kosong": "Tidak ada mobil tertinggal lap di dekat depanmu.",
+  "melap": "{biru, select, ya {Blue flag. } other {}}{nama} {detik, n1} detik di belakang, unggul satu lap.{biru, select, ya { Beri jalan.} other {}}",
+  "melap_kosong": "Tidak ada yang mau melewatimu satu lap.",
+  "jumlah_lap": "{n, select, 0 {Belum ada mobil yang tertinggal satu lap.} other {{n} mobil sudah tertinggal satu lap atau lebih.}}",
+  "jumlah_salip": "{n, select, 0 {Belum ada overtake untuk posisi} other {{n} overtake untuk posisi}}{lap, select, 0 {.} other {, dan {lap} mobil tertinggal lap yang kamu lewati.}}",
+  "pit_tercepat": "{aku, select, ya {Pit stop tercepat punyamu, {detik, n1} detik.} other {Pit stop tercepat {nama}, {detik, n1} detik.{punyaku, select, kosong {} other { Punyamu {punyaku, n1}.}}}}",
+  "pit_tercepat_kosong": "Belum ada pit stop yang tercatat."
+ },
+ "alat": {
+  "mikrofon": "Mikrofon tidak terdeteksi. Push-to-talk tidak bisa mendengar; yang lain tetap jalan.",
+  "setir": "Setir \"{nama}\" tidak terdeteksi. Push-to-talk memakai tombol {tombol}.",
+  "setir_belum": "Tombol radio di setir belum dipilih. Push-to-talk memakai tombol {tombol}; pilih tombol setirnya di Pengaturan.",
+  "piper": "Suara Piper belum terpasang, jadi kru hanya tampil sebagai teks.",
+  "piper_cadangan": "Suara cadangan tanpa internet belum terpasang. Bila internet putus, kru hanya tampil sebagai teks.",
+  "whisper": "Pengenal ucapan Whisper belum terpasang, jadi push-to-talk tidak bisa mendengar tanpa Gemini.",
+  "whisper_unduh": "Pengenal ucapan belum diunduh, jadi push-to-talk tidak bisa mendengar tanpa Gemini. Unduh di Pengaturan."
+ },
+ "suara_aksen": {
+  "gb": "aksen Inggris",
+  "ie": "aksen Irlandia",
+  "us": "aksen Amerika"
+ },
+ "desktop": {
+  "paket_rusak": "Berkas PitCall tidak lengkap. Pasang ulang lewat installernya; datamu tidak hilang.",
+  "judul": "Menyiapkan garasi",
+  "berkas": "Berkas garasi",
+  "telemetri": "Aplikasi telemetri",
+  "server": "Server garasi",
+  "garasi": "Membuka garasi",
+  "belum_bisa": "Garasi belum bisa dibuka",
+  "tombol_folder": "Pilih folder",
+  "tombol_ulang": "Coba lagi",
+  "tombol_lewati": "Buka tanpa game",
+  "tombol_log": "Buka log",
+  "dialog_folder": "Pilih folder kode PitCall",
+  "folder_tidak_ada": "Folder kode PitCall tidak ditemukan. Pilih foldernya sekali saja.",
+  "folder_salah": "Folder itu bukan kode PitCall: tidak ada pitwall dan backend di dalamnya.",
+  "periksa": "Memeriksa berkas",
+  "python": "Menyiapkan Python, sekali saja, beberapa menit",
+  "paket_gagal": "Paket Python tidak terpasang. Periksa sambungan internet, lalu coba lagi.",
+  "bangun": "Kode web berubah, membangun halaman terbaru",
+  "bangun_gagal": "Halaman web tidak bisa dibangun. Rinciannya ada di log.",
+  "bangun_lama": "Kode web terbaru gagal dibangun, memakai yang lama",
+  "berkas_siap": "Berkas siap",
+  "python_gagal": "Python tidak bisa dijalankan: {sebab}",
+  "penjaga_gagal": "Penjaga proses berhenti sebelum siap.",
+  "penjaga_berhenti": "Penjaga proses berhenti. Tekan Coba lagi untuk menyalakan semuanya.",
+  "t_cari": "Mencari aplikasi telemetri",
+  "t_dipakai": "Aplikasi telemetri sudah menyala, dipakai apa adanya",
+  "t_nyala": "Menyalakan aplikasi telemetri",
+  "t_siap": "Aplikasi telemetri menyala, mendengarkan game",
+  "t_berhenti": "Aplikasi telemetri berhenti sendiri: {sebab}",
+  "t_lambat": "Aplikasi telemetri belum menjawab, garasi menyambung sendiri nanti",
+  "t_lewati": "Dilewati, hanya Simulasi dan Replay",
+  "t_tanpa": "Dibuka tanpa aplikasi telemetri",
+  "t_menyerah": "Berhenti {n} kali dalam semenit: {sebab}",
+  "t_lagi": "Dinyalakan lagi setelah berhenti sendiri ({sebab})",
+  "s_nyala": "Menyalakan server garasi",
+  "s_dipakai": "Garasi lain sudah menyala di port {port}, dipakai apa adanya",
+  "s_port_habis": "Port {awal} sampai {akhir} dipakai program lain. Tutup salah satunya, lalu coba lagi.",
+  "s_siap": "Server garasi menyala",
+  "s_port_lain": "Port {awal} dipakai program lain, garasi memakai {port}",
+  "s_berhenti": "Server garasi berhenti sendiri: {sebab}",
+  "s_diam": "Server garasi tidak menjawab dalam 25 detik.",
+  "s_menyerah": "Server garasi berhenti berulang kali: {sebab}",
+  "halaman": "Halaman garasi berulang kali berhenti. Coba nyalakan Mode hemat di Tweaks.",
+  "kode": "kode {kode}",
+  "jatuh_memori": "galat memori di pustaka perangkat, 0xC0000005",
+  "jatuh_tumpukan": "galat tumpukan, 0xC0000409",
+  "jatuh_luar": "dihentikan dari luar"
+ },
+ "kunci": {
+  "judul": "Gemini dengan key sendiri",
+  "tanpa": "PitCall sudah lengkap tanpa AI online: telemetri, strategi, peringatan, pelatih, dan push-to-talk dijawab dari data di laptop ini.",
+  "tambah": "Dengan key Gemini milikmu, kru bisa menjawab pertanyaan bebas, berdebat lebih kaya saat rapat, dan mengenali ucapan lebih baik. Angka dan strategi tetap dihitung di laptop.",
+  "buat": "Key bisa dibuat gratis di <a>Google AI Studio</a>. Pemakaiannya mengikuti jatah atau tagihan akun Google milikmu.",
+  "data": "Di layanan gratis, Google bisa memakai pertanyaan dan jawabannya untuk mengembangkan produknya, dan peninjau manusia bisa membacanya, jadi jangan sebut hal pribadi. Pemakainya harus berumur 18 tahun ke atas. Lihat <a>ketentuan resminya</a>.",
+  "langganan": "Langganan aplikasi obrolan seperti ChatGPT Plus, Claude Pro, atau Google AI Pro berbeda dari key API, jadi tidak bisa dipakai masuk ke PitCall.",
+  "simpan_di": "Disimpan terenkripsi di Credential Manager Windows, hanya untuk akunmu di laptop ini.",
+  "isian": "Key Gemini",
+  "tempel": "Tempel key di sini",
+  "pasang": "Pasang",
+  "ganti": "Ganti key",
+  "batal": "Batal",
+  "hapus": "Hapus",
+  "hapus_yakin": "Ya, hapus key",
+  "coba": "Coba sambungan",
+  "mencoba": "Mencoba sambungan",
+  "terpasang": "Terpasang, berakhiran <b>{ekor}</b>",
+  "terpasang_env": "Terpasang dari berkas .env di laptop ini. Key yang dipasang di sini akan didahulukan.",
+  "belum": "Belum ada key. Kru memakai jawaban lokal.",
+  "belum_hp": "Key hanya bisa dipasang dari laptop.",
+  "pakai": "Hari ini {n} dari {batas} permintaan, menurut hitungan aplikasi.",
+  "batas": "Batas harian",
+  "batas_isi": "Setelah tercapai, kru memakai jawaban lokal sampai besok.",
+  "hasil": {
+   "berhasil": "Berhasil. Key dikenali dan sambungannya lancar.",
+   "salah": "Key ditolak. Periksa salinannya; key yang baru dibuat bisa butuh sekitar semenit.",
+   "dibatasi": "Key dikenali, tetapi dibatasi. Izinkan Gemini API untuk key ini di Google AI Studio.",
+   "kuota": "Key benar, tetapi jatahnya habis. Kru memakai jawaban lokal sampai jatahnya kembali.",
+   "internet": "Google tidak bisa dihubungi. Periksa sambungan internet.",
+   "antivirus": "Sambungannya diperiksa antivirus dan sertifikatnya ditolak. Kecualikan PitCall dari pemeriksaan HTTPS antivirusmu.",
+   "lain": "Google menjawab dengan galat yang tidak dikenal. Coba lagi sebentar lagi."
+  },
+  "diam": "Server garasi tidak menjawab. Key belum diubah."
+ },
+ "pasang": {
+  "radio": "Bicara lewat radio",
+  "game": "Telemetri di F1 25",
+  "tentang": "Tentang",
+  "game1": "Buka <b>Settings</b>, lalu <b>Telemetry Settings</b>.",
+  "game2": "Ubah <b>UDP Telemetry</b> menjadi <b>On</b>, dan <b>Your Telemetry</b> menjadi <b>Public</b>.",
+  "game3": "Biarkan yang lain: <b>UDP Broadcast Mode</b> Off, <b>UDP IP Address</b> 127.0.0.1, <b>UDP Port</b> 20777, dan <b>UDP Format</b> 2025.",
+  "ucapan_judul": "Unduhan pengenal ucapan",
+  "ucapan": "Tanpa Gemini, kru butuh pengenal ucapan untuk mendengarmu. Diunduh sekali, sekitar {mb} MB, dan suaramu tetap di laptop ini.",
+  "ucapan_ada": "Pengenal ucapan siap. Tanpa Gemini, suaramu dikenali di laptop ini.",
+  "mengunduh": "{sudah} dari {mb} MB",
+  "unduh": "Unduh pengenal ucapan",
+  "ulang": "Coba unduh lagi",
+  "diam": "Server garasi tidak menjawab. Coba lagi.",
+  "setir": "Tahan satu tombol di setir untuk bertanya, lepas untuk mendengar jawabannya. Belum punya setir? Pakai F8 di papan ketik.",
+  "setir_cari": "Pilih tombol setir",
+  "setir_tekan": "Tekan tombolnya sekarang",
+  "setir_dapat": "Tombol {n} di {nama} sekarang tombol radiomu.",
+  "setir_diam": "Tidak ada tombol yang ditekan. Yang terlihat: {nama}.",
+  "setir_kosong": "Tidak ada setir atau controller yang terlihat. Sambungkan, lalu ulangi.",
+  "oleh": "oleh Tiara",
+  "tak_resmi": "Proyek penggemar yang tidak resmi. Tidak berafiliasi dengan Formula 1, FIA, EA, atau tim mana pun.",
+  "mobil3d": "Model mobil 3D: F1 2026 concept oleh Qvist_designs, dimodifikasi, <a>CC BY 4.0</a>.",
+  "lisensi": "Lihat semua lisensi"
+ },
+ "rekaman": {
+  "judul": "Rekaman",
+  "garasi": "Replay garasi (beberapa MB)",
+  "garasi_isi": "Balapan yang bisa diputar ulang di layar ini, lengkap dengan suara kru.",
+  "mentah": "Rekaman mentah (sekitar 1 GB per jam)",
+  "mentah_isi": "Semua data dari game, untuk mencari sebab bila ada yang salah. Biasanya tidak perlu.",
+  "ukuran": "{n, plural, =0 {Belum ada berkas.} one {# berkas, {mb}.} other {# berkas, {mb}.}}",
+  "simpan": "Yang lama",
+  "simpan_semua": "Simpan semua",
+  "simpan_n": "Hapus otomatis, sisakan {n} terbaru",
+  "yakin": "{n, plural, one {# berkas lama akan dihapus sekarang dan tidak bisa dikembalikan.} other {# berkas lama akan dihapus sekarang dan tidak bisa dikembalikan.}}",
+  "ya": "Ya, hapus",
+  "batal": "Batal",
+  "ulang": "Berlaku setelah aplikasi telemetri dinyalakan lagi.",
+  "mentah_mati": "Nyalakan aplikasi telemetri dulu untuk mengubahnya.",
+  "gagal": "Pilihannya tidak tersimpan. Coba lagi."
+ },
+ "kabar": {
+  "utama": "Tampilan utama",
+  "sudah_utama": "Sudah di tampilan utama",
+  "kembali": "Mundur satu langkah",
+  "buka": "{nama}",
+  "tutup": "{nama} ditutup",
+  "gulir_kosong": "Tidak ada panel untuk digulir",
+  "gulir_atas": "Sudah paling atas",
+  "gulir_bawah": "Sudah paling bawah",
+  "tanpa_panel": "Buka satu panel dulu",
+  "lebar": "{nyala, select, ya {Panel dilebarkan} other {Panel dikecilkan}}",
+  "tahan": "{nyala, select, ya {Panel ditahan, yang berikutnya di sebelahnya} other {Panel dilepas}}",
+  "semua": "{nyala, select, ya {Semua fitur} other {Semua fitur ditutup}}",
+  "kamera": "Kamera: {nama}",
+  "kamera_nanti": "Kamera: {nama}, tampak saat lintasan tampil",
+  "kamera_2d": "Kamera: {nama}. Peta 2D tidak memakai kamera",
+  "panggung": "Panggung: {nama}",
+  "panggung_nanti": "Panggung: {nama}, tampak saat sesi berjalan",
+  "susunan": "Susunan: {nama}",
+  "spion": "{nyala, select, ya {Spion selalu tampil} other {Spion otomatis}}",
+  "strip": "{nyala, select, ya {Grafik lap selalu tampil} other {Grafik lap otomatis}}",
+  "hemat": "{nyala, select, ya {Mode hemat} other {Mode hemat mati}}",
+  "obrolan": "{nyala, select, ya {Obrolan kru menyala} other {Obrolan kru mati}}",
+  "bisu": "{nyala, select, ya {Suara dibisukan} other {Suara menyala lagi}}",
+  "sembunyi": "Ucapan disembunyikan",
+  "ulangi": "Ulangi ucapan",
+  "ulangi_kosong": "Belum ada ucapan untuk diulang",
+  "ringkasan": "Ringkasan",
+  "ringkasan_kosong": "Belum ada sesi untuk diringkas",
+  "tanya": "Tanya strategi",
+  "tanya_kosong": "Belum ada sesi untuk ditanyakan",
+  "bahasa": "Bahasa: {nama}",
+  "bahasa_hp": "Bahasa hanya bisa diganti dari laptop",
+  "penuh": "Layar penuh",
+  "jendela": "Jendela PitCall",
+  "hanya_desktop": "Hanya di aplikasi desktop",
+  "sesi_baru": "Sesi baru, susunan otomatis lagi"
+ },
+ "tanda": {
+  "bisu": "Suara dibisukan",
+  "bisu_lepas": "bunyikan",
+  "susunan": "Susunan dikunci: {nama}",
+  "panggung": "Panggung dikunci: {nama}",
+  "obrolan": "Obrolan kru mati",
+  "obrolan_lepas": "nyalakan",
+  "tenang": "Kru diam, hanya yang genting",
+  "tenang_lepas": "bilang \"bicara lagi\"",
+  "lepas": "lepas",
+  "aria": "Keadaan yang tidak biasa"
+ }
+}

@@ -1,0 +1,29 @@
+/** Langit senja di luar jendela: gradasi, awan tipis, siluet tribun, pohon, dan lampu trek. */
+import * as THREE from "three";
+
+let t: THREE.CanvasTexture | null = null;
+export function teksturLangit() {
+  if (t) return t;
+  const el = document.createElement("canvas");
+  el.width = 1024; el.height = 512;
+  const c = el.getContext("2d")!;
+  const g = c.createLinearGradient(0, 0, 0, 512);
+  [[0, "#2c3f6b"], [0.32, "#6a6f97"], [0.55, "#c98a78"], [0.7, "#f2aa6b"], [0.78, "#ffd08a"], [1, "#8a5a4c"]].forEach(([p, w]) => g.addColorStop(p as number, w as string));
+  c.fillStyle = g; c.fillRect(0, 0, 1024, 512);
+  let b = 11;
+  const acak = () => ((b = (b * 16807) % 2147483647) / 2147483647);
+  c.filter = "blur(9px)";
+  for (let i = 0; i < 16; i++) { c.fillStyle = `rgba(255,${190 + acak() * 40},${160 + acak() * 40},${0.08 + acak() * 0.14})`; c.beginPath(); c.ellipse(acak() * 1024, 60 + acak() * 260, 90 + acak() * 180, 5 + acak() * 9, -0.04, 0, 7); c.fill(); }
+  c.filter = "none";
+  c.fillStyle = "#4d4761"; c.beginPath(); c.moveTo(0, 400); for (let x = 0; x <= 1024; x += 16) c.lineTo(x, 372 + Math.sin(x * 0.009) * 16 + Math.sin(x * 0.031 + 1) * 5); c.lineTo(1024, 512); c.lineTo(0, 512); c.fill();
+  c.fillStyle = "#2f2f45"; c.beginPath(); c.moveTo(560, 408); c.lineTo(590, 330); c.lineTo(960, 318); c.lineTo(985, 408); c.fill(); // tribun
+  c.fillStyle = "#ffcf8f"; for (let i = 0; i < 46; i++) if (acak() > 0.35) c.fillRect(606 + i * 7.6, 366 + (i % 3) * 9, 3, 2.4);
+  c.fillStyle = "#282a3c";
+  for (let i = 0; i < 34; i++) { const x = acak() * 1024, h = 24 + acak() * 44; if (x > 540 && x < 1000) continue; c.beginPath(); c.ellipse(x, 414 - h * 0.45, 9 + acak() * 9, h * 0.6, 0, 0, 7); c.fill(); }
+  for (const x of [70, 300, 520, 1002]) { c.fillRect(x, 270, 3, 150); c.fillRect(x - 12, 264, 27, 8); c.save(); c.shadowColor = "#fff0cf"; c.shadowBlur = 26; c.fillStyle = "#fff3d8"; c.fillRect(x - 10, 266, 23, 4); c.restore(); }
+  c.fillStyle = "#33333f"; c.fillRect(0, 408, 1024, 104);
+  c.fillStyle = "#e9dccb"; c.fillRect(0, 414, 1024, 3);
+  t = new THREE.CanvasTexture(el);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}

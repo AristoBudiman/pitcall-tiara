@@ -1,0 +1,17 @@
+{"deckit": "tab", "page": {"name": "Practice", "icon": "chart-line", "columns": 5, "buttons": [
+  {"label": "Analysis", "icon": "chart-line", "action": {"type": "hotkey", "keys": "shift+f15"}},
+  {"label": "Coach", "icon": "graduation-cap", "action": {"type": "hotkey", "keys": "shift+f16"}},
+  {"label": "Wheel", "icon": "life-buoy", "action": {"type": "hotkey", "keys": "f13"}},
+  {"label": "Tyres", "icon": "circle-dot", "action": {"type": "hotkey", "keys": "f14"}},
+  {"label": "Up", "icon": "arrow-up", "action": {"type": "hotkey", "keys": "f19"}},
+  {"label": "All", "icon": "layout-grid", "action": {"type": "hotkey", "keys": "shift+f22"}},
+  {"label": "Radio", "icon": "headphones", "action": {"type": "hotkey", "keys": "shift+f19"}},
+  {"label": "Widen", "icon": "maximize-2", "action": {"type": "hotkey", "keys": "f22"}},
+  {"label": "Chatter", "icon": "messages-square", "action": {"type": "hotkey", "keys": "ctrl+f23"}},
+  {"label": "Down", "icon": "arrow-down", "action": {"type": "hotkey", "keys": "f20"}},
+  {"label": "Settings", "icon": "settings", "action": {"type": "hotkey", "keys": "shift+f20"}},
+  {"label": "Events", "icon": "flag-triangle-right", "action": {"type": "hotkey", "keys": "shift+f18"}},
+  {"label": "Summary", "icon": "scroll-text", "action": {"type": "hotkey", "keys": "shift+f23"}},
+  {"label": "Repeat", "icon": "rotate-ccw", "action": {"type": "hotkey", "keys": "f23"}},
+  {"label": "Home", "icon": "house", "action": {"type": "hotkey", "keys": "ctrl+shift+f18"}}
+]}}

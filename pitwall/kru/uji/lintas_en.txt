@@ -1,0 +1,23 @@
+# lapped cars, cars about to lap us, overtakes and the fastest stop
+lap_depan | how far is the car I'm about to lap
+lap_depan | how close is the next backmarker
+lap_depan | any traffic ahead
+lap_depan | who am I about to lap
+lap_depan | is there a lapped car ahead
+siapa:depan | who is ahead
+bendera:biru | any blue flags
+bendera:biru | is that blue flag for me
+melap | who's behind me coming through
+melap | who is lapping me
+melap | who is about to lap me
+jumlah_lap | how many cars have I lapped
+jumlah_lap | how many cars are a lap down
+jumlah_salip | how many cars have I passed
+jumlah_salip | how many overtakes have I made
+pit_tercepat | who had the fastest pit stop
+pit_tercepat | what's the quickest stop
+lap | how many laps to go
+lap | how many laps left
+- | where should I overtake
+- | who is the car ahead going to overtake
+- | how long is a pit stop

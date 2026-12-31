@@ -1,0 +1,62 @@
+gap_depan | how's the gap to the car in front
+gap_depan | is he pulling away ahead
+gap_depan | can I catch the car ahead, how many seconds
+gap_belakang | how's the gap behind
+gap_belakang | is he catching me from behind
+gap_belakang | gap to car behind
+gap_dua | where are the gaps
+gap_nama:ALBON | gap to Albon now
+gap_nama:PIASTRI | is Piastri close
+gap_pemimpin | how many seconds to the leader
+posisi | current position
+posisi_nama:LECLERC | where's Leclerc now
+teman | teammate status
+ban | do the tyres still have life
+ban | will the tyres make it to the end
+ban | tyre age
+ban | my tyres feel gone
+ban_lawan:belakang | what's he on behind
+ban_lawan:NORRIS | Norris tyre age
+pit | box now?
+pit | when's the stop
+pit | how many laps until we box
+- | what's plan B
+pit_keluar | if I box now where do I rejoin
+ban_ganti | what are we putting on next
+hujan | is it raining soon
+hujan | rain update
+bbm | fuel level
+bbm | should I save fuel
+ers | battery
+drs | DRS yet?
+rusak | is the car okay
+rusak | is the damage bad
+penalti | warnings count
+lap | which lap is this
+lap | laps to go
+laju | last lap
+laju | am I going faster
+lap_terbaik | whose is the fastest lap
+sc | is the safety car still there
+bendera | what flag was that
+siapa:belakang | who's behind
+siapa:depan | who am I behind
+klasemen | who are the top five
+pit_lawan:PIASTRI | has Piastri been in
+tikungan | where do I lose the most time
+ringkasan | sum it up
+ulangi | what was that
+diam | don't talk to me
+- | I'm thirsty
+- | put some music on
+- | who's the best engineer
+- | how do I make the tyres last
+- | what's Norris like
+- | how many titles does Hamilton have
+- | which tyre is hottest on Russell's car
+- | when can I rest
+- | what's Verstappen's penalty
+- | is the car behind low on fuel
+- | can we undercut Albon
+- | how are you
+- | I'm tired

@@ -1,0 +1,63 @@
+# Kumpulan penutup: dinilai sekali setelah aturan dianggap selesai.
+gap_depan | depan berapa detik gapnya
+gap_depan | jarak sama mobil depan sekarang berapa ya
+gap_depan | masih bisa ngejar yang depan nggak, berapa detik
+gap_belakang | belakang gapnya berapa
+gap_belakang | berapa detik lagi yang belakang sampai ke aku
+gap_belakang | mobil belakang jauh nggak
+gap_dua | gapku berapa sekarang
+gap_nama:ALBON | gap sama Albon berapa
+gap_nama:PIASTRI | Piastri jauh nggak dari aku
+gap_pemimpin | jarakku ke leader
+posisi | posisi berapa kita
+posisi_nama:LECLERC | Leclerc sekarang di mana
+teman | teammate gimana
+ban | bannya masih bagus nggak
+ban | ban aman sampai finis nggak
+ban | umur ban
+ban | ban udah tipis belum
+ban_lawan:belakang | belakang pakai ban apa
+ban_lawan:NORRIS | Norris bannya umur berapa
+pit | box sekarang?
+pit | kapan stop
+pit | berapa lap lagi kita pit
+pit | plan kita apa
+pit_keluar | kalau pit sekarang keluar P berapa
+ban_ganti | selanjutnya pakai ban apa
+hujan | bentar lagi hujan ya
+hujan | ada hujan nggak nanti
+bbm | sisa bensin
+bbm | harus hemat bensin nggak
+ers | tinggal berapa persen baterainya
+drs | DRS dapet nggak
+rusak | mobil aman?
+rusak | kerusakannya parah nggak
+penalti | udah berapa warning
+lap | lap berapa nih
+lap | berapa lap lagi selesai
+laju | lap tadi bagus nggak berapa waktunya
+laju | aku udah lebih cepat belum
+lap_terbaik | siapa yang paling cepat lapnya
+sc | safety car masih ada
+bendera | bendera apa tadi
+siapa:belakang | siapa belakangku
+siapa:depan | depanku siapa
+klasemen | lima besar siapa
+pit_lawan:PIASTRI | Piastri udah masuk pit belum
+tikungan | aku kehilangan waktu di mana
+ringkasan | rangkuman dong
+ulangi | coba ulang
+diam | jangan bicara dulu ya
+- | aku haus
+- | musik dong
+- | siapa engineer terbaik
+- | gimana supaya ban awet
+- | Norris orangnya gimana
+- | berapa kali Hamilton juara
+- | ban mana yang paling panas di mobil Russell
+- | kapan aku boleh istirahat
+- | penalti Verstappen berapa
+- | mobil belakang bensinnya kurang nggak
+- | bisa undercut Albon nggak
+- | apa kabar
+- | aku capek

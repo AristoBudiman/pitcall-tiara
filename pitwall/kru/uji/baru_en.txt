@@ -1,0 +1,112 @@
+gap_depan | how far is he ahead of me
+gap_depan | what's the interval to the car ahead
+gap_depan | how much is the gap in front
+gap_depan | am I close to the car in front
+gap_depan | seconds to the car ahead
+gap_belakang | how far behind is the next car
+gap_belakang | is he close behind
+gap_belakang | gap to the guy behind please
+gap_belakang | how much gap do I have behind
+gap_dua | what's my gap
+gap_dua | gaps front and back
+gap_nama:PIASTRI | how far is Piastri
+gap_nama:RUSSELL | what's the gap to Russel
+gap_nama:VERSTAPPEN | distance to Verstapen
+gap_pemimpin | how far is the leader
+posisi | where are we in the race
+posisi | which position are we in
+posisi | what place am I
+posisi_nama:ALONSO | where is Alonso running
+posisi_nama:SAINZ | Sainz position
+teman | where is the team mate
+teman | how far is my teammate
+ban | how are my fronts
+ban | are these tyres holding up
+ban | what percent wear are we at
+ban | how old is this set
+ban | tyre condition
+ban | will these tyres last
+ban | are the tyres too hot
+ban_lawan:depan | what compound is the guy in front on
+ban_lawan:belakang | tyres on the car behind
+ban_lawan:PIASTRI | what's Piastri running tyre wise
+pit | when do you want me in
+pit | is it box box
+pit | which lap are we stopping
+pit | how many laps to the stop
+pit | are we boxing
+pit | talk me through the strategy
+pit | do we still need to stop
+ban_ganti | what tyre are we putting on
+ban_ganti | are we going to inters
+ban_ganti | hards or mediums at the stop
+hujan | is the rain still coming
+hujan | what's the weather doing
+hujan | chance of rain
+hujan | will it be wet
+bbm | is the fuel okay
+bbm | how are we on fuel
+bbm | are we short on fuel
+ers | how much battery is left
+ers | state of charge
+drs | can I use DRS
+drs | will I get DRS
+rusak | did I break the wing
+rusak | is the car alright
+rusak | front wing status
+penalti | did I get a penalty
+penalti | how many track limits warnings
+lap | how many laps are left
+lap | what lap is it
+lap | how far to the finish
+laju | what did I do last lap
+laju | how is my lap time
+laju | delta to best
+lap_terbaik | what is my fastest lap
+lap_terbaik | who set the fastest lap
+sc | is the safety car coming in
+sc | are we under VSC
+bendera | is there a yellow flag
+bendera:biru | blue flag for me
+lawan | who is nearest to me
+siapa:depan | who's the car in front
+siapa:belakang | who's right behind me
+siapa:pemimpin | who's in the lead
+siapa:5 | who is P5
+klasemen | top ten
+klasemen | read me the order
+pit_lawan:belakang | did the car behind pit
+pit_lawan:HAMILTON | did Hamilton box
+tikungan | where am I slow
+rem | are my brakes too hot
+suhu_trek | track temp
+ringkasan | quick update
+ringkasan | how are we doing
+ulangi | sorry say that again
+ulangi | I didn't catch that
+diam | please be quiet for a bit
+diam | let me focus
+bicara | okay you can speak again
+copy | got it thanks
+- | why is the gap growing
+- | how is the car ahead's fuel
+- | who will win
+- | are softs good for qualifying
+- | what gear for this corner
+- | when is Norris getting married
+- | play some music
+- | how tall is Verstappen
+- | who are you
+- | what's your name
+- | how many people are watching
+- | the engine sounds strange why
+- | my steering wheel is shaking
+- | when's the next race
+- | gap to Alesi
+- | how windy is it
+- | is the car behind damaged
+- | what should I do in turn three
+- | can you call my wife
+- | how does it feel to win
+- | what's the battery of the car ahead
+- | how fast was the car ahead on the straight

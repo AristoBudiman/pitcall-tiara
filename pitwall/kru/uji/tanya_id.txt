@@ -1,0 +1,201 @@
+# maksud | kalimat. "-" berarti harus mengaku tidak bisa menjawab. Nama lawan setelah titik dua.
+gap_depan | Gap ke depan berapa?
+gap_depan | berapa jarak ke mobil depan
+gap_depan | selisih sama yang di depan berapa detik
+gap_depan | seberapa jauh mobil di depan
+gap_depan | yang depan masih jauh nggak
+gap_depan | gap depan
+gap_depan | aku kejar yang depan berapa detik lagi
+gap_belakang | Gap belakang berapa?
+gap_belakang | jarak ke belakang berapa
+gap_belakang | mobil belakang sedekat apa
+gap_belakang | yang di belakang udah deket belum
+gap_belakang | seberapa jauh yang belakang
+gap_belakang | selisih ke belakang
+gap_dua | gap berapa
+gap_dua | gap depan belakang berapa
+gap_dua | jarak depan sama belakang
+gap_dua | update gap dong
+gap_nama:NORRIS | gap ke Norris berapa
+gap_nama:NORRIS | jarak aku sama Noris berapa detik
+gap_nama:LECLERC | selisih ke Lekler berapa
+gap_nama:HADJAR | seberapa jauh Hajar
+gap_pemimpin | gap ke pemimpin berapa
+gap_pemimpin | jarak ke P1 berapa
+gap_pemimpin | ketinggalan berapa detik dari leader
+posisi | aku posisi berapa
+posisi | sekarang P berapa
+posisi | posisi kita di mana
+posisi | aku di urutan berapa sekarang
+posisi | posisi
+posisi_nama:VERSTAPPEN | Verstappen posisi berapa
+posisi_nama:HAMILTON | Hamilton di mana sekarang
+posisi_nama:HADJAR | si Hajar di P berapa
+posisi_nama:TSUNODA | posisi Sunoda berapa
+teman | teammate di mana
+teman | rekan setimku posisi berapa
+teman | timet aku gimana
+teman | gap ke teammate
+ban | Gimana kondisi ban sekarang?
+ban | ban masih oke?
+ban | ban aus berapa persen
+ban | keausan ban berapa
+ban | umur ban berapa lap
+ban | ban ku masih kuat nggak
+ban | suhu ban gimana
+ban | ban gimana
+ban | tyre wear berapa
+ban | bannya udah abis belum
+ban | berapa lap lagi ban ini kuat
+ban | sisa umur ban
+ban_lawan:depan | mobil depan pakai ban apa
+ban_lawan:depan | yang depan ban nya apa
+ban_lawan:belakang | ban mobil belakang apa
+ban_lawan:belakang | yang belakang pakai kompon apa
+ban_lawan:NORRIS | Norris pakai ban apa
+ban_lawan:RUSSELL | ban Rasel umur berapa
+pit | kapan pit
+pit | kapan box
+pit | box lap berapa
+pit | kapan masuk pit
+pit | pit window kapan
+pit | harus box sekarang nggak
+pit | strateginya apa
+pit | rencana pit gimana
+pit | boks kapan
+pit | perlu ganti ban nggak
+pit | kita masuk pit lap berapa
+pit | masih lama nggak box nya
+ban_ganti | ganti ban apa nanti
+ban_ganti | nanti pakai ban apa
+ban_ganti | habis ini ban apa
+ban_ganti | box nanti pakai kompon apa
+ban_ganti | ban berikutnya apa
+hujan | hujan nggak
+hujan | kapan hujan
+hujan | bakal hujan nggak
+hujan | cuaca gimana
+hujan | hujan berapa menit lagi
+hujan | ada tanda hujan
+hujan | prakiraan cuaca
+hujan | langitnya gimana mau hujan ya
+bbm | bensin cukup nggak
+bbm | bensin gimana
+bbm | fuel aman?
+bbm | bahan bakar sisa berapa
+bbm | bensin cukup sampai finis
+bbm | perlu lift and coast nggak
+bbm | bbm kurang nggak
+ers | baterai berapa persen
+ers | ERS berapa
+ers | sisa baterai
+ers | baterai penuh belum
+ers | ai er es berapa
+drs | DRS bisa dipakai nggak
+drs | aku dapat DRS nggak
+drs | di er es aktif belum
+drs | udah masuk jarak DRS belum
+rusak | mobil rusak nggak
+rusak | ada kerusakan
+rusak | sayap depan gimana
+rusak | front wing aman?
+rusak | sayapku patah nggak
+rusak | kondisi mobil gimana
+rusak | damage berapa
+penalti | aku kena penalti nggak
+penalti | ada penalti
+penalti | penaltiku berapa detik
+penalti | warning udah berapa
+penalti | track limit aman nggak
+lap | berapa lap lagi
+lap | sisa lap berapa
+lap | lap berapa sekarang
+lap | tinggal berapa lap
+lap | masih berapa putaran lagi
+lap | ini lap terakhir bukan
+laju | lap tadi berapa
+laju | waktu lapku tadi gimana
+laju | pace ku gimana
+laju | delta berapa
+laju | aku lebih cepat atau lambat dari tadi
+laju | waktu lap terakhir
+lap_terbaik | lap terbaikku berapa
+lap_terbaik | best lap berapa
+lap_terbaik | siapa fastest lap
+lap_terbaik | lap tercepat siapa
+sc | safety car masih keluar nggak
+sc | safety car kapan masuk
+sc | VSC masih aktif?
+sc | ada safety car
+sc | sefti kar udah selesai belum
+bendera | ada bendera apa
+- | kenapa bendera kuning
+bendera | yellow flag di mana
+bendera | trek hijau belum
+lawan | siapa lawan terdekat
+lawan | siapa yang paling dekat
+lawan | musuh paling dekat siapa
+lawan | rival terdekat
+siapa:depan | siapa di depan
+siapa:depan | siapa mobil depan
+siapa:belakang | siapa yang di belakangku
+siapa:belakang | yang nempel di belakang siapa
+siapa:pemimpin | siapa yang memimpin
+siapa:pemimpin | P1 siapa
+siapa:3 | siapa di P3
+klasemen | top 5 siapa aja
+klasemen | sebutin lima besar
+klasemen | klasemen dong
+pit_lawan:depan | mobil depan udah pit belum
+pit_lawan:NORRIS | Norris udah pit berapa kali
+pit_lawan:LECLERC | Leclerc kapan pit
+tikungan | aku kalah di tikungan mana
+tikungan | tikungan mana yang paling rugi
+tikungan | aku lambat di mana
+rem | suhu rem gimana
+rem | rem kepanasan nggak
+suhu_trek | suhu trek berapa
+suhu_trek | aspalnya berapa derajat
+ringkasan | ringkasan
+ringkasan | kasih ringkasan dong
+ringkasan | situasinya gimana
+ringkasan | rangkum balapanku
+ulangi | ulangi
+ulangi | ulang dong nggak denger
+ulangi | tadi bilang apa
+ulangi | hah apa tadi
+diam | diam
+diam | diem dulu
+diam | jangan ngomong dulu
+diam | tenang dulu aku mau fokus
+diam | stop bicara
+bicara | bicara lagi
+bicara | boleh ngomong lagi
+bicara | aktifin radio lagi
+copy | oke makasih
+copy | copy
+copy | siap
+- | berapa gaji Hamilton
+- | kenapa ban belakang lebih cepat aus dari depan
+- | gimana cara trail braking yang benar
+- | besok balapan di mana
+- | siapa juara dunia tahun lalu
+- | setup sayap yang bagus berapa
+- | tekanan ban idealnya berapa
+- | nyalain lampu dong
+- | cerita lucu dong
+- | Norris lagi mikir apa
+- | aku harus nyalip di mana
+- | kenapa Verstappen lebih cepat
+- | gap ke Schumacher berapa
+- | kecepatan maksimum mobil ini berapa
+- | jam berapa sekarang
+- | mama masak apa
+- | tim mana yang paling bagus
+- | menurutmu aku bisa menang nggak
+- | tolong pesan makanan
+- | berapa harga ban F1
+- | siapa yang bikin game ini
+- | mobil depan mau nyalip siapa
+- | anu itu apa namanya
+- | sirkuit ini panjangnya berapa

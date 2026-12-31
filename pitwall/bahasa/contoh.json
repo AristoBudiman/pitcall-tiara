@@ -1,0 +1,18 @@
+[
+ {"pola": "Gap {x, n1} dtk", "n": {"x": 0.25}, "id": "Gap 0,3 dtk", "en": "Gap 0.3 dtk"},
+ {"pola": "{x, n1}|{y, n2}|{z, n0}", "n": {"x": 0.85, "y": 1.005, "z": 22.5}, "id": "0,8|1,00|23", "en": "0.8|1.00|23"},
+ {"pola": "{x, n2+} {y, n2+} {z, n1|}", "n": {"x": -0.25, "y": 0.1, "z": -3.26}, "id": "−0,25 +0,10 3,3", "en": "−0.25 +0.10 3.3"},
+ {"pola": "{x, n1~} {y, n1~} {z, n1}", "n": {"x": 2.0, "y": 2.5, "z": -0.04}, "id": "2 2,5 0,0", "en": "2 2.5 0.0"},
+ {"pola": "{x, lap} {y, lap}", "n": {"x": 81234, "y": 9050}, "id": "1:21,234 9,050", "en": "1:21.234 9.050"},
+ {"pola": "{x, lap1} {y, lap1} {z, lap1}", "n": {"x": 81250, "y": 9050, "z": 119970}, "id": "1:21,3 9,1 2:00,0", "en": "1:21.3 9.1 2:00.0"},
+ {"pola": "{x, daftar} / {y, daftar} / {z, daftar}", "n": {"x": ["a", "b", "c"], "y": ["a"], "z": ["a", "b"]}, "id": "a, b dan c / a / a dan b", "en": "a, b and c / a / a and b"},
+ {"pola": "{x, @roda, ^} {y, @roda}", "n": {"x": "FL", "y": "RR"}, "id": "Depan kiri belakang kanan", "en": "Front left rear right"},
+ {"pola": "{x, plural, =0 {kosong} one {# lap} other {# laps}}", "n": {"x": 0}, "id": "kosong", "en": "kosong"},
+ {"pola": "{x, plural, =0 {kosong} one {# lap} other {# laps}}", "n": {"x": 1}, "id": "1 laps", "en": "1 lap"},
+ {"pola": "{x, plural, =0 {kosong} one {# lap} other {# laps}}", "n": {"x": 4}, "id": "4 laps", "en": "4 laps"},
+ {"pola": "{b, select, ya {basah {x}} tidak {kering} other {?}}{k, select, kosong {} other {, {k}}}", "n": {"b": true, "x": 2, "k": ""}, "id": "basah 2", "en": "basah 2"},
+ {"pola": "{b, select, ya {basah} tidak {kering} other {?}}{k, select, kosong {} other {, {k}}}", "n": {"b": false, "k": "Hard"}, "id": "kering, Hard", "en": "kering, Hard"},
+ {"pola": "Tapi {r, _}. {r}. {t}", "n": {"r": {"k": "rencana.box_kini"}, "t": null}, "id": "Tapi box lap ini. Box lap ini. ", "en": "Tapi box this lap. Box this lap. "},
+ {"pola": "{x} {y} {z}", "n": {"x": 1.5, "y": 3, "z": -2}, "id": "1,5 3 −2", "en": "1.5 3 −2"},
+ {"pola": "{d}", "n": {"d": {"k": "tempat.km", "n": {"x": 1.2}}}, "id": "km 1,2", "en": "km 1.2"}
+]

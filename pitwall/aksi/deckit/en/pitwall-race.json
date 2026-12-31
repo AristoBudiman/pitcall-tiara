@@ -1,0 +1,17 @@
+{"deckit": "tab", "page": {"name": "Race", "icon": "flag", "columns": 5, "buttons": [
+  {"label": "Mute", "icon": "volume-x", "action": {"type": "hotkey", "keys": "f24"}},
+  {"label": "Strategy", "icon": "lightbulb", "action": {"type": "hotkey", "keys": "f18"}},
+  {"label": "Weather", "icon": "cloud-rain", "action": {"type": "hotkey", "keys": "shift+f13"}},
+  {"label": "Gaps", "icon": "arrow-left-right", "action": {"type": "hotkey", "keys": "shift+f17"}},
+  {"label": "Up", "icon": "arrow-up", "action": {"type": "hotkey", "keys": "f19"}},
+  {"label": "Tyres", "icon": "circle-dot", "action": {"type": "hotkey", "keys": "f14"}},
+  {"label": "Damage", "icon": "wrench", "action": {"type": "hotkey", "keys": "shift+f14"}},
+  {"label": "Energy", "icon": "battery-charging", "action": {"type": "hotkey", "keys": "f15"}},
+  {"label": "Standings", "icon": "list-ordered", "action": {"type": "hotkey", "keys": "f16"}},
+  {"label": "Down", "icon": "arrow-down", "action": {"type": "hotkey", "keys": "f20"}},
+  {"label": "Summary", "icon": "scroll-text", "action": {"type": "hotkey", "keys": "shift+f23"}},
+  {"label": "Repeat", "icon": "rotate-ccw", "action": {"type": "hotkey", "keys": "f23"}},
+  {"label": "Ask", "icon": "message-circle-question", "action": {"type": "hotkey", "keys": "shift+f24"}},
+  {"label": "Events", "icon": "flag-triangle-right", "action": {"type": "hotkey", "keys": "shift+f18"}},
+  {"label": "Home", "icon": "house", "action": {"type": "hotkey", "keys": "ctrl+shift+f18"}}
+]}}

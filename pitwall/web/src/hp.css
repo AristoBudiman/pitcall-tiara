@@ -1,0 +1,7 @@
+/* ---- HP: satu kolom, garasi di atas ---- */
+@media (max-width: 759px) {
+  .lapis-garasi { width: 100%; }
+
+  .label { min-height: 24px; } .kembali { left: 12px; top: 12px; }
+}
+@media (max-width: 759px) { .pojok { left: 10px; top: 10px; max-width: none; } .kendali-isi { position: fixed; inset: 0; width: auto; max-height: none; top: 0; padding-top: 64px; } .p-kepala { padding: 12px 10px 8px 16px; } .p-isi { padding: 4px 16px 24px; } .tweaks { left: 10px; right: 10px; width: auto; } .kendali-tutup { display: block; position: sticky; top: 0; justify-self: end; min-height: 44px; padding: 0 16px; margin-top: -52px; background: var(--naik-2); font-weight: 700; } .replay > button:nth-of-type(3), .replay > button:nth-of-type(4) { display: none; } .p-dua { grid-template-columns: 1fr; } .p-lebar { display: none !important; } }

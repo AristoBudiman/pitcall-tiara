@@ -1,0 +1,38 @@
+# Salah dengar yang wajar dan ucapan terpotong. Bila maknanya hilang, menolak itu benar.
+gap_depan | gep ke depan berapa
+gap_depan | gap depan berapa berapa
+gap_belakang | gap ke belakang brapa
+posisi | aku posisi brp
+ban | gimana kondisi ban sekarang ya bos
+ban | kondisi bannya gimana bro
+ban | ban nya masi oke
+pit | kapan bok
+pit | kapan boks lap berapa
+bbm | bensin nya cukup gak
+bbm | bensinnya aman ga
+ers | batre berapa
+ers | baterei berapa persen
+drs | de er es bisa
+sc | septi kar masih ada
+teman | tim met aku posisi berapa
+teman | temate di mana
+hujan | hujan ga nih
+hujan | ujan nggak
+penalti | pinalti berapa
+rusak | sayap depen aman
+lap | sisa berapa lep lagi
+lap | brapa lap lagi
+posisi_nama:VERSTAPPEN | ferstapen di mana
+gap_nama:ANTONELLI | gap ke antoneli berapa
+gap_nama:SAINZ | gap ke sains
+ulangi | ulangin dong
+- | ke berapa
+- | berapa
+- | gimana
+- | yang itu
+- | depan
+- | sekarang
+- | terus gimana dong
+- | apa ya
+- | maksudnya
+- | ini gimana sih

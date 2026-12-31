@@ -1,0 +1,92 @@
+{
+ "python": {
+  "asal": "https://www.python.org/ftp/python/3.13.14/",
+  "lisensi": "PSF-2.0",
+  "berkas": [
+   {
+    "nama": "python.zip",
+    "dari": "python-3.13.14-embed-amd64.zip",
+    "ukuran": 10964839,
+    "sha256": "90b4e5b9898b72d744650524bff92377c367f44bd5fbd09e3148656c080ad907"
+   }
+  ]
+ },
+ "suara-id": {
+  "asal": "https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/",
+  "lisensi": "CC-BY-NC-SA-4.0",
+  "berkas": [
+   {
+    "nama": "id_ID-news_tts-medium.onnx",
+    "dari": "id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx",
+    "ukuran": 63221984,
+    "sha256": "8c57c071ceef15308b56d7a6860b096d4c85d18195ad62fb118bfa7e7e48163f"
+   },
+   {
+    "nama": "id_ID-news_tts-medium.onnx.json",
+    "dari": "id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx.json",
+    "ukuran": 6141,
+    "sha256": "aaf5db003f2cfcd478340b52abe7cdea2f68dbdfe503c677f03470fa4f90b8fd"
+   },
+   {
+    "nama": "id_ID-news_tts-medium.MODEL_CARD.txt",
+    "dari": "id/id_ID/news_tts/medium/MODEL_CARD",
+    "ukuran": 513,
+    "sha256": "3080c84f63ad287a796688c6e878e42868ae3eacb7731200be5b5a7bc9698fda"
+   }
+  ]
+ },
+ "suara-en": {
+  "asal": "https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/",
+  "lisensi": "CC-BY-SA-4.0",
+  "berkas": [
+   {
+    "nama": "en_GB-northern_english_male-medium.onnx",
+    "dari": "en/en_GB/northern_english_male/medium/en_GB-northern_english_male-medium.onnx",
+    "ukuran": 63221984,
+    "sha256": "41199d55776c142c151e018cf77bea80ca5f01b7b834f81cd781df5b751bf2fb"
+   },
+   {
+    "nama": "en_GB-northern_english_male-medium.onnx.json",
+    "dari": "en/en_GB/northern_english_male/medium/en_GB-northern_english_male-medium.onnx.json",
+    "ukuran": 6267,
+    "sha256": "0159d481609238e47e31114496d004b86d7b49d1f95a81adfb6e5ff758d99013"
+   },
+   {
+    "nama": "en_GB-northern_english_male-medium.MODEL_CARD.txt",
+    "dari": "en/en_GB/northern_english_male/medium/MODEL_CARD",
+    "ukuran": 447,
+    "sha256": "a27eec63b7d43f040b0a691c15a3d9a2aeceab266768290efcb30584a6af832f"
+   }
+  ]
+ },
+ "whisper-base": {
+  "asal": "https://huggingface.co/Systran/faster-whisper-base/resolve/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/",
+  "lisensi": "MIT",
+  "berkas": [
+   {
+    "nama": "config.json",
+    "dari": "config.json",
+    "ukuran": 2309,
+    "sha256": "56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a"
+   },
+   {
+    "nama": "model.bin",
+    "dari": "model.bin",
+    "ukuran": 145217532,
+    "sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9"
+   },
+   {
+    "nama": "tokenizer.json",
+    "dari": "tokenizer.json",
+    "ukuran": 2203239,
+    "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+   },
+   {
+    "nama": "vocabulary.txt",
+    "dari": "vocabulary.txt",
+    "ukuran": 459861,
+    "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+   }
+  ]
+ }
+}

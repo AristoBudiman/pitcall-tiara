@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Setelan dan data milik pemakai
+.env
+config.toml
+*.db
+*.db-*
+logs/
+voices/
+recordings/*.bin
+/pitwall/suara/
+/pitwall/uji/
+/pitwall/server/data/
+
+# Hasil bangun
+node_modules/
+dist/
+*.tsbuildinfo
+/pitwall/desktop/hasil/
+/pitwall/pemasangan/bahan/
+/pitwall/pemasangan/hasil/
+/pitwall/rilis/

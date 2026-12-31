@@ -1,0 +1,17 @@
+{"deckit": "tab", "page": {"name": "Balapan", "icon": "flag", "columns": 5, "buttons": [
+  {"label": "Bisukan", "icon": "volume-x", "action": {"type": "hotkey", "keys": "f24"}},
+  {"label": "Strategi", "icon": "lightbulb", "action": {"type": "hotkey", "keys": "f18"}},
+  {"label": "Cuaca", "icon": "cloud-rain", "action": {"type": "hotkey", "keys": "shift+f13"}},
+  {"label": "Gap", "icon": "arrow-left-right", "action": {"type": "hotkey", "keys": "shift+f17"}},
+  {"label": "Naik", "icon": "arrow-up", "action": {"type": "hotkey", "keys": "f19"}},
+  {"label": "Ban", "icon": "circle-dot", "action": {"type": "hotkey", "keys": "f14"}},
+  {"label": "Rusak", "icon": "wrench", "action": {"type": "hotkey", "keys": "shift+f14"}},
+  {"label": "Energi", "icon": "battery-charging", "action": {"type": "hotkey", "keys": "f15"}},
+  {"label": "Klasemen", "icon": "list-ordered", "action": {"type": "hotkey", "keys": "f16"}},
+  {"label": "Turun", "icon": "arrow-down", "action": {"type": "hotkey", "keys": "f20"}},
+  {"label": "Ringkasan", "icon": "scroll-text", "action": {"type": "hotkey", "keys": "shift+f23"}},
+  {"label": "Ulangi", "icon": "rotate-ccw", "action": {"type": "hotkey", "keys": "f23"}},
+  {"label": "Tanya", "icon": "message-circle-question", "action": {"type": "hotkey", "keys": "shift+f24"}},
+  {"label": "Kejadian", "icon": "flag-triangle-right", "action": {"type": "hotkey", "keys": "shift+f18"}},
+  {"label": "Utama", "icon": "house", "action": {"type": "hotkey", "keys": "ctrl+shift+f18"}}
+]}}

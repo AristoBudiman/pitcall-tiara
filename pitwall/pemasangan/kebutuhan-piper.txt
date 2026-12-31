@@ -1,0 +1,3 @@
+# Untuk program suara terpisah (GPL-3.0-or-later), pitwall/piper
+piper-tts==1.8.0
+pathvalidate==3.3.1

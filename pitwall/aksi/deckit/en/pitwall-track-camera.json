@@ -1,0 +1,17 @@
+{"deckit": "tab", "page": {"name": "Display", "icon": "monitor", "columns": 5, "buttons": [
+  {"label": "Automatic", "icon": "sparkles", "action": {"type": "hotkey", "keys": "ctrl+f13"}},
+  {"label": "3D track", "icon": "route", "action": {"type": "hotkey", "keys": "ctrl+f14"}},
+  {"label": "Big car", "icon": "car-front", "action": {"type": "hotkey", "keys": "ctrl+f15"}},
+  {"label": "Mirror", "icon": "rectangle-horizontal", "action": {"type": "hotkey", "keys": "ctrl+f21"}},
+  {"label": "Graph", "icon": "activity", "action": {"type": "hotkey", "keys": "ctrl+f22"}},
+  {"label": "Director", "icon": "clapperboard", "action": {"type": "hotkey", "keys": "ctrl+f16"}},
+  {"label": "Whole track", "icon": "expand", "action": {"type": "hotkey", "keys": "ctrl+f17"}},
+  {"label": "Follow me", "icon": "camera", "action": {"type": "hotkey", "keys": "ctrl+f18"}},
+  {"label": "Battle", "icon": "swords", "action": {"type": "hotkey", "keys": "ctrl+f19"}},
+  {"label": "Top-down", "icon": "drone", "action": {"type": "hotkey", "keys": "ctrl+f20"}},
+  {"label": "Map", "icon": "map", "action": {"type": "hotkey", "keys": "f17"}},
+  {"label": "Window", "icon": "app-window", "action": {"type": "hotkey", "keys": "ctrl+shift+f24"}},
+  {"label": "Full", "icon": "fullscreen", "action": {"type": "hotkey", "keys": "ctrl+shift+f23"}},
+  {"label": "Saver", "icon": "leaf", "action": {"type": "hotkey", "keys": "ctrl+f24"}},
+  {"label": "Home", "icon": "house", "action": {"type": "hotkey", "keys": "ctrl+shift+f18"}}
+]}}

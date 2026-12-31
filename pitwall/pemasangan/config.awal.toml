@@ -1,0 +1,87 @@
+# Setelan awal PitCall. Diubah lewat panel Pengaturan di aplikasinya.
+
+[udp]
+listen_host = "127.0.0.1"
+listen_port = 20777
+format = 2025               # 2025 = F1 25 standar, 2026 = Season Pack
+lapdata_swap_status_grid = "auto"   # "auto" | true | false
+
+[forwarder]
+enabled = false
+targets = ["127.0.0.1:20778"]   # mis. AiMotor
+
+[recorder]
+enabled = false   # rekaman mentah besar, sekitar 1 GB per jam
+folder = "recordings"
+
+[api]
+host = "127.0.0.1"
+port = 8000
+
+[trace]
+resample_m = 2.0
+
+[coach]
+enabled = true
+min_time_loss_s = 0.12
+cue_lead_m = 250            # aba-aba diucapkan ~250 m sebelum titik rem
+quiet_gap_s = 1.0           # diam saat battle dengan gap < 1 s
+reference = "best"          # "best" atau "ideal"
+lockup_slip_threshold = 0.28     # ambang slip roda depan (Motion Ex) untuk deteksi lock-up
+wheelspin_slip_threshold = 0.25  # ambang slip roda belakang (Motion Ex) untuk deteksi wheelspin
+min_consistent_laps = 2          # beri aba-aba hanya jika kesalahan konsisten di N lap beruntun
+exclude_race_lap1_reference = true  # abaikan lap 1 standing start balapan sebagai acuan pelatih
+
+[engineer]
+model = "gemini-4-hydrogen"   # ganti dengan nama model Flash yang tersedia di akunmu
+fallback_models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]  # otomatis dicoba saat 503/429/timeout
+max_words = 20
+max_output_tokens = 80        # batasi token output agar respon cepat & singkat
+thinking_level = "minimal"    # minimal (otomatis LOW untuk model yang tidak mendukung MINIMAL)
+timeout_s = 10.0              # minimal 10.0 s sesuai batas deadline Gemini API
+radio_chatter = "normal"      # kabar otomatis engineer: "off" | "minimal" | "normal" | "full"
+
+[voice]
+stt_engine = "gemini"       # "gemini" (audio langsung 1 round-trip, utama) atau "whisper" (lokal offline)
+stt_model = "base"          # model faster-whisper cadangan offline
+stt_language = "id"
+stt_device = "cpu"          # "cpu" (default aman tanpa CUDA) atau "cuda" / "auto"
+stt_compute_type = "int8"   # "int8" (cepat di CPU) atau "float16" / "float32"
+stt_cpu_threads = 2         # batasi thread CPU Whisper agar tidak mengganggu laju UDP saat game jalan
+tts_engine = "edge"         # "edge" (utama online) atau "piper" (cadangan offline)
+edge_voice = "id-ID-ArdiNeural"
+edge_rate = "+15%"
+edge_timeout_s = 3.0
+piper_voice = ""            # path ke file .onnx suara Piper (dipakai sebagai cadangan offline)
+piper_executable = "piper"
+volume = 1.0
+latency_target_s = 3.0
+min_ptt_duration_s = 0.3    # abaikan klik PTT tak sengaja < 0,3 detik tanpa suara
+
+[ptt]
+device = "joystick"         # "joystick" atau "keyboard"
+joystick_name_contains = ""   # diisi oleh "Cari tombol setir" di Pengaturan
+joystick_fallback_names = ["XBOX 360", "XInput", "Wheel"]
+joystick_button = 0
+keyboard_key = "f8"
+
+[alerts]
+enabled = true
+tyre_wear_pct = 60
+tyre_temp_high_c = 110            # suhu inner/carcass ban (C), bukan surface
+tyre_temp_hysteresis_c = 5        # harus turun di bawah (high - hysteresis) sebelum re-arm
+tyre_temp_sustain_s = 5.0         # harus bertahan >= ambang selama 5 detik
+tyre_temp_cooldown_s = 90.0       # cooldown peringatan suhu ban (detik)
+brake_temp_high_c = 1000
+brake_temp_hysteresis_c = 100
+brake_temp_sustain_s = 2.0
+brake_temp_cooldown_s = 45.0
+fuel_laps_margin = 0.3
+fuel_low_cooldown_s = 90.0
+drs_gap_s = 1.0
+drs_sustain_s = 1.5               # gap DRS harus stabil >= 1,5 detik (tahan glitch overtake)
+drs_cooldown_s = 30.0
+rain_warning_min = 5
+
+[dashboard]
+steering_lock_deg = 360

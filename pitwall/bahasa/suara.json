@@ -1,0 +1,8 @@
+{
+ "en": [
+  {"id": "en-GB-OliverNeural", "nama": "Oliver", "aksen": "gb"},
+  {"id": "en-IE-ConnorNeural", "nama": "Connor", "aksen": "ie"},
+  {"id": "en-US-ChristopherNeural", "nama": "Christopher", "aksen": "us"},
+  {"id": "en-US-AndrewNeural", "nama": "Andrew", "aksen": "us"}
+ ]
+}
