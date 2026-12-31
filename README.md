@@ -11,11 +11,9 @@
 
 <p align="center"><sub>oleh Tiara · <a href="README.en.md">In English</a></sub></p>
 
-<p align="center">
-  <a href="docs/media/PitCall.mp4"><img src="docs/media/cuplikan.webp" width="800" alt="Cuplikan video PitCall: garasi 3D, lima kru, dan layar balapan"></a>
-</p>
+https://github.com/user-attachments/assets/6249b0b5-6427-4d61-a5ce-f985d9e88507
 
-<p align="center"><a href="docs/media/PitCall.mp4"><b>▶ Tonton videonya</b></a>, 45 detik dengan suara</p>
+<p align="center"><sub>Videonya tidak muncul? <a href="docs/media/PitCall.mp4">Buka berkasnya di sini</a>.</sub></p>
 
 ## Garasimu sendiri
 

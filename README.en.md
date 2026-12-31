@@ -11,11 +11,9 @@
 
 <p align="center"><sub>by Tiara · <a href="README.md">Bahasa Indonesia</a></sub></p>
 
-<p align="center">
-  <a href="docs/media/PitCall.mp4"><img src="docs/media/cuplikan.webp" width="800" alt="PitCall video preview: the 3D garage, the five crew members, and the race screen"></a>
-</p>
+https://github.com/user-attachments/assets/6249b0b5-6427-4d61-a5ce-f985d9e88507
 
-<p align="center"><a href="docs/media/PitCall.mp4"><b>▶ Watch the video</b></a>, 45 seconds with sound</p>
+<p align="center"><sub>Video not showing? <a href="docs/media/PitCall.mp4">Open the file here</a>.</sub></p>
 
 ## A garage of your own
 
