@@ -4,6 +4,7 @@
 
 - **Suara kru dibuat di laptop.** Bahasa Indonesia memakai suara bawaan Windows, bahasa Inggris tetap Piper. Teksnya tidak lagi dikirim ke internet.
 - Bila suara Indonesia belum ada di Windows, PitCall menunjukkan cara menambahkannya.
+- **PitCall Pro,** pilihan sekali beli: tren antarsesi, laporan satu halaman yang bisa disimpan sebagai gambar atau PDF, dan empat suasana garasi. Semua yang sudah ada tetap gratis.
 
 ## 1.0.0
 

@@ -1,6 +1,6 @@
 # Panduan PitCall
 
-[Memasang](#memasang) · [Menyambungkan F1 25](#menyambungkan-f1-25) · [Memakai](#memakai) · [Radio](#radio) · [Panel tombol](#panel-tombol) · [Masalah umum](#masalah-umum) · [Data dan privasi](#data-dan-privasi) · [Memperbarui dan mencopot](#memperbarui-dan-mencopot)
+[Memasang](#memasang) · [Menyambungkan F1 25](#menyambungkan-f1-25) · [Memakai](#memakai) · [Radio](#radio) · [Panel tombol](#panel-tombol) · [PitCall Pro](#pitcall-pro) · [Masalah umum](#masalah-umum) · [Data dan privasi](#data-dan-privasi) · [Memperbarui dan mencopot](#memperbarui-dan-mencopot)
 
 ## Memasang
 
@@ -69,6 +69,14 @@ Setelah terpasang, kru langsung bersuara. Bila belum, tutup PitCall lalu buka la
 ## Panel tombol
 
 Semua fitur bisa dibuka dari DecKit atau stream deck lain tanpa keluar dari game. Di **Pengaturan**, bagian **Stream deck dan pintasan**, simpan halaman tombolnya, lalu masukkan ke DecKit lewat **Tambah tab, Dari berkas**. Stream deck lain cukup mengirim pintasan yang tertulis di sana.
+
+## PitCall Pro
+
+Semua yang sudah ada di PitCall tetap gratis. Pro menambah tren antarsesi dan laporan satu halaman di panel **Analisis**, serta empat suasana garasi di **Pengaturan**.
+
+Buka **Pengaturan**, bagian **PitCall Pro**, lalu pilih berkas lisensi atau tempel kodenya. Langsung aktif, tanpa internet dan tanpa memulai ulang. Lisensi tetap ada setelah PitCall diperbarui, dan berlaku untuk semua versi 1. Di laptop baru, pasang lagi berkas yang sama.
+
+Tren dan laporan dihitung dari lap yang sudah tersimpan di laptopmu, dan tidak ada yang dikirim ke mana pun.
 
 ## Masalah umum
 

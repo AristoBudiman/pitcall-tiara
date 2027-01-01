@@ -1,7 +1,7 @@
 {
   "name": "pitwall-desktop",
   "productName": "PitCall",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Garasi F1 dengan telemetri F1 25",
   "main": "app/utama.cjs",

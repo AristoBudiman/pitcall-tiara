@@ -52,7 +52,7 @@ Data game untuk test dibuat sendiri oleh `tools/synth_session.py`. Uji aplikasi 
 npm --prefix pitwall/desktop run installer
 ```
 
-Hasilnya di `pitwall/rilis/`. Pertama kali, Python dan suara Inggrisnya diunduh dari sumber resmi.
+Hasilnya di `pitwall/rilis/`. Modul Pro diambil dari `../tiara-pro` bila folder itu ada; tanpa folder itu, atau dengan `PITCALL_GRATIS=1`, hasilnya versi gratis. Tautan dukungan dan toko ada di `pitwall/tautan.json`. Pertama kali, Python dan suara Inggrisnya diunduh dari sumber resmi.
 
 ## Susunan folder
 
