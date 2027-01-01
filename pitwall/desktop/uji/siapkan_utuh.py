@@ -15,7 +15,9 @@ if not (ke / "sesi.bin").exists():
     write_synth_session(ke / "sesi.bin", target_player_laps=3, tick_hz=20.0)
 SUARA = {"id": ("id_ID-news_tts-medium.onnx", "Gap ke depan berapa?"), "en": ("en_GB-northern_english_male-medium.onnx", "What's the gap to the car ahead?")}
 for b, (nama, kalimat) in SUARA.items():
-    model = next(f for f in (PITWALL / "suara" / nama, REPO / "voices" / nama, PITWALL / "pemasangan" / "bahan" / f"suara-{b}" / nama) if f.is_file())
+    model = next((f for f in (PITWALL / "suara" / nama, REPO / "voices" / nama, PITWALL / "pemasangan" / "bahan" / f"suara-{b}" / nama) if f.is_file()), None)
+    if model is None:   # suara Indonesia ini nonkomersial dan tidak diunduh lagi; pertanyaannya cukup dalam bahasa Inggris
+        continue
     p = subprocess.Popen([sys.executable, str(PITWALL / "piper" / "pekerja.py"), str(model)], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     p.stdout.read(4)
     p.stdin.write(json.dumps({"teks": kalimat}).encode() + b"\n")

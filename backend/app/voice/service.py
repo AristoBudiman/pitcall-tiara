@@ -643,6 +643,14 @@ class VoiceEngineerService:
                     ),
                 }
             )
+        elif tts_cfg == "windows" and getattr(self.tts, "tersedia", True) is False:
+            warnings.append(
+                {
+                    "component": "suara",
+                    "severity": "warning",
+                    "message": "Suara bahasa Indonesia belum ada di Windows. Radio tampil sebagai teks.",
+                }
+            )
         elif tts_cfg == "edge":
             piper_path = self.config.piper_voice_path()
             if piper_path is None or not piper_path.is_file():

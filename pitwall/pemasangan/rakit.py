@@ -90,9 +90,8 @@ def lisensi(paket2: list[Path]) -> None:
         "Program suara terpisah di resources/isi/pitwall/piper berlisensi GPL-3.0-or-later.\n"
         "Kode sumbernya: pekerja.py di folder itu, piper-tts 1.8.0 di https://github.com/OHF-Voice/piper1-gpl/tree/v1.8.0\n"
         "(paket sumber: https://pypi.org/project/piper-tts/1.8.0/#files), dan espeak-ng di https://github.com/espeak-ng/espeak-ng\n", encoding="utf-8", newline="\n")
-    for n in ("suara-id", "suara-en"):
-        for f in (BAHAN / n).glob("*MODEL_CARD.txt"):
-            salin(f, ke / "suara" / f.name)
+    for f in (BAHAN / "suara-en").glob("*MODEL_CARD.txt"):
+        salin(f, ke / "suara" / f.name)
     for f in (PITWALL / "docs" / "LISENSI.md", REPO / "docs" / "LISENSI.md"):
         if f.is_file():
             salin(f, ke / "LISENSI.md")
@@ -123,14 +122,14 @@ def main() -> None:
         raise SystemExit("Halaman web belum dibangun. Jalankan lewat: npm run installer di pitwall/desktop")
     if sys.version_info[:2] != (3, 13):
         raise SystemExit("Perakitan installer butuh Python 3.13")
-    py, suara_id, suara_en = bahan("python"), bahan("suara-id"), bahan("suara-en")
+    py, suara_en = bahan("python"), bahan("suara-en")
     utama, piper = paket("kebutuhan"), paket("kebutuhan-piper")
     shutil.rmtree(JADI, ignore_errors=True)
     isi, python = JADI / "isi", JADI / "python"
     for x in IKUT:
         salin(REPO / x, isi / x)
     salin(web, isi / "pitwall/web/dist", buang=lambda x: bool(WEB_LEWATI.match(x)))
-    for f in (*suara_id.iterdir(), *suara_en.iterdir()):
+    for f in suara_en.iterdir():
         if f.suffix in (".onnx", ".json"):
             salin(f, isi / "pitwall/suara" / f.name)
     with zipfile.ZipFile(py / "python.zip") as z:

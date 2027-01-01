@@ -1331,10 +1331,15 @@ def create_tts_engine(
     mock: bool | None = None,
     root_dir: Path | None = None,
 ) -> BaseTtsEngine:
-    """Buat mesin TTS utama (EdgeTTS + cadangan Piper, Piper lokal, atau MockTtsEngine)."""
+    """Buat mesin TTS utama: suara Windows, Piper lokal, EdgeTTS bila paketnya terpasang (cadangannya Piper), atau MockTtsEngine."""
     engine_kind = config.tts_engine.strip().lower()
     if mock is True or engine_kind == "mock":
         return MockTtsEngine()
+
+    if engine_kind == "windows":
+        from app.voice.tts_windows import WindowsTtsEngine
+
+        return WindowsTtsEngine("id")
 
     if engine_kind == "piper":
         return _create_piper_or_mock(config, root_dir=root_dir)

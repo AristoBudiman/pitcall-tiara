@@ -1,5 +1,10 @@
 # Riwayat versi
 
+## 1.1.0
+
+- **Suara kru dibuat di laptop.** Bahasa Indonesia memakai suara bawaan Windows, bahasa Inggris tetap Piper. Teksnya tidak lagi dikirim ke internet.
+- Bila suara Indonesia belum ada di Windows, PitCall menunjukkan cara menambahkannya.
+
 ## 1.0.0
 
 Rilis pertama.

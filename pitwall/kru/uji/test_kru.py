@@ -198,8 +198,10 @@ def test_aba_aba_lama_disusun_ulang_setelah_bahasa_diganti(tmp_path):
 
 
 def test_suara_inggris_tidak_pernah_memakai_suara_indonesia(tmp_path):
+    pytest.importorskip("edge_tts")
     from pitwall_kru import suara
     cfg = AppConfig(root_dir=tmp_path)
+    cfg.voice.tts_engine = "edge"
     m = suara.buat("en", cfg, folder=tmp_path / "kosong")
     assert isinstance(m, EdgeTtsEngine) and m.voice.startswith("en-") and isinstance(m.fallback_engine, suara.BelumTerpasang)
     utama = MockTtsEngine()
@@ -212,8 +214,10 @@ def test_suara_inggris_tidak_pernah_memakai_suara_indonesia(tmp_path):
 
 
 def test_cache_dipisah_menurut_suara(tmp_path):
+    pytest.importorskip("edge_tts")
     from pitwall_kru import suara
     cfg = AppConfig(root_dir=tmp_path)
+    cfg.voice.tts_engine = "edge"
     a, b = (suara.buat("en", cfg, v, tmp_path)._cache_path_for("Copy.") for v in suara.PILIHAN["en"][:2])
     lama = EdgeTtsEngine(cache_dir=tmp_path / "voices/cache", cache_all=True)._cache_path_for("Copy.")
     assert a and b and lama and len({a.name, b.name, lama.name}) == 3 and a.parent == tmp_path / "cache"
@@ -606,3 +610,59 @@ def test_layar_tahu_kru_sedang_menjawab(tmp_path):
     assert s.status_snapshot()["kru"] == "jawab"
     q.set_engineer_busy(False)
     assert s.status_snapshot()["kru"] is None
+
+
+# ---------- suara Windows ----------
+class SuaraPalsu:
+    def __init__(self, nama, bahasa):
+        self.display_name, self.language = nama, bahasa
+
+
+def test_suara_windows_hanya_untuk_bahasanya_sendiri(monkeypatch):
+    from app.voice import tts_windows as w
+    bunyi = []
+    monkeypatch.setattr(w, "_play_wav_bytes", lambda wav, **a: bunyi.append(len(wav)) or a["on_audio_start"] and a["on_audio_start"]() or .1)
+    monkeypatch.setattr(w.WindowsTtsEngine, "daftar", staticmethod(lambda: [("David", "en-US", SuaraPalsu("David", "en-US"))]))
+    m, mulai = w.WindowsTtsEngine("id"), []
+    assert not m.tersedia and m.speak("Box lap ini.", on_audio_start=lambda: mulai.append(1)) == 0 and not bunyi and not mulai
+    assert m.synthesize("x")[:4] == b"RIFF"
+
+
+def test_suara_windows_ditemukan_sesudah_ditambahkan(monkeypatch):
+    """Suara asli di laptop ini dipakai bila ada; hanya disintesis, tidak diputar."""
+    from app.voice import tts_windows as w
+    asli = w.WindowsTtsEngine.daftar()
+    if not asli:
+        pytest.skip("tidak ada suara Windows")
+    kode = asli[0][1].split("-")[0]
+    m = w.WindowsTtsEngine(kode)
+    monkeypatch.setattr(w.WindowsTtsEngine, "daftar", staticmethod(lambda: []))
+    assert not m.tersedia
+    monkeypatch.setattr(w.WindowsTtsEngine, "daftar", staticmethod(lambda: asli))
+    assert not m.tersedia, "tidak diperiksa terus-menerus"
+    m._dicari = -1e9
+    assert m.tersedia and m.warmup()
+    wav = m.synthesize("Box this lap.")
+    from app.voice.tts import wav_duration_seconds
+    assert wav_duration_seconds(wav) > .5
+
+
+def test_pilihan_bawaan_tanpa_edge_dan_tanpa_suara_nonkomersial(tmp_path, monkeypatch):
+    import json as j
+    import tomllib
+    from app.voice.tts import create_tts_engine
+    from app.voice.tts_windows import WindowsTtsEngine
+    from pitwall_kru import suara
+    akar = Path(suara.PITWALL)
+    awal = tomllib.loads((akar / "pemasangan" / "config.awal.toml").read_text(encoding="utf-8"))
+    assert awal["voice"]["tts_engine"] == "windows" and not awal["voice"]["piper_voice"]
+    bahan = j.loads((akar / "pemasangan" / "bahan.json").read_text(encoding="utf-8"))
+    assert "suara-id" not in bahan and "NC" not in "".join(x["lisensi"] for x in bahan.values())
+    assert "edge-tts" not in (akar / "pemasangan" / "kebutuhan.txt").read_text(encoding="utf-8")
+    cfg = AppConfig(root_dir=tmp_path)
+    m = create_tts_engine(cfg.voice, root_dir=tmp_path)
+    assert isinstance(m, WindowsTtsEngine) and m.bahasa == "id"
+    monkeypatch.setattr(WindowsTtsEngine, "daftar", staticmethod(lambda: []))
+    s = suara.SuaraKru(m, cfg, lambda: "id", folder=tmp_path)
+    assert not s.cadangan_terpasang() and not s.tts_status()["edge"] and s.tts_status()["engine"] == "windows"
+    assert isinstance(suara.buat("en", cfg, folder=tmp_path), suara.BelumTerpasang)

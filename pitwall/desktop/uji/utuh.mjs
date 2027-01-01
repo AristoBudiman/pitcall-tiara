@@ -1,6 +1,6 @@
 /** Uji menyeluruh satu PitCall yang sudah jadi: dari installer, dari folder yang dipindah, atau dari salinan bersih. Kira-kira semenit.
  *  Dijalankan seperti di komputer orang lain: PATH tanpa Python dan Node, data dan port sendiri, key Gemini tidak dibaca, tidak ada yang berbunyi.
- *  Pakai: node uji/utuh.mjs --exe=<PitCall.exe> --kerja=<folder sementara> [--jenis=terpasang|folder] [--bahasa=id|en] [--tts=edge|piper] [--port=8210] [--udp=20797] [--model=<folder whisper-base>] [--internet: unduh pengenal ucapan dari sumber aslinya] */
+ *  Pakai: node uji/utuh.mjs --exe=<PitCall.exe> --kerja=<folder sementara> [--jenis=terpasang|folder] [--bahasa=id|en] [--tts=windows|edge|piper] [--port=8210] [--udp=20797] [--model=<folder whisper-base>] [--internet: unduh pengenal ucapan dari sumber aslinya] */
 import { execFileSync, spawn } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import net from "node:net";
@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { _electron } from "playwright-core";
 
 const A = Object.fromEntries(process.argv.slice(2).map((x) => { const [k, ...v] = x.replace(/^--/, "").split("="); return [k, v.join("=") || true]; }));
-const SINI = dirname(fileURLToPath(import.meta.url)), PITWALL = resolve(SINI, "../.."), PY = join(PITWALL, "../.venv/Scripts/python.exe"), EXE = resolve(A.exe), jenis = A.jenis ?? "terpasang", bahasa = A.bahasa ?? "id", tts = A.tts ?? "piper", port = +(A.port ?? 8210), hulu = port + 40, udp = +(A.udp ?? 20797), paket = jenis === "terpasang";
+const SINI = dirname(fileURLToPath(import.meta.url)), PITWALL = resolve(SINI, "../.."), PY = join(PITWALL, "../.venv/Scripts/python.exe"), EXE = resolve(A.exe), jenis = A.jenis ?? "terpasang", bahasa = A.bahasa ?? "id", tts = A.tts ?? "windows", port = +(A.port ?? 8210), hulu = port + 40, udp = +(A.udp ?? 20797), paket = jenis === "terpasang";
 const KERJA = resolve(A.kerja), DATA = join(KERJA, `data pemakai ${bahasa}`), ALAT = join(KERJA, `alat-${bahasa}`), BAHAN = join(KERJA, "bahan"), FOTO = join(KERJA, "foto"), MODEL = resolve(A.model ?? join(PITWALL, "pemasangan/bahan/whisper-base"));
 const K = JSON.parse(readFileSync(join(PITWALL, `bahasa/${bahasa}.json`), "utf8")), hasil = [], cek = (n, v, x = "") => { hasil.push(!!v); console.log(v ? "ok   " : "GAGAL", n, x); }, tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 const kosong = (p) => new Promise((ya) => { const s = net.createServer(); s.once("error", () => ya(false)); s.listen(p, "127.0.0.1", () => s.close(() => ya(true))); });
@@ -62,10 +62,10 @@ try {
   await sampai(() => /Whisper|whisper|warm/i.test(log("telemetri")), 5); await tidur(3000);
   const suara = () => readdirSync(ALAT).filter((f) => /^suara-.*\.wav$/.test(f)), radio = () => toko(() => window.__pitwall.toko().radio.filter((r) => r.tanya).map((r) => ({ tanya: r.tanya, teks: r.teks })));
   const lama = suara().length, tanya0 = (await radio()).length; writeFileSync(join(ALAT, "tekan"), `tanya-${bahasa}.wav`); await tidur(1500); rmSync(join(ALAT, "tekan")); const t1 = Date.now();
-  const jawab = await sampai(async () => { const r = await radio(); return r.length > tanya0 && r[0]; }, 20); cek("tombol radio: pertanyaan dikenali dan dijawab", jawab && /gap/i.test(jawab.tanya), JSON.stringify(jawab)); const besar = () => suara().slice(lama).some((f) => statSync(join(ALAT, f)).size > 40000), bunyi = await sampai(besar, 15);
-  cek("jawabannya disuarakan (ke berkas)", bunyi, `${suara().length - lama} suara, ${((Date.now() - t1) / 1000).toFixed(1)} dtk sejak tombol dilepas`); await foto("radio-jawab");
+  const jawab = await sampai(async () => { const r = await radio(); return r.length > tanya0 && r[0]; }, 20); cek("tombol radio: pertanyaan dikenali dan dijawab", jawab && /gap/i.test(jawab.tanya), JSON.stringify(jawab)); const besar = () => suara().slice(lama).some((f) => statSync(join(ALAT, f)).size > 40000), diam = tts === "windows" && bahasa === "id" && !/Suara Windows untuk bahasa id/.test(log("telemetri")), bunyi = await sampai(besar, diam ? 3 : 15);
+  cek(diam ? "tanpa suara Indonesia di Windows: hanya tampil sebagai teks" : "jawabannya disuarakan (ke berkas)", diam ? !bunyi : bunyi, `${suara().length - lama} suara, ${((Date.now() - t1) / 1000).toFixed(1)} dtk sejak tombol dilepas`); await foto("radio-jawab");
   }
-  const bersih = (x) => x.replace(/^.*Exception in callback _Proactor[\s\S]*?ConnectionResetError.*$/gm, ""), lt = bersih(log("telemetri")), ls = bersih(log("server")); cek("setir tiruan dipakai untuk radio", /PTT joystick aktif pada 'Setir Uji'/.test(lt)); if (tts === "piper") cek("suara dari Piper, program terpisah", /Piper .*dimuat/.test(lt)); else if (!A.luring) cek("suara dari Edge", /tts=edge/.test(lt), (/VOICE LATENCY.*/.exec(lt) ?? [""])[0]);
+  const bersih = (x) => x.replace(/^.*Exception in callback _Proactor[\s\S]*?ConnectionResetError.*$/gm, ""), lt = bersih(log("telemetri")), ls = bersih(log("server")); cek("setir tiruan dipakai untuk radio", /PTT joystick aktif pada 'Setir Uji'/.test(lt)); if (tts === "piper" || (tts === "windows" && bahasa === "en" && !A.luring)) cek("suara dari Piper, program terpisah", /Piper .*dimuat/.test(lt)); else if (tts === "edge" && !A.luring) cek("suara dari Edge", /tts=edge/.test(lt), (/VOICE LATENCY.*/.exec(lt) ?? [""])[0]);
   cek("tidak ada galat di halaman", !galat.length, galat.join(" | ")); cek("tidak ada galat di log", !/Traceback|ModuleNotFoundError|ImportError/.test(lt + ls), (/(\w+Error: .*)/.exec(lt + ls) ?? [""])[0]);
 } catch (e) { cek("uji selesai tanpa tersangkut", false, e.message.slice(0, 400)); await foto("gagal"); console.log(log("desktop").slice(-1500), log("telemetri").slice(-1500)); }
 kirim?.kill();

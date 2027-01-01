@@ -56,6 +56,16 @@ Supaya kru bisa mendengarmu, pilih salah satu:
 - **Unduh pengenal ucapan** di bagian yang sama, sekali saja, sekitar 148 MB. Suaramu dikenali di laptopmu.
 - **Pasang key Gemini** milikmu di Pengaturan. Pertanyaannya bisa lebih bebas. Pemakaiannya mengikuti kuota dan ketentuan Google.
 
+### Suara bahasa Indonesia
+
+Suara Inggris sudah ikut di PitCall. Suara Indonesia memakai suara bawaan Windows, yang perlu ditambahkan sekali:
+
+1. Buka **Settings** Windows, **Time & language**, lalu **Speech**.
+2. Di bagian **Manage voices**, klik **Add voices**.
+3. Pilih **Indonesian**, lalu **Add**.
+
+Setelah terpasang, kru langsung bersuara. Bila belum, tutup PitCall lalu buka lagi. Tanpa suara itu, semua ucapan kru tetap tampil sebagai teks.
+
 ## Panel tombol
 
 Semua fitur bisa dibuka dari DecKit atau stream deck lain tanpa keluar dari game. Di **Pengaturan**, bagian **Stream deck dan pintasan**, simpan halaman tombolnya, lalu masukkan ke DecKit lewat **Tambah tab, Dari berkas**. Stream deck lain cukup mengirim pintasan yang tertulis di sana.
@@ -68,7 +78,7 @@ Semua fitur bisa dibuka dari DecKit atau stream deck lain tanpa keluar dari game
 
 **Tombol setir tidak terbaca.** Sambungkan setirnya sebelum membuka PitCall, lalu pilih tombolnya lagi di Pengaturan.
 
-**Suaranya berubah di tengah balapan.** Suara utama membutuhkan internet. Saat internetnya lambat, PitCall memakai suara cadangan di laptop supaya kabarnya tidak terlambat.
+**Kru hanya tampil sebagai teks.** Untuk bahasa Indonesia, PitCall memakai suara Windows. Bila belum ada, lihat [Suara bahasa Indonesia](#suara-bahasa-indonesia).
 
 **Pertama kali dibuka terasa lama.** Aplikasi baru bisa tertahan sekitar satu menit di pembukaan pertama. Bila belum juga muncul, tutup lewat Task Manager lalu buka lagi. Sesudah itu biasanya di bawah 30 detik.
 
@@ -78,7 +88,7 @@ Semua fitur bisa dibuka dari DecKit atau stream deck lain tanpa keluar dari game
 
 - Setelan, riwayat lap, dan replay disimpan di folder data akun Windows-mu (`%APPDATA%\PitCall`), tidak dikirim ke mana pun.
 - Key Gemini disimpan di Windows Credential Manager. Dengan key itu, pertanyaan dan ringkasan data balapan dikirim ke Google. Tanpa key, tidak ada yang dikirim ke Google.
-- Suara utama memakai layanan suara Microsoft lewat internet: teks yang diucapkan kru dikirim ke sana. Bila tidak mau, pilih suara Piper di Pengaturan, dan semuanya dibuat di laptop.
+- Suara kru dibuat di laptopmu. Teks yang diucapkan kru tidak dikirim ke mana pun.
 
 ## Memperbarui dan mencopot
 

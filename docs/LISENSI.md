@@ -27,15 +27,15 @@ Hak cipta kode dan gambar buatan PitCall ada pada pembuatnya. Kodenya bisa dibac
 
 | Yang dipakai | Sumber | Lisensi | Catatan |
 |---|---|---|---|
-| Suara bahasa Indonesia `news_tts` | [Suara Piper](https://huggingface.co/rhasspy/piper-voices), dilatih dari [data_indsp_news_tts](https://github.com/s-sakti/data_indsp_news_tts) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | **Tidak untuk tujuan komersial** |
+| Suara bahasa Indonesia | Suara bawaan Windows, lewat fitur Windows di laptopmu | Ketentuan Windows | Tidak ikut di installer PitCall |
 | Suara bahasa Inggris `northern_english_male` | [Suara Piper](https://huggingface.co/rhasspy/piper-voices), dilatih dari [OpenSLR 83](https://www.openslr.org/83/) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | |
 | Pengenal ucapan Whisper base, diunduh bila dipilih | [Systran/faster-whisper-base](https://huggingface.co/Systran/faster-whisper-base), dari [Whisper](https://github.com/openai/whisper) buatan OpenAI | MIT | |
 
-Kedua suara dipakai tanpa diubah.
+Suara Inggris dipakai tanpa diubah.
 
 ## Piper: program terpisah berlisensi GPL
 
-Suara tanpa internet dibuat oleh [Piper](https://github.com/OHF-Voice/piper1-gpl) (`piper-tts`), yang memuat [eSpeak NG](https://github.com/espeak-ng/espeak-ng). Keduanya berlisensi **GPL-3.0**.
+Suara bahasa Inggris dibuat oleh [Piper](https://github.com/OHF-Voice/piper1-gpl) (`piper-tts`), yang memuat [eSpeak NG](https://github.com/espeak-ng/espeak-ng). Keduanya berlisensi **GPL-3.0**.
 
 Piper berjalan sebagai program sendiri. PitCall mengirim teks dan menerima suara, tanpa memuat kodenya. Program penghubungnya, `pitwall/piper/pekerja.py`, ikut dilisensikan GPL-3.0. Teks lengkap lisensinya ada di `pitwall/piper/COPYING`, dan di folder `lisensi/piper-GPL-3.0` pada aplikasi yang terpasang. Kode sumber versi yang dipakai tersedia di tautan di atas dan di [PyPI](https://pypi.org/project/piper-tts/#files).
 
@@ -45,10 +45,10 @@ Teks lisensi setiap paket ada di folder `lisensi` pada aplikasi yang terpasang. 
 
 | Lisensi | Paket |
 |---|---|
-| MIT | Electron, React, Three.js, react-three-fiber, drei, uPlot, FastAPI, faster-whisper, CTranslate2, ONNX Runtime, miniaudio, sounddevice dan PortAudio |
+| MIT | Electron, React, Three.js, react-three-fiber, drei, uPlot, FastAPI, faster-whisper, CTranslate2, ONNX Runtime, miniaudio, PyWinRT, sounddevice dan PortAudio |
 | BSD | NumPy, Starlette, uvicorn, httpx, websockets, Chromium di dalam Electron |
 | Apache 2.0 | google-genai, tokenizers, huggingface_hub, aiohttp, requests, cryptography |
-| LGPL | pygame dan SDL (LGPL 2.1 dan zlib), edge-tts (LGPL 3.0), FFmpeg di dalam Electron (LGPL 2.1) |
+| LGPL | pygame dan SDL (LGPL 2.1 dan zlib), FFmpeg di dalam Electron (LGPL 2.1) |
 | MPL 2.0 | certifi, tqdm (bersama MIT) |
 | PSF | Python |
 
@@ -56,5 +56,5 @@ Paket LGPL dipasang sebagai berkas terpisah di folder `resources/python/site-pac
 
 ## Layanan dari internet
 
-- **Suara natural** memakai layanan suara daring Microsoft Edge lewat `edge-tts`. Itu bukan layanan resmi untuk aplikasi lain, jadi bisa berubah atau berhenti kapan saja. Bila tidak bisa dihubungi, PitCall memakai Piper.
+- **Suara kru** dibuat di laptop dan tidak memakai internet.
 - **Gemini** hanya dipakai bila kamu memasang key milikmu sendiri, dan tunduk pada ketentuan Google.

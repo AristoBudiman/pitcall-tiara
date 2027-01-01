@@ -134,6 +134,9 @@ export function SettingsPage({ liveVoice, liveAlerts, onSettingsSaved, bagian, t
     );
   }
 
+  // Edge hanya ditawarkan bila paketnya memang terpasang dan sedang dipilih
+  const edge = settings.voice.tts_engine === "edge" || !!voiceStatus?.tts_status?.edge;
+
   return (
     <div className="panel-grid">
       {/* Header & Simpan */}
@@ -482,13 +485,15 @@ export function SettingsPage({ liveVoice, liveAlerts, onSettingsSaved, bagian, t
                   })
                 }
               >
-                <option value="edge">{u("lama.atur.tts_edge", "Edge TTS (Online · ArdiNeural)")}</option>
+                <option value="windows">{u("lama.atur.tts_windows", "Suara Windows (di laptop)")}</option>
+                {edge && <option value="edge">{u("lama.atur.tts_edge", "Edge TTS (Online · ArdiNeural)")}</option>}
                 <option value="piper">{u("lama.atur.tts_piper", "Piper Lokal (Offline)")}</option>
                 <option value="mock">{u("lama.atur.tts_mock", "Mock (Teks saja)")}</option>
               </select>
             </div>
           </div>
 
+          {edge && (
           <div className="analysis-toolbar" style={{ marginTop: 10 }}>
             <div className="toolbar-field">
               <label htmlFor="edge-voice">{u("lama.atur.suara", "Suara Edge TTS")}</label>
@@ -539,6 +544,7 @@ export function SettingsPage({ liveVoice, liveAlerts, onSettingsSaved, bagian, t
               />
             </div>
           </div>
+          )}
           {voiceStatus && (
             <div className="muted" style={{ marginTop: 10, fontSize: 12 }}>
               <div>
@@ -564,7 +570,9 @@ export function SettingsPage({ liveVoice, liveAlerts, onSettingsSaved, bagian, t
                     ? "mock"
                     : voiceStatus.tts_status?.engine === "edge"
                       ? `Edge (${voiceStatus.tts_status.voice ?? settings.voice.edge_voice})`
-                      : "Piper"}
+                      : voiceStatus.tts_status?.engine === "windows"
+                        ? "Windows"
+                        : "Piper"}
                 </strong>
                 {voiceStatus.tts_status && !voiceStatus.mocks.tts ? (
                   <>

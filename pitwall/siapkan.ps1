@@ -52,18 +52,22 @@ function Siapkan-Venv([string]$Folder, [string]$Uji, [string[]]$Paket) {
 if (-not (Get-Command npm.cmd -ErrorAction SilentlyContinue)) { throw "Node.js 20 atau lebih baru tidak ditemukan. Pasang dari https://nodejs.org/ lalu ulangi." }
 
 $Venv = Join-Path $Repo ".venv"
-Siapkan-Venv $Venv "fastapi pygame faster_whisper edge_tts av piper pytest" @("--no-deps", "-r", "$Bahan\kebutuhan.txt", "-r", "$Bahan\kebutuhan-piper.txt", "-r", "$Bahan\kebutuhan-kode.txt")
+Siapkan-Venv $Venv "fastapi pygame faster_whisper winrt av piper pytest" @("--no-deps", "-r", "$Bahan\kebutuhan.txt", "-r", "$Bahan\kebutuhan-piper.txt", "-r", "$Bahan\kebutuhan-kode.txt")
 Siapkan-Venv (Join-Path $Pitwall "server\.venv") "fastapi httpx websockets truststore pytest" @("-r", "$Pitwall\server\requirements.txt")
 $Py = Join-Path $Venv "Scripts\python.exe"
 
 $Config = Join-Path $Repo "config.toml"
 if (-not (Test-Path $Config)) {
     Info "Membuat config.toml"
-    Jalankan "config.toml tidak bisa dibuat." { & $Py -c "import sys, pathlib as p; s = p.Path(sys.argv[1]).read_text('utf-8').replace('piper_voice = \x22\x22', 'piper_voice = \x22pitwall/suara/id_ID-news_tts-medium.onnx\x22'); p.Path(sys.argv[2]).write_text(s, 'utf-8', newline='\n')" "$Bahan\config.awal.toml" $Config }
+    Jalankan "config.toml tidak bisa dibuat." { & $Py -c "import shutil, sys; shutil.copyfile(sys.argv[1], sys.argv[2])" "$Bahan\config.awal.toml" $Config }
 }
-$Butuh = @("suara-en")
-if (Select-String -LiteralPath $Config -SimpleMatch "pitwall/suara/id_ID" -Quiet) { $Butuh += "suara-id" }
-foreach ($s in $Butuh) { & $Py "$Bahan\ambil.py" $s "$Pitwall\suara"; if ($LASTEXITCODE -ne 0) { Write-Warning "Suara $s belum terpasang. PitCall tetap jalan; ulangi perintah ini saat ada internet." } }
+# Suara daring Edge tidak dibawa; dipasang hanya untuk yang sudah memilihnya sendiri di config.toml
+if (Select-String -LiteralPath $Config -Pattern '^\s*tts_engine\s*=\s*"edge"' -Quiet) {
+    & $Py -c "import importlib.util as u, sys; sys.exit(u.find_spec('edge_tts') is None)"
+    if ($LASTEXITCODE -ne 0) { & $Py -m pip install -q --disable-pip-version-check edge-tts==7.3.1; if ($LASTEXITCODE -ne 0) { Write-Warning "edge-tts belum terpasang; suara Windows dan Piper tetap bisa dipakai." } }
+}
+& $Py "$Bahan\ambil.py" suara-en "$Pitwall\suara"
+if ($LASTEXITCODE -ne 0) { Write-Warning "Suara bahasa Inggris belum terpasang. PitCall tetap jalan; ulangi perintah ini saat ada internet." }
 
 $Web = Join-Path $Pitwall "web"
 Push-Location $Web

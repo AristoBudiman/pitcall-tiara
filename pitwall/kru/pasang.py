@@ -137,7 +137,8 @@ class Kru:
             nama, tombol = self.cfg.ptt.joystick_name_contains, self.cfg.ptt.keyboard_key.upper()
             tambah("wheel", "setir", nama=nama, tombol=tombol) if nama else tambah("wheel", "setir_belum", tombol=tombol)
         if v.tts_engine != "mock" and not self.suara.cadangan_terpasang():
-            tambah("piper", "piper" if v.tts_engine == "piper" else "piper_cadangan")
+            windows = v.tts_engine == "windows" and self.keadaan.bahasa == "id"
+            tambah("suara", "suara_windows") if windows else tambah("piper", "piper_cadangan" if v.tts_engine == "edge" else "piper")
         if v.stt_engine != "mock" and not self.otak.dengar.bisa:
             tambah("whisper", "whisper_unduh" if self.otak.dengar.belum_diunduh else "whisper")
         return out

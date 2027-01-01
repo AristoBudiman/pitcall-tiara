@@ -20,8 +20,6 @@ import uvicorn  # noqa: E402
 from app.config import AppConfig, load_config  # noqa: E402
 from app.main import create_app  # noqa: E402
 
-SUARA_ID = "id_ID-news_tts-medium.onnx"
-
 
 def siapkan() -> AppConfig:
     f = Path(os.environ["PITWALL_CONFIG_LAMA"])
@@ -30,7 +28,9 @@ def siapkan() -> AppConfig:
         shutil.copyfile(SINI / "config.awal.toml", f)
     cfg = load_config(config_path=f, env_path=f.parent / ".env")
     # letak bahan mengikuti folder pemasangan yang sekarang, jadi tidak basi setelah diperbarui atau dipindah
-    cfg.voice.piper_voice, cfg.voice.piper_executable = str(PITWALL / "suara" / SUARA_ID), sys.executable
+    cfg.voice.piper_executable = sys.executable
+    if cfg.voice.tts_engine not in ("windows", "mock"):   # setelan dari versi yang masih membawa Edge dan suara Piper Indonesia
+        cfg.voice.tts_engine = "windows"
     cfg.voice.stt_model = str(Path(os.environ["PITWALL_MODEL"]) / "whisper-base")
     host, _, port = os.environ.get("PITWALL_HULU", "127.0.0.1:8000").rpartition(":")
     cfg.api.host, cfg.api.port = host, int(port)

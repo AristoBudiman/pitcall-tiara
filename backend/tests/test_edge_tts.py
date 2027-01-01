@@ -11,6 +11,8 @@ from typing import Any
 
 import pytest
 
+pytest.importorskip("edge_tts", reason="edge-tts tidak ikut terpasang; pilihan tambahan")
+
 from app.config import AppConfig, VoiceConfig
 from app.engineer.tools import EngineerToolbox
 from app.state.live_state import LiveState
@@ -167,7 +169,8 @@ def test_create_tts_engine_edge_default_and_latency_log(
     """Factory default edge membuat EdgeTtsEngine + fallback Piper, dan log latensi mencatat tts_start & mesin."""
     caplog.set_level(logging.INFO)
     cfg = AppConfig(root_dir=tmp_path)
-    assert cfg.voice.tts_engine == "edge"
+    assert cfg.voice.tts_engine == "windows"
+    cfg.voice.tts_engine = "edge"
     assert cfg.voice.edge_voice == "id-ID-ArdiNeural"
     assert cfg.voice.edge_rate == "+15%"
     assert cfg.voice.edge_timeout_s == 3.0

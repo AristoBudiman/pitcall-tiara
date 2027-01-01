@@ -133,7 +133,7 @@ class VoiceConfig:
     stt_device: str = "cpu"
     stt_compute_type: str = "int8"
     stt_cpu_threads: int = 2
-    tts_engine: str = "edge"
+    tts_engine: str = "windows"
     edge_voice: str = "id-ID-ArdiNeural"
     edge_rate: str = "+15%"
     edge_timeout_s: float = 3.0

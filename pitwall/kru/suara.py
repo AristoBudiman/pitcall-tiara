@@ -1,9 +1,10 @@
 """Satu mesin suara untuk tiap bahasa. Kalimat dibacakan oleh suara bahasanya sendiri, atau tidak dibacakan sama sekali.
 
-Suara Indonesia adalah mesin aplikasi telemetri. Suara Inggris: Edge, dengan cadangan Piper di pitwall/suara.
+Suara Indonesia adalah mesin aplikasi telemetri: suara bawaan Windows. Suara Inggris: Piper di pitwall/suara.
+Bila paket edge-tts kebetulan terpasang dan dipilih di config.toml, Edge dipakai untuk kedua bahasa dengan Piper sebagai cadangan.
 Cache Inggris di pitwall/suara/cache; kunci cache memuat nama suara, jadi kalimat antarsuara tidak tertukar.
 
-Edge dan Piper dijalankan bersamaan lewat `Gesit`: siapa pun yang siap dalam 0,7 detik yang bicara. Alasannya terukur: server
+Saat Edge dipakai, ia dan Piper dijalankan bersamaan lewat `Gesit`: siapa pun yang siap dalam 0,7 detik yang bicara. Alasannya terukur: server
 Microsoft butuh 1,8 sampai 2,5 detik untuk kalimat yang belum pernah dibacakan, terlepas dari beban CPU, sedangkan Piper yang modelnya sudah
 di memori butuh 0,1 detik. Dulu tiap kalimat menunggu dua percobaan Edge (4,5 detik) lalu memulai proses Piper baru (3,5 detik saat game berjalan).
 """
@@ -24,6 +25,8 @@ from typing import Any
 
 from app.config import AppConfig, VoiceConfig
 from app.voice.tts import BaseTtsEngine, EdgeTtsEngine, MockTtsEngine, PiperTtsEngine, _normalize_phrase_key, _resolve_piper_executable, _SHARED_TTS_LOOP, _WarmupYielded, _play_wav_bytes, _safe_aclose_aiter, make_silent_wav
+
+from app.voice.tts_windows import WindowsTtsEngine
 
 from .keadaan import PITWALL, susun, ucapkan
 
@@ -374,10 +377,10 @@ def piper(bahasa: str, cfg: VoiceConfig, folder: Path = FOLDER) -> BaseTtsEngine
 
 
 def buat(bahasa: str, cfg: AppConfig, suara: str = "", folder: Path = FOLDER) -> BaseTtsEngine:
-    """Mesin untuk bahasa selain Indonesia, mengikuti pilihan Edge atau Piper di setelan."""
+    """Mesin untuk bahasa selain Indonesia: Piper, atau Edge bila itu yang dipilih dan paketnya ada."""
     v = cfg.voice
     cadangan = piper(bahasa, v, folder)
-    if v.tts_engine == "piper" or bahasa not in PILIHAN:
+    if v.tts_engine in ("piper", "windows") or bahasa not in PILIHAN:
         return cadangan
     try:
         import av  # noqa: F401
@@ -467,10 +470,10 @@ class SuaraKru(BaseTtsEngine):
                 f(reason=reason)
 
     def tts_status(self) -> dict[str, Any]:
-        return {**self._aktif.tts_status(), "bahasa": self._kini(), "cadangan_terpasang": self.cadangan_terpasang()}
+        return {**self._aktif.tts_status(), "bahasa": self._kini(), "cadangan_terpasang": self.cadangan_terpasang(), "edge": isinstance(self._aktif, Gesit | EdgeTtsEngine)}
 
     def cadangan_terpasang(self) -> bool:
         """Apakah kru masih bersuara dalam bahasa ini bila internet putus."""
         m = self._aktif
         c = getattr(m, "fallback_engine", None) or m
-        return isinstance(c, PiperTtsEngine) or self._tiruan
+        return isinstance(c, PiperTtsEngine) or isinstance(c, WindowsTtsEngine) and c.tersedia or self._tiruan

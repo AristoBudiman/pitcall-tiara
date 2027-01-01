@@ -87,6 +87,7 @@ def test_paket_hilang_tidak_menghentikan_aplikasi(monkeypatch: pytest.MonkeyPatc
 
 def test_edge_tts_memakai_sertifikat_windows_saat_aplikasi_menyala() -> None:
     """edge_tts membuat konteksnya sekali saat diimpor, jadi urutannya penting. Diperiksa di proses baru."""
+    pytest.importorskip("edge_tts", reason="edge-tts tidak ikut terpasang; pilihan tambahan")
     naskah = (
         "import sys, app.main as m\n"
         "assert 'edge_tts' not in sys.modules, 'edge_tts terimpor sebelum sertifikat dipasang'\n"

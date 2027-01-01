@@ -18,6 +18,8 @@ from typing import Any
 import aiohttp
 import pytest
 
+pytest.importorskip("edge_tts", reason="edge-tts tidak ikut terpasang; pilihan tambahan")
+
 from app.voice.tts import EdgeTtsEngine, MockTtsEngine, _SHARED_TTS_LOOP
 
 

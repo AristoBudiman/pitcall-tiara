@@ -76,6 +76,7 @@ def test_voice_service_reports_clear_warnings_when_devices_or_keys_missing() -> 
     cfg = AppConfig()
     cfg.gemini_api_key = ""
     cfg.voice.piper_voice = ""
+    cfg.voice.tts_engine = "piper"
     cfg.ptt.device = "joystick"
 
     state = LiveState()

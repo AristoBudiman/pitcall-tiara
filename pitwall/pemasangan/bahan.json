@@ -11,30 +11,6 @@
    }
   ]
  },
- "suara-id": {
-  "asal": "https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/",
-  "lisensi": "CC-BY-NC-SA-4.0",
-  "berkas": [
-   {
-    "nama": "id_ID-news_tts-medium.onnx",
-    "dari": "id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx",
-    "ukuran": 63221984,
-    "sha256": "8c57c071ceef15308b56d7a6860b096d4c85d18195ad62fb118bfa7e7e48163f"
-   },
-   {
-    "nama": "id_ID-news_tts-medium.onnx.json",
-    "dari": "id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx.json",
-    "ukuran": 6141,
-    "sha256": "aaf5db003f2cfcd478340b52abe7cdea2f68dbdfe503c677f03470fa4f90b8fd"
-   },
-   {
-    "nama": "id_ID-news_tts-medium.MODEL_CARD.txt",
-    "dari": "id/id_ID/news_tts/medium/MODEL_CARD",
-    "ukuran": 513,
-    "sha256": "3080c84f63ad287a796688c6e878e42868ae3eacb7731200be5b5a7bc9698fda"
-   }
-  ]
- },
  "suara-en": {
   "asal": "https://huggingface.co/rhasspy/piper-voices/resolve/8d2c956a41f53fda9e69322732b123196795ab29/",
   "lisensi": "CC-BY-SA-4.0",
