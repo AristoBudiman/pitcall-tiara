@@ -87,6 +87,14 @@ class Pengenal:
         self._selesai()
 
 
+def tautan(berkas: Path = Path(__file__).resolve().parents[1] / "tautan.json") -> dict[str, str]:
+    """Tautan dukungan dan toko yang sudah diisi pembuatnya. Yang kosong tidak pernah ditampilkan."""
+    try:
+        return {k: v for k, v in json.loads(berkas.read_text(encoding="utf-8")).items() if isinstance(v, str) and v.startswith("https://")}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
 def pasang(app: FastAPI, inti: Any, galat: Callable[..., JSONResponse]) -> None:
     st: Setelan = inti.st
 
@@ -99,7 +107,7 @@ def pasang(app: FastAPI, inti: Any, galat: Callable[..., JSONResponse]) -> None:
     app.state.pengenal = pengenal
 
     def ringkas() -> dict[str, Any]:
-        return {"versi": versi(st), "terpasang": st.pemasangan == "terpasang", "pengenal": pengenal.ringkas() if pengenal else None}
+        return {"versi": versi(st), "terpasang": st.pemasangan == "terpasang", "pengenal": pengenal.ringkas() if pengenal else None, "tautan": tautan()}
 
     @app.get("/pitwall/pemasangan")
     async def lihat() -> dict[str, Any]:

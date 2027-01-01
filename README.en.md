@@ -63,4 +63,6 @@ You need Windows 11, with F1 25 on the same laptop. Windows may show a warning t
 
 PitCall is an unofficial fan project. It is not affiliated with Formula 1, the FIA, EA, or any team. The track, drivers, and race in the pictures above are fictional. 3D car model: "F1 2026 concept" by [Qvist_designs](https://sketchfab.com/3d-models/f1-2026-concept-polygon-model-ea3bde709b1e4dc9b0ec8557d106ed42), modified, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+Did PitCall help you? You can [treat its maker](https://trakteer.id/aristo_budiman). <!-- dukungan -->
+
 [Guide (Indonesian)](docs/PANDUAN.md) · [Release history (Indonesian)](CHANGELOG.md) · [Licenses and credits](docs/LISENSI.md) · [Development (Indonesian)](docs/PENGEMBANGAN.md)

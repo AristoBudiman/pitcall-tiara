@@ -63,4 +63,6 @@ Butuh Windows 11 dan F1 25 di laptop yang sama. Windows bisa menampilkan peringa
 
 PitCall proyek penggemar yang tidak resmi. Tidak berafiliasi dengan Formula 1, FIA, EA, atau tim mana pun. Trek, pembalap, dan balapan di gambar di atas fiktif. Model mobil 3D: "F1 2026 concept" oleh [Qvist_designs](https://sketchfab.com/3d-models/f1-2026-concept-polygon-model-ea3bde709b1e4dc9b0ec8557d106ed42), dimodifikasi, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+Terbantu oleh PitCall? Kamu bisa [mentraktir pembuatnya](https://trakteer.id/aristo_budiman). <!-- dukungan -->
+
 [Panduan](docs/PANDUAN.md) · [Riwayat versi](CHANGELOG.md) · [Lisensi dan kredit](docs/LISENSI.md) · [Pengembangan](docs/PENGEMBANGAN.md)

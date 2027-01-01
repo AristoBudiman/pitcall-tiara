@@ -25,7 +25,7 @@ import ambil  # noqa: E402
 
 VERSI_PY = "313"
 # folder dan berkas yang ikut, dari akar repo; selain ini tidak ada yang disalin
-IKUT = ["backend/app", "pitwall/server", "pitwall/kru", "pitwall/kunci", "pitwall/bahasa", "pitwall/aksi", "pitwall/piper",
+IKUT = ["backend/app", "pitwall/server", "pitwall/kru", "pitwall/kunci", "pitwall/bahasa", "pitwall/aksi", "pitwall/piper", "pitwall/tautan.json",
         "pitwall/pemasangan/ambil.py", "pitwall/pemasangan/bahan.json", "pitwall/pemasangan/telemetri.py", "pitwall/pemasangan/config.awal.toml"]
 # alat pengembang onnxruntime: tidak dipakai saat berjalan, dan jalurnya terlalu panjang
 ALAT_ONNX = ("onnxruntime/tools", "onnxruntime/transformers", "onnxruntime/quantization")

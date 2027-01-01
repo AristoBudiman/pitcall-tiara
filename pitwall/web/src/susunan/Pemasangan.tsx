@@ -5,7 +5,7 @@ import { Kaya } from "../bahasa/Tulisan";
 import { BISA } from "../sumber/mulai";
 
 interface Pengenal { keadaan: "ada" | "belum" | "unduh" | "gagal"; sudah: number; ukuran: number; sebab: Teks | null }
-interface Isi { versi: string; terpasang: boolean; pengenal: Pengenal | null }
+interface Isi { versi: string; terpasang: boolean; pengenal: Pengenal | null; tautan?: { dukung?: string; toko?: string } }
 const desktop = (window as unknown as { pitwallDesktop?: { bukaLisensi?: () => Promise<void> } }).pitwallDesktop;
 const mb = (b: number) => bilangan(Math.round(b / 1e6));
 const minta = async <T,>(jalur = "", cara = "GET"): Promise<{ ok: boolean; x: T & { pesan?: Teks } } | null> => { try { const r = await fetch(`/pitwall/pemasangan${jalur}`, { method: cara }); return { ok: r.ok, x: await r.json() }; } catch { return null; } };
@@ -61,6 +61,7 @@ export function Tentang() {
       <p><b>PitCall</b> {k?.versi} {tx("pasang.oleh")}</p>
       <p>{tx("pasang.tak_resmi")}</p>
       <p><Kaya x={tx("pasang.mobil3d")} el={LUAR("https://creativecommons.org/licenses/by/4.0/")} /></p>
+      {k?.tautan?.dukung && <p><Kaya x={tx("pasang.dukung")} el={LUAR(k.tautan.dukung)} /></p>}
       {desktop?.bukaLisensi && k?.terpasang && <button type="button" className="taut" onClick={() => void desktop.bukaLisensi?.()}>{tx("pasang.lisensi")}</button>}
     </div>
   );

@@ -108,3 +108,12 @@ def test_sambungan_putus_dilanjutkan(tmp_path, asal, monkeypatch):
     ambil.ambil(NAMA, tmp_path / "m", maju=maju.append)
     assert (tmp_path / "m" / "model.bin").read_bytes() == ISI["model.bin"]
     assert diminta == [0, 300_000, 600_000] and maju == sorted(maju) and maju[-1] == 700_000
+
+
+def test_tautan_kosong_tidak_ditampilkan(tmp_path):
+    from server.bahan import tautan
+    assert tautan() == {k: v for k, v in tautan().items() if v.startswith("https://")}
+    f = tmp_path / "tautan.json"
+    assert tautan(f) == {}
+    f.write_text('{"dukung": "https://trakteer.id/contoh", "toko": "", "lain": "javascript:x"}', encoding="utf-8")
+    assert tautan(f) == {"dukung": "https://trakteer.id/contoh"}
