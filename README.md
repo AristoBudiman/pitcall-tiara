@@ -16,7 +16,8 @@ https://github.com/user-attachments/assets/6249b0b5-6427-4d61-a5ce-f985d9e88507
 <p align="center"><sub>Videonya tidak muncul? <a href="docs/media/PitCall.mp4">Buka berkasnya di sini</a>.</sub></p>
 
 <!-- dukungan:atas -->
-<p align="center"><a href="https://trakteer.id/aristo_budiman"><img src="docs/dukung.svg" width="300" height="60" alt="Traktir pembuatnya"></a><br><sub>PitCall tetap gratis, dengan atau tanpa traktiran.</sub></p>
+<p align="center"><a href="https://trakteer.id/aristo_budiman"><img src="docs/dukung.svg" width="300" height="60" alt="Traktir pembuatnya"></a>
+<a href="#pitcall-pro"><img src="docs/lihat-pro.svg" width="300" height="60" alt="Lihat PitCall Pro"></a><br><sub>Traktiran itu sukarela, tanpa imbalan. PitCall Pro membuka fitur tambahan. Yang gratis tetap lengkap.</sub></p>
 <!-- /dukungan -->
 
 ## Garasimu sendiri
@@ -62,6 +63,22 @@ Bahasanya Indonesia atau Inggris, dan bisa diganti di tengah balapan. Semua laya
 3. Belum menyalakan gamenya? Pilih **Simulasi** dan lihat krumu bekerja di balapan contoh.
 
 Butuh Windows 11 dan F1 25 di laptop yang sama. Windows bisa menampilkan peringatan saat pertama dibuka; [ini sebabnya](docs/PANDUAN.md#peringatan-windows-saat-memasang).
+
+<!-- pro:bagian -->
+## PitCall Pro
+
+Semua yang kamu baca di atas gratis, dan akan tetap gratis. PitCall Pro menambah tiga hal:
+
+- **Tren antarsesi.** Apakah kamu makin cepat dan makin konsisten di satu sirkuit, dan tikungan mana yang terus merugikan.
+- **Laporan satu halaman** untuk tiap sesi, disimpan sebagai gambar atau PDF.
+- **Empat suasana garasi:** malam balapan, mendung, subuh, dan siang terik.
+
+![Tren antarsesi, laporan satu halaman, dan empat suasana garasi, dengan angka contoh](docs/gambar/pro-id.jpg)
+
+Beli sekali di Trakteer, lalu [pasang berkas lisensinya](docs/PANDUAN.md#pitcall-pro) di Pengaturan. Tanpa langganan dan tanpa akun PitCall.
+
+<p align="center"><a href="https://trakteer.id/aristo_budiman/shop"><img src="docs/lihat-pro.svg" width="300" height="60" alt="Lihat PitCall Pro"></a></p>
+<!-- /pro -->
 
 <!-- dukungan:akhir -->
 ## Dukung PitCall

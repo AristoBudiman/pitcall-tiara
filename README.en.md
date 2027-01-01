@@ -16,7 +16,8 @@ https://github.com/user-attachments/assets/6249b0b5-6427-4d61-a5ce-f985d9e88507
 <p align="center"><sub>Video not showing? <a href="docs/media/PitCall.mp4">Open the file here</a>.</sub></p>
 
 <!-- dukungan:atas -->
-<p align="center"><a href="https://trakteer.id/aristo_budiman"><img src="docs/support.svg" width="300" height="60" alt="Support the maker"></a><br><sub>PitCall stays free either way.</sub></p>
+<p align="center"><a href="https://trakteer.id/aristo_budiman"><img src="docs/support.svg" width="300" height="60" alt="Support the maker"></a>
+<a href="#pitcall-pro"><img src="docs/see-pro.svg" width="300" height="60" alt="See PitCall Pro"></a><br><sub>Support is voluntary and unlocks nothing. PitCall Pro adds extra features. The free version stays complete.</sub></p>
 <!-- /dukungan -->
 
 ## A garage of your own
@@ -62,6 +63,22 @@ It speaks English or Indonesian, and you can switch in the middle of a race. Eve
 3. Game not running yet? Pick **Simulation** and watch your crew work through a sample race.
 
 You need Windows 11, with F1 25 on the same laptop. Windows may show a warning the first time; [here's why](docs/PANDUAN.md#peringatan-windows-saat-memasang) (in Indonesian): the installer isn't signed with a paid certificate yet.
+
+<!-- pro:bagian -->
+## PitCall Pro
+
+Everything you read above is free, and stays free. PitCall Pro adds three things:
+
+- **Trends across sessions.** Whether you are getting faster and more consistent at a circuit, and which corners keep costing you.
+- **A one-page report** for every session, saved as an image or PDF.
+- **Four garage moods:** race night, overcast, dawn, and midday sun.
+
+![Trends across sessions, a one-page report, and four garage moods, with sample numbers](docs/gambar/pro-en.jpg)
+
+Buy it once on Trakteer, then choose the licence file in Settings, under PitCall Pro. No subscription and no PitCall account.
+
+<p align="center"><a href="https://trakteer.id/aristo_budiman/shop"><img src="docs/see-pro.svg" width="300" height="60" alt="See PitCall Pro"></a></p>
+<!-- /pro -->
 
 <!-- dukungan:akhir -->
 ## Support PitCall
