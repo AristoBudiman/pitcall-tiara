@@ -1,6 +1,6 @@
 """Merakit isi installer PitCall ke pemasangan/hasil/isi: Python, paketnya, kedua backend, suara, dan halaman web yang sudah dibangun.
 
-Pakai: python pitwall/pemasangan/rakit.py   (dipanggil desktop/bangun-installer.mjs)
+Pakai: python pitwall/pemasangan/rakit.py [--gratis]   (dipanggil desktop/bangun-installer.mjs)
 Butuh Python 3.13 yang punya pip, dan internet untuk pertama kali. Hasilnya tidak memuat alamat folder tempat ia dirakit.
 """
 from __future__ import annotations
@@ -32,6 +32,8 @@ ALAT_ONNX = ("onnxruntime/tools", "onnxruntime/transformers", "onnxruntime/quant
 LEWATI = {"__pycache__", "uji", "data", ".venv", "requirements.txt"}
 # adegan rancangan awal dan rekaman balapan asli tidak dipakai aplikasi yang dipasang
 WEB_LEWATI = re.compile(r"^(ruang/[abc][-.].*|replay/rekaman\.json\.gz|model/mobil\.glb|assets/.*\.map)$")
+# modul Pro ada di repo lain; tanpa folder itu, atau dengan --gratis, hasilnya versi gratis saja
+PRO = REPO.parent / "tiara-pro" / "pitcall" / "pitcall_pro"
 JEJAK = [str(REPO), str(Path.home()), str(REPO).replace("\\", "/"), str(Path.home()).replace("\\", "/")]
 
 
@@ -128,6 +130,9 @@ def main() -> None:
     isi, python = JADI / "isi", JADI / "python"
     for x in IKUT:
         salin(REPO / x, isi / x)
+    if PRO.is_dir() and "--gratis" not in sys.argv and not os.environ.get("PITCALL_GRATIS"):
+        salin(PRO, isi / "pitwall/pitcall_pro")
+    print("Dengan modul Pro" if (isi / "pitwall/pitcall_pro").is_dir() else "Versi gratis saja")
     salin(web, isi / "pitwall/web/dist", buang=lambda x: bool(WEB_LEWATI.match(x)))
     for f in suara_en.iterdir():
         if f.suffix in (".onnx", ".json"):

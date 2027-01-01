@@ -23,6 +23,7 @@ from .gemini import Penulis
 from .inti import Inti, Klien
 from .jaringan import Pintu
 from .kunci import pasang as pasang_kunci
+from .pro import pasang as pasang_pro
 from .rekaman import pasang as pasang_rekaman
 from .setelan import Setelan
 from .simulasi import Balapan
@@ -199,6 +200,7 @@ def buat(st: Setelan | None = None, penulis: Penulis | None = None) -> FastAPI:
     pasang_kunci(app, inti, dari_laptop, galat, tetap=penulis is not None)
     pasang_rekaman(app, inti, galat)
     pasang_bahan(app, inti, galat)
+    pasang_pro(app, st.data, st.config_lama, galat)
     pusat = pasang_aksi(app, dari_laptop, asal_lokal, inti.bahasa, galat)
 
     @app.post("/pitwall/ucap")

@@ -15,11 +15,13 @@ import { Kaya } from "../../bahasa/Tulisan";
 import { KunciAI } from "../../susunan/KunciAI";
 import { CaraTelemetri, PengenalUcapan, Tentang, TombolSetir } from "../../susunan/Pemasangan";
 import { PilihBahasa } from "../../susunan/PilihBahasa";
+import { AturPro, TrenPro, useAdaPro } from "../../susunan/Pro";
 import { koma } from "../../susunan/alat/umum";
 import { Bagian } from "../bagian";
 import type { IsiProps } from "../daftar";
 
-export { AnalisisLap as Analisis } from "../../lap/AnalisisLap";
+import { AnalisisLap } from "../../lap/AnalisisLap";
+export function Analisis(p: IsiProps) { const ada = useAdaPro(); return <><AnalisisLap {...p} />{ada && <Bagian judul={tx("pro.tren")}><TrenPro buka={() => p.buka("pengaturan")} /></Bagian>}</>; }
 
 /** hidup: aplikasi telemetri menjawab. simpan: mati, tetapi berkasnya masih bisa dibaca lewat server pit wall. tidak: situs statis. */
 function useAplikasi(): "tunggu" | "hidup" | "simpan" | "tidak" {
@@ -77,7 +79,7 @@ function StreamDeck() {
 }
 const ISI_ATUR: Kunci[] = ["atur.isi1", "atur.isi2", "atur.isi3", "atur.isi4", "atur.isi5"];
 export function Pengaturan() {
-  const v = pakai((k) => k.langsung?.voice ?? null), a = pakai((k) => k.langsung?.alerts ?? null), d = useAplikasi();
+  const v = pakai((k) => k.langsung?.voice ?? null), a = pakai((k) => k.langsung?.alerts ?? null), d = useAplikasi(), adaPro = useAdaPro();
   const segarkan = () => { void fetch("/api/config/thresholds").then((r) => (r.ok ? r.json() : AMBANG)).then((x) => isikan({ ambang: x })); }, bisa = d === "hidup" && BISA.tulis;
   return (
     <>
@@ -92,6 +94,7 @@ export function Pengaturan() {
         {d === "tunggu" ? <p>{tx("atur.membaca")}</p> : d === "tidak" ? <><p>{tx("atur.demo")}</p><ul className="p-butir">{ISI_ATUR.map((x) => <li key={x}>{tx(x)}</li>)}</ul></>
           : <>{!bisa && <p>{d === "simpan" ? tx("atur.simpan") : tx("atur.hp")}</p>}<fieldset className="p-kunci" disabled={!bisa}><div className="lama"><SettingsPage tanpaPerekam liveVoice={v} liveAlerts={a} onSettingsSaved={segarkan} /></div></fieldset></>}
       </Bagian>
+      {adaPro && <Bagian judul="PitCall Pro"><AturPro /></Bagian>}
       <Bagian judul={tx("pasang.tentang")}><Tentang /></Bagian>
     </>
   );

@@ -18,6 +18,7 @@ import { LogoDinding } from "./LogoDinding";
 import { PapanNama } from "./Nama";
 import { Titik } from "./Titik";
 import type { GerakKursi, SemuaGerak, Ukuran } from "./otak/gerak";
+import { CAHAYA, useSuasana } from "./suasana";
 import { TATA } from "./tata";
 
 const A = import.meta.env.BASE_URL, LATAR = new THREE.Color("#12161c");
@@ -116,9 +117,10 @@ export function Garasi(p: { data: DataGarasi; ukuran: Ukuran; gerak: RefObject<S
       cam.aspect = G.w / G.h; cam.near = 0.3; cam.far = 90;
       cam.setViewOffset(G.w, G.h, L.x - G.x, L.y - G.y, L.w, L.h);
       cam.updateMatrixWorld();
+      const pajan = gl.toneMappingExposure; gl.toneMappingExposure = pajan * CAHAYA.pajan.value;   // hanya garasinya; layar balapan tetap sama
       pantul.gambar(gl, scene, cam, lewat.current ? [lewat.current] : []);
       gl.setViewport(L.x, H - L.y - L.h, L.w, L.h); gl.setScissor(L.x, H - L.y - L.h, L.w, L.h);
-      gl.render(scene, cam);
+      gl.render(scene, cam); gl.toneMappingExposure = pajan;
       for (const q of URUT_PERAN) {
         const g = gerak.current[q], duduk = /Duduk|Mengetik|Menyetir/.test(g.klip);
         v.set(g.x, (duduk ? 1.42 : /Jongkok/.test(g.klip) ? 1.25 : 1.9) + g.naik, g.z).addScaledVector({ x: Math.sin(g.rot), y: 0, z: Math.cos(g.rot) } as THREE.Vector3, duduk ? -0.28 : 0);
@@ -161,16 +163,16 @@ export function Garasi(p: { data: DataGarasi; ukuran: Ukuran; gerak: RefObject<S
     if (++n.current === 10) p.siap();
   }, 1);
 
-  const m = data.benda.meja;
+  const m = data.benda.meja, suasana = useSuasana(), redup = suasana?.kuat ?? 1;
   return (
     <>
       <Kamera data={data} bidik={p.bidik} gerak={gerak} dom={p.dom} kendali={p.kendali} putar={p.putar} />
-      <directionalLight ref={matahari} position={[5.5, 9, 6.5]} color="#ffe6cc" intensity={0.95 * p.terang} castShadow={pernah.current} target={kunci} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.03}>
+      <directionalLight ref={matahari} position={[5.5, 9, 6.5]} color={suasana?.kunci ?? "#ffe6cc"} intensity={0.95 * p.terang * redup} castShadow={pernah.current} target={kunci} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.03}>
         <orthographicCamera attach="shadow-camera" args={[-8.5, 8.5, 6, -6, 0.5, 30]} />
       </directionalLight>
       <primitive object={kunci} />
       <hemisphereLight args={["#dfe6f2", "#6b5a4a", 0.35]} />
-      {data.lampu.map((l, i) => <pointLight key={i} position={l.pos} color={l.warna} intensity={l.kuat * p.terang} distance={l.jarak * 1.6} decay={2} />)}
+      {data.lampu.map((l, i) => <pointLight key={i} position={l.pos} color={l.warna} intensity={l.kuat * p.terang * redup} distance={l.jarak * 1.6} decay={2} />)}
       {data.halo.map((h, i) => <sprite key={i} position={h.pos} scale={h.r * 2}><spriteMaterial map={halo()} color={h.warna} opacity={h.kuat} transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></sprite>)}
       <BayanganAlas data={data} />
       <Ruang data={data} ringan={mutu.ringan} />

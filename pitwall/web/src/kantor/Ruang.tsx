@@ -9,6 +9,7 @@ import { jarak } from "../susunan/serempak";
 import type { DataGarasi } from "../tipe";
 import { bahanRuang, langkahWarna, pudarTepi, TIM } from "./bahan";
 import { teksturLangit } from "./langit";
+import { langkahSuasana, useSuasana } from "./suasana";
 import { useTeks } from "./tekstur";
 import { lukis, UKURAN_LAYAR } from "./layar";
 
@@ -65,7 +66,7 @@ export const Ruang = memo(function Ruang({ data, ringan }: { data: DataGarasi; r
   useEffect(() => dengarBahasa(() => { for (const v of kanvas) v.lalu = -99; }), [kanvas]);
   const giliran = useMemo(() => ({ i: 0 }), []);
   useFrame(({ clock }, dt) => {
-    langkahWarna(dt);
+    langkahWarna(dt); langkahSuasana(dt);
     // paling banyak dua monitor digambar ulang per bingkai supaya bebannya rata
     const t = clock.elapsedTime, k = baca(), zaman = jarak(k);
     let lukisan = 0;
@@ -80,11 +81,11 @@ export const Ruang = memo(function Ruang({ data, ringan }: { data: DataGarasi; r
       gambar(v);
     }
   });
-  const l = data.benda.langit;
+  const l = data.benda.langit, suasana = useSuasana();
   return (
     <>
       <primitive object={akar} />
-      <mesh position={l.p} rotation-x={0}><planeGeometry args={[l.w, l.h]} /><meshBasicMaterial map={teksturLangit()} toneMapped={false} /></mesh>
+      <mesh position={l.p} rotation-x={0}><planeGeometry args={[l.w, l.h]} /><meshBasicMaterial map={teksturLangit(suasana)} toneMapped={false} /></mesh>
     </>
   );
 });

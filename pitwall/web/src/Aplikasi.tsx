@@ -1,4 +1,5 @@
 /** Akar aplikasi: satu garasi, satu layar yang menata ulang dirinya. Tidak ada halaman atau tab. */
+import { PemuatPro } from "./susunan/Pro";
 import { adaKunci, td, tp, tx, useBahasa, type Pesan } from "./bahasa";
 import { AKSI, jalankan, pinjamkan, sambungAksi } from "./aksi/aksi";
 import { JawabanTombol, kabarkan, TandaKeadaan } from "./aksi/kabar";
@@ -237,6 +238,7 @@ export function Aplikasi() {
 
   return (
     <div className="muka" data-siap={siap || undefined} data-hp={hp || undefined} data-panel={adaPanel || undefined} style={{ "--gw": `${gw}px`, "--geser": `${!hp && !santai && T.penuh ? Math.max(0, Math.round((w * S.porsi) / 100) - gw) : 0}px`, "--gh": `${gh}px`, "--hl": `${hl + bilah}px`, "--jl": `${jl}px`, "--bilah": `${bilah}px`, "--ht": `${hl}px`, "--rel": `${rel}px`, "--kk": `${kk}px`, "--fn": `${fn}px`, "--gj": `${gj}px` } as CSSProperties}>
+      <PemuatPro />
       <div className="kanvas">
         <Pagar>
           {data && dom && (

@@ -1,6 +1,7 @@
 /** Warna tim bersama dan shader ruangan: lightmap netral + lightmap aksen yang dikalikan warna tim. */
 import * as THREE from "three";
 import type { Palet } from "../warna/palet";
+import { CAHAYA } from "./suasana";
 
 /** Satu objek uniform untuk semua bahan, jadi pergantian tim cukup mengubah nilai di sini. */
 export const TIM = { led: { value: new THREE.Color("#d9773f") }, cat: { value: new THREE.Color("#d9773f") }, gelap: { value: new THREE.Color("#5a3320") }, terang: { value: 1 }, denyut: { value: 0 } };
@@ -33,7 +34,7 @@ export function pudarTepi(m: THREE.Material, campur = false) {
 
 export const PANTUL = { peta: { value: null as THREE.Texture | null }, matriks: { value: new THREE.Matrix4() }, kuat: { value: 0 } };
 
-const kepala = "uniform sampler2D lmAksen;\nuniform float kuatAksen;\nuniform vec3 warnaLed;\nuniform float terang;\n";
+const kepala = "uniform vec3 cahayaRuang;\nuniform float cahayaLampu;\nuniform sampler2D lmAksen;\nuniform float kuatAksen;\nuniform vec3 warnaLed;\nuniform float terang;\n";
 const kepalaPantul = "uniform sampler2D petaPantul;\nuniform mat4 matriksPantul;\nuniform float kuatPantul;\nvarying vec3 vDunia;\n";
 
 export function bahanRuang(asal: THREE.MeshStandardMaterial, netral: THREE.Texture, aksen: THREE.Texture, rNetral: number, rAksen: number, lingkungan: number) {
@@ -44,10 +45,10 @@ export function bahanRuang(asal: THREE.MeshStandardMaterial, netral: THREE.Textu
   m.envMapIntensity = lingkungan;
   if (m.map) m.map.anisotropy = 8;
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { lmAksen: { value: aksen }, kuatAksen: { value: Math.PI * rAksen * 0.5 }, warnaLed: TIM.led, warnaCat: TIM.cat, terang: TIM.terang, petaPantul: PANTUL.peta, matriksPantul: PANTUL.matriks, kuatPantul: PANTUL.kuat });
+    Object.assign(s.uniforms, { cahayaRuang: CAHAYA.ruang, cahayaLampu: CAHAYA.lampu, lmAksen: { value: aksen }, kuatAksen: { value: Math.PI * rAksen * 0.5 }, warnaLed: TIM.led, warnaCat: TIM.cat, terang: TIM.terang, petaPantul: PANTUL.peta, matriksPantul: PANTUL.matriks, kuatPantul: PANTUL.kuat });
     s.fragmentShader = kepala + (cat ? "uniform vec3 warnaCat;\n" : "") + (lantai ? kepalaPantul : "") + s.fragmentShader
       // cahaya realtime hanya untuk karakter; ruangan memakai lightmap
-      .replace("#include <lights_fragment_maps>", "#include <lights_fragment_maps>\n#if defined( RE_IndirectDiffuse ) && defined( USE_LIGHTMAP )\n irradiance = ( lightMapIrradiance + texture2D( lmAksen, vLightMapUv ).r * kuatAksen * mix( vec3( dot( warnaLed, vec3( 0.2126, 0.7152, 0.0722 ) ) ), warnaLed, 0.8 ) ) * terang;\n#endif")
+      .replace("#include <lights_fragment_maps>", "#include <lights_fragment_maps>\n#if defined( RE_IndirectDiffuse ) && defined( USE_LIGHTMAP )\n irradiance = ( lightMapIrradiance * cahayaRuang + texture2D( lmAksen, vLightMapUv ).r * kuatAksen * cahayaLampu * mix( vec3( dot( warnaLed, vec3( 0.2126, 0.7152, 0.0722 ) ) ), warnaLed, 0.8 ) ) * terang;\n#endif")
       .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n reflectedLight.directDiffuse = vec3( 0.0 );\n reflectedLight.directSpecular *= 0.3;");
     if (cat) s.fragmentShader = s.fragmentShader.replace("#include <map_fragment>", "diffuseColor.rgb = warnaCat;");
     if (lantai) {
