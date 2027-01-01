@@ -53,8 +53,14 @@ class Rekaman:
         return self.st.config_lama.parent / f
 
     def _ukur(self, folder: Path, pola: re.Pattern[str]) -> dict[str, Any]:
-        b = [x.stat() for x in folder.iterdir() if x.is_file() and pola.match(x.name)] if folder.exists() else []
-        return {"jumlah": len(b), "ukuran": sum(x.st_size for x in b)}
+        b = []
+        for x in folder.iterdir() if folder.exists() else ():
+            if pola.match(x.name):
+                try:   # perapi di latar bisa menghapusnya tepat di antara dua baris ini
+                    b.append(x.stat().st_size)
+                except FileNotFoundError:
+                    continue
+        return {"jumlah": len(b), "ukuran": sum(b)}
 
     def ringkas(self) -> dict[str, Any]:
         return {"garasi": {**self._ukur(self.st.replay, OTOMATIS), "aktif": self.nyala, "simpan": self.simpan["garasi"]},
