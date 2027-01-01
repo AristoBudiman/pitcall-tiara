@@ -15,6 +15,10 @@ https://github.com/user-attachments/assets/6249b0b5-6427-4d61-a5ce-f985d9e88507
 
 <p align="center"><sub>Video not showing? <a href="docs/media/PitCall.mp4">Open the file here</a>.</sub></p>
 
+<!-- dukungan:atas -->
+<p align="center"><a href="https://trakteer.id/aristo_budiman"><img src="docs/support.svg" width="300" height="60" alt="Support the maker"></a><br><sub>PitCall stays free either way.</sub></p>
+<!-- /dukungan -->
+
 ## A garage of your own
 
 Five people work in a 3D F1 garage: a Race Engineer, a Strategist, a Tyre Engineer, a Weather Analyst, and a Performance Engineer. They read your race data, talk it over at the track table when something happens, and tell you what they decided.
@@ -59,10 +63,16 @@ It speaks English or Indonesian, and you can switch in the middle of a race. Eve
 
 You need Windows 11, with F1 25 on the same laptop. Windows may show a warning the first time; [here's why](docs/PANDUAN.md#peringatan-windows-saat-memasang) (in Indonesian): the installer isn't signed with a paid certificate yet.
 
+<!-- dukungan:akhir -->
+## Support PitCall
+
+PitCall is made and looked after by one person in their spare time. If it helps you, you can buy them a coffee.
+
+<p align="center"><a href="https://trakteer.id/aristo_budiman"><img src="docs/support.svg" width="300" height="60" alt="Support the maker"></a></p>
+<!-- /dukungan -->
+
 ---
 
 PitCall is an unofficial fan project. It is not affiliated with Formula 1, the FIA, EA, or any team. The track, drivers, and race in the pictures above are fictional. 3D car model: "F1 2026 concept" by [Qvist_designs](https://sketchfab.com/3d-models/f1-2026-concept-polygon-model-ea3bde709b1e4dc9b0ec8557d106ed42), modified, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-Did PitCall help you? You can [treat its maker](https://trakteer.id/aristo_budiman). <!-- dukungan -->
 
 [Guide (Indonesian)](docs/PANDUAN.md) · [Release history (Indonesian)](CHANGELOG.md) · [Licenses and credits](docs/LISENSI.md) · [Development (Indonesian)](docs/PENGEMBANGAN.md)

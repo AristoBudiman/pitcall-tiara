@@ -9,6 +9,7 @@ import { Logo, Merek } from "../gambar/Logo";
 import { css } from "./alat/umum";
 import { sumberKini } from "./kini";
 import { Laptop } from "./Laptop";
+import { DukungMenu } from "./Pemasangan";
 import { PilihBahasa } from "./PilihBahasa";
 import { ubah, useSetelan, type NamaSusunan, type PanelBalapan } from "./setelan";
 
@@ -34,7 +35,7 @@ export function Kendali({ cari, santai, cobaSantai, tweaks }: { cari: () => void
       {buka && (
         <div className="kendali-isi" role="dialog" aria-label={tx("kendali.nama")}>
           <button type="button" className="kendali-tutup" onClick={() => setBuka(false)}>{tx("umum.tutup")}</button>
-          <p className="kendali-merek"><Merek /></p>
+          <p className="kendali-merek"><Merek /><DukungMenu /></p>
           {sesi && <p className="kendali-sesi">{sesi}</p>}
           <fieldset><legend>{tx("kendali.sumber")}</legend><div className="deret">
             {BISA.server && BISA.tulis && <><button type="button" aria-pressed={mode === "live"} onClick={() => void ganti(keServer("live"))}>{tx("mode.live")}</button><button type="button" aria-pressed={mode === "simulasi"} onClick={() => void ganti(keServer("simulasi"))}>{tx("mode.simulasi")}</button></>}

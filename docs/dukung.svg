@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="60" viewBox="0 0 300 60" role="img" aria-label="Traktir pembuatnya">
+  <rect width="300" height="60" rx="16" fill="#ff7a3d"/>
+  <g fill="none" stroke="#14181d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 27h22v10a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8z" fill="#ffffff"/>
+    <path d="M54 30h3a4.5 4.5 0 0 1 0 9h-3.4M39 15c-2 2.4 2 3.8 0 6.2M47 15c-2 2.4 2 3.8 0 6.2"/>
+  </g>
+  <text x="172" y="37.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#14181d">Traktir pembuatnya</text>
+</svg>

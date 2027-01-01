@@ -83,6 +83,7 @@ export function Pengaturan() {
   const segarkan = () => { void fetch("/api/config/thresholds").then((r) => (r.ok ? r.json() : AMBANG)).then((x) => isikan({ ambang: x })); }, bisa = d === "hidup" && BISA.tulis;
   return (
     <>
+      <Bagian judul={tx("pasang.tentang")}><Tentang /></Bagian>
       <Bagian judul={tx("atur.bahasa")}><PilihBahasa kru /></Bagian>
       <Bagian judul={tx("kunci.judul")}><KunciAI /></Bagian>
       {BISA.server && <Bagian judul={tx("pasang.radio")}><TombolSetir hidup={d === "hidup"} /><PengenalUcapan /></Bagian>}
@@ -95,7 +96,6 @@ export function Pengaturan() {
           : <>{!bisa && <p>{d === "simpan" ? tx("atur.simpan") : tx("atur.hp")}</p>}<fieldset className="p-kunci" disabled={!bisa}><div className="lama"><SettingsPage tanpaPerekam liveVoice={v} liveAlerts={a} onSettingsSaved={segarkan} /></div></fieldset></>}
       </Bagian>
       {adaPro && <Bagian judul="PitCall Pro"><AturPro /></Bagian>}
-      <Bagian judul={tx("pasang.tentang")}><Tentang /></Bagian>
     </>
   );
 }

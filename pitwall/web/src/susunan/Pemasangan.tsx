@@ -54,14 +54,19 @@ export function TombolSetir({ hidup }: { hidup: boolean }) {
 }
 
 const LUAR = (href: string) => ({ a: (isi: string) => <a href={href} target="_blank" rel="noreferrer">{isi}</a> });
+const Cangkir = () => <svg viewBox="0 0 30 34" width="22" height="25" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 15h19v9a7 7 0 0 1-7 7h-5a7 7 0 0 1-7-7zM22 18h2.5a4 4 0 0 1 0 8H22M9 3.5c-2 2.3 2 3.7 0 6M16 3.5c-2 2.3 2 3.7 0 6" /></svg>;
+/** Pintu kedua di menu pojok. Menu itu tertutup saat balapan, jadi tidak pernah muncul di layar balapannya. */
+export function DukungMenu() {
+  const [k] = usePemasangan(); return k?.tautan?.dukung ? <a className="dukung-menu" href={k.tautan.dukung} target="_blank" rel="noreferrer"><Cangkir />{tx("pasang.dukung")}</a> : null;
+}
 export function Tentang() {
   const [k] = usePemasangan();
   return (
     <div className="tentang">
-      <p><b>PitCall</b> {k?.versi} {tx("pasang.oleh")}</p>
+      <p className="tentang-nama"><b>PitCall</b> {k?.versi} {tx("pasang.oleh")}</p>
+      {k?.tautan?.dukung && <><a className="tombol-dukung" href={k.tautan.dukung} target="_blank" rel="noreferrer"><Cangkir />{tx("pasang.traktir")}</a><p className="q-kecil">{tx("pasang.tetap_gratis")}</p></>}
       <p>{tx("pasang.tak_resmi")}</p>
       <p><Kaya x={tx("pasang.mobil3d")} el={LUAR("https://creativecommons.org/licenses/by/4.0/")} /></p>
-      {k?.tautan?.dukung && <p><Kaya x={tx("pasang.dukung")} el={LUAR(k.tautan.dukung)} /></p>}
       {desktop?.bukaLisensi && k?.terpasang && <button type="button" className="taut" onClick={() => void desktop.bukaLisensi?.()}>{tx("pasang.lisensi")}</button>}
     </div>
   );
