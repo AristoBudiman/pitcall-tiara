@@ -1,5 +1,12 @@
 # Riwayat versi
 
+## 1.1.1
+
+- **Lintasan tidak lagi kacau** saat PitCall dibuka di tengah lap. Lap yang hanya terekam sebagian tetap disimpan waktunya, tetapi tidak dipakai sebagai bentuk lintasan, lap acuan, atau dasar tikungan. Berlaku juga untuk lap yang sudah tersimpan.
+- Bila ada lap lengkap dari sirkuit yang sama, bentuk lintasannya langsung dipakai sejak PitCall dibuka.
+- Flashback yang mundur melewati garis start tidak lagi memotong rekaman lapnya.
+- **Petunjuk suara Indonesia lebih jelas.** Bila suaranya belum ada di Windows, layar mengatakannya, dengan tombol ke setelan suara Windows, **Periksa lagi**, dan **Coba suara**.
+
 ## 1.1.0
 
 - **Suara kru dibuat di laptop.** Bahasa Indonesia memakai suara bawaan Windows, bahasa Inggris tetap Piper. Teksnya tidak lagi dikirim ke internet.
