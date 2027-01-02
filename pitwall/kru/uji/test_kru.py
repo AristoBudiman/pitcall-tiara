@@ -340,6 +340,136 @@ def test_gemini_macet_tidak_menahan_dan_tidak_menyusul(tmp_path):
         assert terucap == [], "jawaban yang terlambat tidak ikut diucapkan"
 
 
+# ---------- Gemini lambat, sibuk, atau tidak terjangkau: pustaka google-genai yang asli terhadap server di laptop ini ----------
+CEPAT, MACET, MEMBISU = "cepat", "macet", "membisu"
+
+
+@pytest.fixture
+def google_lokal(monkeypatch):
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from google import genai
+    from google.genai import types as jenis
+    sifat, diminta, lepas = {}, [], threading.Event()
+
+    class Jawab(BaseHTTPRequestHandler):
+        def kirim(self, kode, isi, tipe="application/json"):
+            self.send_response(kode)
+            self.send_header("Content-Type", tipe)
+            self.end_headers()
+            self.wfile.write(isi)
+            self.wfile.flush()
+
+        def do_GET(self):
+            diminta.append("daftar")
+            self.kirim(200, json.dumps({"models": [{"name": "models/uji"}]}).encode())
+
+        def do_POST(self):
+            self.rfile.read(int(self.headers["Content-Length"]))
+            model = self.path.split("/models/")[1].split(":")[0]
+            diminta.append(model)
+            assert int(self.headers["X-Server-Timeout"]) >= 10, "Google menolak tenggat di bawah 10 detik"
+            s = sifat.get(model, CEPAT)
+            if s == MACET:
+                lepas.wait(10)
+                return
+            if isinstance(s, int):
+                nama = {429: "RESOURCE_EXHAUSTED", 503: "UNAVAILABLE"}.get(s, "INTERNAL")
+                return self.kirim(s, json.dumps({"error": {"code": s, "status": nama, "message": "uji"}}).encode())
+            teks = "TRANSKRIP: posisi berapa\nJAWABAN: Kamu memimpin. " + ("" if s == MEMBISU else "Ban aman.")
+            self.kirim(200, b"data: " + json.dumps({"candidates": [{"content": {"role": "model", "parts": [{"text": teks}]}}]}).encode() + b"\r\n\r\n", "text/event-stream")
+            if s == MEMBISU:   # kalimat pertama sampai, lalu diam
+                lepas.wait(10)
+
+        def log_message(self, *_):
+            pass
+
+    class Server(ThreadingHTTPServer):
+        def handle_error(self, *_):   # klien yang sudah pergi bukan masalah
+            pass
+    s = Server(("127.0.0.1", 0), Jawab)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    asli, alamat = genai.Client, {"u": f"http://127.0.0.1:{s.server_port}"}
+    monkeypatch.setattr(genai, "Client", lambda api_key, http_options: asli(api_key=api_key, http_options=jenis.HttpOptions(timeout=http_options.timeout, base_url=alamat["u"])))
+    yield N(sifat=sifat, diminta=diminta, alamat=alamat)
+    lepas.set()
+    s.shutdown()
+    s.server_close()
+
+
+def kru_gemini(app, kru, pengenal, **a):
+    from pitwall_kru.otak import OtakKru
+    dengar = N(bisa=pengenal, belum_diunduh=not pengenal, transcribe=lambda _w: N(text="gap depan"))
+    return OtakKru(kru.otak.lokal, dengar, gemini=kru._gemini, key="kunci-palsu", **a)
+
+
+SATU, DUA, TIGA = "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-hydrogen"
+
+
+@pytest.mark.parametrize("pengenal", [True, False])
+@pytest.mark.parametrize("nama, sifat, sebab", [
+    ("cepat", {}, ""), ("pertama macet", {SATU: MACET}, ""), ("semua macet", {SATU: MACET, DUA: MACET, TIGA: MACET}, "lama"),
+    ("kuota", {SATU: 429, DUA: 429, TIGA: 429}, "kuota"), ("sibuk", {SATU: 503, DUA: 503, TIGA: 503}, "penuh"), ("rusak", {SATU: 500, DUA: 500, TIGA: 500}, "penuh"), ("tanpa internet", None, "internet")])
+def test_keadaan_gemini_dikatakan_apa_adanya(tmp_path, google_lokal, nama, sifat, sebab, pengenal):
+    import wave, io
+    f = io.BytesIO()
+    with wave.open(f, "wb") as w:
+        w.setparams((1, 2, 16000, 0, "NONE", ""))
+        w.writeframes(b"\x00\x10" * 8000)
+    app, kru = buat(tmp_path)
+    with TestClient(app, client=LOKAL):
+        isi_balapan(app)
+        if sifat is None:
+            google_lokal.alamat["u"] = "http://127.0.0.1:9"
+        google_lokal.sifat.update(sifat or {})
+        o, ucap, t = kru_gemini(app, kru, pengenal), [], time.perf_counter()
+        r = o.ask_audio(f.getvalue(), on_sentence=ucap.append)
+        lama = time.perf_counter() - t
+        assert lama < (5.5 if pengenal else 9), f"{nama}: {lama:.1f} detik"
+        if not sebab:
+            assert r.model_used == (DUA if sifat else SATU) and " ".join(ucap) == r.answer == "Kamu memimpin. Ban aman."
+            if sifat:   # yang baru saja macet tidak dicoba lebih dulu pada pertanyaan berikutnya
+                google_lokal.diminta.clear()
+                assert o.ask_audio(f.getvalue()).model_used == DUA and google_lokal.diminta == [DUA]
+            return
+        assert not ucap and r.model_used == "lokal" and "anpa Gemini" not in r.answer
+        p = r.answer.pesan
+        if pengenal:
+            assert p["k"] == "jawab.dengan_sebab" and p["n"]["sebab"] == {"k": f"jawab.sebab.{sebab}"} and r.transcript == "gap depan"
+        else:
+            assert p == {"k": "jawab.tawar_pengenal", "n": {"sebab": {"k": f"jawab.sebab.{sebab}"}}}
+            assert o.ask_audio(f.getvalue()).answer.pesan == {"k": f"jawab.sebab.{sebab}"}, "tawarannya tidak diulang"
+            from pitwall_kru.keadaan import ucapkan
+            assert "ithout Gemini" not in ucapkan("en", p) and "Gemini" in ucapkan("en", p) or sebab == "internet"
+
+
+@pytest.mark.parametrize("pengenal", [True, False])
+def test_tanpa_key_dengan_dan_tanpa_pengenal(tmp_path, pengenal):
+    app, kru = buat(tmp_path)
+    with TestClient(app, client=LOKAL):
+        isi_balapan(app)
+        o = kru_gemini(app, kru, pengenal)
+        o.pakai_key("")
+        assert o.ask_audio(b"").answer.pesan["k"] == ("jawab.gap_depan" if pengenal else "jawab.belum_diunduh")
+
+
+def test_jawaban_yang_terputus_tidak_diulang_model_lain(tmp_path, google_lokal):
+    app, kru = buat(tmp_path)
+    with TestClient(app, client=LOKAL):
+        isi_balapan(app)
+        google_lokal.sifat[SATU] = MEMBISU
+        ucap = []
+        r = kru._gemini("kunci-palsu").ask_audio(b"", on_sentence=ucap.append)
+        assert ucap == ["Kamu memimpin."] and r.answer == "Kamu memimpin." and google_lokal.diminta == [SATU]
+
+
+def test_gemini_dipanaskan_tanpa_memakan_jatah(tmp_path, google_lokal):
+    app, kru = buat(tmp_path)
+    kru._gemini("kunci-palsu").panaskan()
+    assert google_lokal.diminta == ["daftar"] and kru.pakai.hari_ini() == 0
+    google_lokal.alamat["u"] = "http://127.0.0.1:9"
+    kru._gemini("kunci-palsu").panaskan()   # tanpa internet: diam
+
+
 @pytest.mark.parametrize("bahasa", ["id", "en"])
 def test_prompt_gemini_dalam_bahasa_kru(tmp_path, bahasa, monkeypatch):
     app, kru = buat(tmp_path)

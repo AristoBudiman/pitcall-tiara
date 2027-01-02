@@ -8,6 +8,7 @@ const net = require("node:net");
 const path = require("node:path");
 const { StringDecoder } = require("node:string_decoder");
 const { P, T } = require("./bahasa.cjs");
+const { perbaruiModel } = require("./setelan.cjs");
 
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 const adalahRepo = (d) => !!d && ["pitwall/server/__main__.py", "pitwall/web/index.html", "backend/app/main.py"].every((x) => fs.existsSync(path.join(d, x)));
@@ -76,12 +77,18 @@ class Layanan extends EventEmitter {
     return { PITWALL_DATA: path.join(d, "garasi"), PITWALL_REPLAY: path.join(d, "replay"), PITWALL_CONFIG_LAMA: path.join(d, "config.toml"), PITWALL_MODEL: path.join(d, "model"), PITWALL_CACHE_SUARA: path.join(d, "suara"), PITWALL_BRANKAS: this.paket.brankas, PITWALL_PEMASANGAN: "terpasang", PITWALL_VERSI: this.paket.versi, PITWALL_HULU: this.hulu, GEMINI_API_KEY: "" };
   }
 
+  /** Ditulis ke berkas sementara lalu diganti nama, jadi setelan pemakai tidak pernah tertinggal separuh. Gagal menulis tidak menghalangi aplikasinya terbuka. */
+  perbaruiSetelan(c) {
+    try { const lama = fs.readFileSync(c, "utf8"), baru = perbaruiModel(lama); if (baru === lama) return; fs.writeFileSync(`${c}.baru`, baru); fs.renameSync(`${c}.baru`, c); this.catat("setelan: urutan model Gemini diperbarui"); } catch (e) { this.catat(`setelan tidak diperbarui: ${e.message}`); }
+  }
+
   async siapkan() {
     this.langkah("siap", "jalan", P("periksa"));
     if (this.paket) {
       if (![this.python, path.join(this.pitwall, "web/dist/index.html"), path.join(this.pitwall, "server/__main__.py"), path.join(this.repo, "backend/app/main.py")].every((f) => fs.existsSync(f))) throw new Galat("siap", P("paket_rusak"));
       const c = path.join(this.paket.data, "config.toml"); fs.mkdirSync(this.paket.data, { recursive: true });
       if (!fs.existsSync(c)) fs.copyFileSync(path.join(this.pitwall, "pemasangan/config.awal.toml"), c);
+      else this.perbaruiSetelan(c);
       return this.langkah("siap", "ok", P("berkas_siap"));
     }
     const log = this.log("persiapan");

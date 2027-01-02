@@ -2285,7 +2285,8 @@
    "lama": "Gemini terlalu lama menjawab.",
    "penuh": "Gemini sedang penuh.",
    "internet": "Internet putus.",
-   "batas": "Batas Gemini hari ini tercapai."
+   "batas": "Batas Gemini hari ini tercapai.",
+   "lain": "Gemini tidak bisa menjawab."
   },
   "tak_tahu": "Itu di luar dataku. Tanya gap, ban, pit, hujan, atau bensin.",
   "nama_ragu": "Namanya kurang jelas. Sebut posisinya saja.",
@@ -2343,6 +2344,7 @@
   "mikrofon": "Mikrofon tidak terdeteksi.",
   "tak_bisa_dengar": "Pengenal ucapan belum terpasang di laptop ini.",
   "belum_diunduh": "Tanpa Gemini, pengenal ucapan perlu diunduh dulu di Pengaturan.",
+  "tawar_pengenal": "{sebab} Sebagai cadangan, unduh pengenal ucapan di Pengaturan.",
   "memimpin_lap": "Kamu P1. {isi}",
   "lap_depan": "{n, select, 1 {{nama} {detik, n1} detik di depan, tertinggal {beda, select, 1 {satu} other {{beda}}} lap.} other {{n} mobil tertinggal lap di depan, terdekat {nama}, {detik, n1} detik.}}",
   "lap_depan_kosong": "Tidak ada mobil tertinggal lap di dekat depanmu.",

@@ -56,18 +56,20 @@ class PenulisGemini:
             self._klien = genai.Client(api_key=self._key, http_options=types.HttpOptions(timeout=int(self.batas * 1000)))
         akhir: Exception | None = None
         t0 = time.monotonic()
-        for m in self.model:
+        for i, m in enumerate(self.model):
             if time.monotonic() - t0 > self.batas:
                 break
+            # yang masih punya cadangan hanya boleh memakai separuh waktunya; Google menolak tenggat di bawah 10 detik, jadi batas ini hanya di sisi laptop
+            pendek = types.HttpOptions(timeout=int(self.batas * 500), headers={"X-Server-Timeout": "10"}) if i + 1 < len(self.model) else None
             try:
                 self._catat()
-                r = self._klien.models.generate_content(model=m, contents=prompt, config=types.GenerateContentConfig(temperature=.7, max_output_tokens=900, response_mime_type="application/json", response_schema=SKEMA))
+                r = self._klien.models.generate_content(model=m, contents=prompt, config=types.GenerateContentConfig(temperature=.7, max_output_tokens=900, response_mime_type="application/json", response_schema=SKEMA, http_options=pendek))
                 return json.loads(r.text or "")
             except Exception as e:  # noqa: BLE001
                 akhir = e
                 kode = getattr(e, "code", None) or getattr(e, "status_code", None)
                 logger.warning("Gemini %s gagal: %s", m, type(e).__name__)
-                if kode not in (429, 500, 503, 504) and not isinstance(e, (TimeoutError, ValueError)):
+                if kode not in (429, 500, 503, 504) and not isinstance(e, (TimeoutError, ValueError)) and "timeout" not in type(e).__name__.lower():
                     break
         if akhir is not None and (getattr(akhir, "code", None) == 429 or "RESOURCE_EXHAUSTED" in str(akhir)):
             raise Kelebihan("Gemini penuh") from akhir

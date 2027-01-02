@@ -44,6 +44,7 @@ class Kru:
 
         def panaskan() -> None:
             siapkan()
+            self._panaskan_gemini()
             if not self.otak.ada_gemini and self.cfg.voice.stt_engine != "whisper":   # tanpa Gemini, Whisper dipakai sejak pertanyaan pertama
                 dengar.warmup()
         self.svc.preload_models = panaskan
@@ -73,10 +74,16 @@ class Kru:
         e = self.cfg.engineer
         return GeminiKru(self.keadaan, self.pakai.catat, api_key=key, model=e.model, fallback_models=e.fallback_models, toolbox=self.svc.toolbox, max_words=e.max_words, max_output_tokens=e.max_output_tokens, thinking_level=e.thinking_level, timeout_s=e.timeout_s)
 
+    def _panaskan_gemini(self) -> None:
+        if isinstance(g := self.otak.gemini, GeminiKru):
+            g.panaskan()
+
     def key_berganti(self) -> bool:
         self.otak.pakai_key(self._key())
         if not self.otak.ada_gemini:
             threading.Thread(target=self.otak.dengar.warmup, name="kru-dengar", daemon=True).start()
+        else:
+            threading.Thread(target=self._panaskan_gemini, name="kru-gemini", daemon=True).start()
         return self.otak.ada_gemini
 
     # ---------- bahasa dan suara ----------

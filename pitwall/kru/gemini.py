@@ -1,6 +1,7 @@
 """Race engineer Gemini untuk PitCall: mesin aplikasi telemetri yang sama, dengan prompt dalam bahasa kru dan rencana strategi yang sedang tampil di layar."""
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable
 from typing import Any
 
@@ -8,6 +9,9 @@ from app.bahasa import aktif
 from app.engineer.llm import F1_AUDIO_GLOSSARY, GeminiEngineerLlm, _format_audio_driver_roster
 
 from .keadaan import Keadaan, ucapkan
+
+logger = logging.getLogger(__name__)
+TUNGGU_MODEL = 2.5   # detik untuk satu model yang masih punya cadangan; yang lancar menjawab di bawah 2 detik
 
 RENCANA_ID = ("\n9. RENCANA PIT WALL: field `rencana_pitwall` adalah keputusan strategi yang sudah dihitung dan sedang tampil di layar pembalap. "
               "Bila ditanya soal pit, ban berikutnya, atau strategi, sampaikan rencana itu. Jangan membuat rencana lain."
@@ -56,7 +60,7 @@ class _Penghitung:
 
 class GeminiKru(GeminiEngineerLlm):
     def __init__(self, keadaan: Keadaan, catat: Callable[[], None], **a: Any) -> None:
-        super().__init__(**a)
+        super().__init__(**{"model_wait_s": TUNGGU_MODEL, **a})
         self.keadaan, self._catat = keadaan, catat
 
     def _ensure_client(self) -> Any:
@@ -64,6 +68,13 @@ class GeminiKru(GeminiEngineerLlm):
             klien = super()._ensure_client()
             self._client = _Penghitung(klien, self._catat)
         return self._client
+
+    def panaskan(self) -> None:
+        """Pustaka, sertifikat, dan sambungan disiapkan sebelum pertanyaan pertama. Hanya meminta daftar model, jadi tidak memakan jatah."""
+        try:
+            next(iter(self._ensure_client()._klien.models.list(config={"page_size": 1})), None)
+        except Exception as e:  # noqa: BLE001
+            logger.info("Gemini belum bisa dipanaskan: %s", type(e).__name__)
 
     def _system_prompt(self) -> str:
         return super()._system_prompt() + RENCANA_ID if aktif() != "en" else SISTEM_EN.format(limit=max(8, int(self.max_words)))

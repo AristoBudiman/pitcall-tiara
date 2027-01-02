@@ -33,8 +33,8 @@ min_consistent_laps = 2          # beri aba-aba hanya jika kesalahan konsisten d
 exclude_race_lap1_reference = true  # abaikan lap 1 standing start balapan sebagai acuan pelatih
 
 [engineer]
-model = "gemini-4-hydrogen"   # ganti dengan nama model Flash yang tersedia di akunmu
-fallback_models = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]  # otomatis dicoba saat 503/429/timeout
+model = "gemini-3.5-flash-lite"   # yang paling cepat menjawab untuk radio; boleh diganti model Flash lain di akunmu
+fallback_models = ["gemini-3.8-flash", "gemini-4-hydrogen"]  # otomatis dicoba saat 503/429/timeout
 max_words = 20
 max_output_tokens = 80        # batasi token output agar respon cepat & singkat
 thinking_level = "minimal"    # minimal (otomatis LOW untuk model yang tidak mendukung MINIMAL)

@@ -308,6 +308,7 @@ class MockEngineerLlm(BaseEngineerLlm):
 
 
 RADIO_ERROR_REPLY: str = "Radio bermasalah"
+SLOW_MODEL_REST_S: float = 120.0
 
 
 def failure_cause(exc: BaseException) -> str:
@@ -327,7 +328,7 @@ def failure_cause(exc: BaseException) -> str:
         return u("jawab.sebab.kuota", "Kuota Gemini habis.")
     if any(isinstance(e, TimeoutError) for e in chain) or "timeout" in msg or code == 504:
         return u("jawab.sebab.lama", "Gemini terlalu lama menjawab.")
-    if code == 503 or "unavailable" in msg:
+    if code in (500, 502, 503) or "unavailable" in msg:
         return u("jawab.sebab.penuh", "Gemini sedang penuh.")
     if any(_is_network_connection_error(e) for e in chain):
         return u("jawab.sebab.internet", "Internet putus.")
@@ -364,7 +365,7 @@ def _is_retryable_overload_error(exc: BaseException) -> bool:
         return True
     for attr in ("code", "status_code"):
         val = getattr(exc, attr, None)
-        if val in (429, 503, 504):
+        if val in (429, 500, 502, 503, 504):
             return True
     msg = str(exc).lower()
     return any(
@@ -607,7 +608,9 @@ class GeminiEngineerLlm(BaseEngineerLlm):
         max_output_tokens: int = 80,
         thinking_level: str = "minimal",
         timeout_s: float = 10.0,
+        model_wait_s: float | None = None,
     ) -> None:
+        """model_wait_s: batas menunggu satu model yang masih punya cadangan. None berarti satu model boleh memakai seluruh timeout_s."""
         self.api_key = api_key
         self.model = model.strip()
         seen: set[str] = set()
@@ -623,6 +626,8 @@ class GeminiEngineerLlm(BaseEngineerLlm):
         self.max_output_tokens = max(16, int(max_output_tokens))
         self.thinking_level = (thinking_level or "minimal").strip().lower()
         self.timeout_s = max(10.0, float(timeout_s))
+        self.model_wait_s = model_wait_s
+        self._slow_until: dict[str, float] = {}
         self._client: Any = None
         # Ingatan percakapan 3 tanya-jawab terakhir untuk pertanyaan lanjutan (Item 36)
         self._conversation_history: deque[tuple[str, str]] = deque(maxlen=3)
@@ -648,6 +653,11 @@ class GeminiEngineerLlm(BaseEngineerLlm):
             http_opts = types.HttpOptions(timeout=int(self.timeout_s * 1000))
             self._client = genai.Client(api_key=self.api_key, http_options=http_opts)
         return self._client
+
+    def _ordered_models(self) -> list[str]:
+        """Model yang baru saja macet atau penuh dicoba paling akhir sampai masa istirahatnya lewat."""
+        now = time.monotonic()
+        return sorted(self.model_candidates, key=lambda m: self._slow_until.get(m, 0.0) > now)
 
     def _system_prompt(self) -> str:
         return build_system_prompt(self.max_words)
@@ -1111,7 +1121,16 @@ class GeminiEngineerLlm(BaseEngineerLlm):
             max(self.max_output_tokens, 180) if parse_audio_transcript else max(self.max_output_tokens, 120)
         )
 
-        for idx, model_name in enumerate(self.model_candidates):
+        models = self._ordered_models()
+        spoken: list[str] = []
+        say = on_sentence
+        if on_sentence is not None:
+            def say(sentence: str) -> None:
+                spoken.append(sentence)
+                on_sentence(sentence)
+
+        for idx, model_name in enumerate(models):
+            has_next = idx + 1 < len(models)
             cfg_kwargs: dict[str, Any] = {
                 "system_instruction": self._system_prompt(),
                 "tools": [tool_obj],
@@ -1121,6 +1140,11 @@ class GeminiEngineerLlm(BaseEngineerLlm):
             thinking_cfg = _build_thinking_config(types, model_name, self.thinking_level)
             if thinking_cfg is not None:
                 cfg_kwargs["thinking_config"] = thinking_cfg
+            if self.model_wait_s is not None and has_next:
+                # Google menolak tenggat di bawah 10 detik, jadi batas pendek ini hanya berlaku di sisi laptop.
+                cfg_kwargs["http_options"] = types.HttpOptions(
+                    timeout=int(self.model_wait_s * 1000), headers={"X-Server-Timeout": "10"}
+                )
             gen_cfg = types.GenerateContentConfig(**cfg_kwargs)
 
             contents: list[Any] = list(initial_contents)
@@ -1176,7 +1200,7 @@ class GeminiEngineerLlm(BaseEngineerLlm):
                                                 raw_sent, max_words=self.max_words
                                             )
                                             if cleaned_sent:
-                                                on_sentence(cleaned_sent)
+                                                say(cleaned_sent)
 
                     if not fn_calls:
                         raw_full = "".join(text_parts).strip()
@@ -1189,14 +1213,14 @@ class GeminiEngineerLlm(BaseEngineerLlm):
                                     sentence_buf.strip(), max_words=self.max_words
                                 )
                                 if tail_sent:
-                                    on_sentence(tail_sent)
+                                    say(tail_sent)
                         else:
                             if on_sentence is not None and sentence_buf.strip():
                                 tail_sent = enforce_radio_style(
                                     sentence_buf.strip(), max_words=self.max_words
                                 )
                                 if tail_sent:
-                                    on_sentence(tail_sent)
+                                    say(tail_sent)
                             answer_text = raw_full
                         break
 
@@ -1231,6 +1255,11 @@ class GeminiEngineerLlm(BaseEngineerLlm):
                     break
             except Exception as exc:
                 cause = failure_cause(exc)
+                if spoken:  # sebagian jawaban sudah terdengar: model lain tidak boleh menjawab dari awal
+                    logger.warning("Gemini '%s' terputus di tengah jawaban: %s", model_name, exc)
+                    answer_text = " ".join(spoken)
+                    model_used = model_name
+                    break
                 if _is_network_connection_error(exc):
                     saw_network_error = True
                     logger.warning(
@@ -1240,13 +1269,14 @@ class GeminiEngineerLlm(BaseEngineerLlm):
                     )
                     answer_text = RADIO_ERROR_REPLY
                     break
-                has_next = idx + 1 < len(self.model_candidates)
+                if _is_retryable_overload_error(exc):
+                    self._slow_until[model_name] = time.monotonic() + SLOW_MODEL_REST_S
                 if has_next and _is_retryable_overload_error(exc):
                     logger.warning(
                         "Model Gemini '%s' sibuk (503/429: %s); langsung beralih ke model cadangan '%s'.",
                         model_name,
                         exc,
-                        self.model_candidates[idx + 1],
+                        models[idx + 1],
                     )
                     continue
                 logger.warning("Gemini Race Engineer gagal/timeout (%s): %s", model_name, exc)

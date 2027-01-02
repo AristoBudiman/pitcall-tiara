@@ -150,7 +150,7 @@ def test_gemini_llm_streaming_uses_configured_model_and_falls_back_on_error(monk
     _install_fake_genai_module(monkeypatch, _ok_stream)
 
     cfg = AppConfig()
-    assert cfg.engineer.model == "gemini-4-hydrogen"
+    assert cfg.engineer.model == "gemini-3.5-flash-lite"
     toolbox = EngineerToolbox(state=LiveState())
     llm = GeminiEngineerLlm(
         api_key="dummy-key",
@@ -160,7 +160,7 @@ def test_gemini_llm_streaming_uses_configured_model_and_falls_back_on_error(monk
         timeout_s=5.0,
     )
     reply = llm.ask("Berapa gap ke depan?")
-    assert called_models == ["gemini-4-hydrogen"]
+    assert called_models == ["gemini-3.5-flash-lite"]
     assert "1,2" in reply.answer
 
     # Simulasikan error/timeout API -> harus menjawab 'Radio bermasalah' tanpa crash

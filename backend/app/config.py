@@ -98,9 +98,9 @@ class CoachConfig:
 
 @dataclass(slots=True)
 class EngineerConfig:
-    model: str = "gemini-4-hydrogen"
+    model: str = "gemini-3.5-flash-lite"
     fallback_models: list[str] = field(
-        default_factory=lambda: ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
+        default_factory=lambda: ["gemini-3.8-flash", "gemini-4-hydrogen"]
     )
     max_words: int = 20
     max_output_tokens: int = 80

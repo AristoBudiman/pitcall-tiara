@@ -2285,7 +2285,8 @@
    "lama": "Gemini took too long.",
    "penuh": "Gemini is overloaded.",
    "internet": "Internet is down.",
-   "batas": "Today's Gemini limit is reached."
+   "batas": "Today's Gemini limit is reached.",
+   "lain": "Gemini couldn't answer."
   },
   "tak_tahu": "I don't have that. Ask me about gaps, tyres, the stop, rain or fuel.",
   "nama_ragu": "Didn't catch the name. Give me the position instead.",
@@ -2343,6 +2344,7 @@
   "mikrofon": "No microphone detected.",
   "tak_bisa_dengar": "Speech recognition isn't installed on this laptop.",
   "belum_diunduh": "Without Gemini, speech recognition has to be downloaded first in Settings.",
+  "tawar_pengenal": "{sebab} As a backup, download speech recognition in Settings.",
   "memimpin_lap": "You're P1. {isi}",
   "lap_depan": "{n, select, 1 {{nama} is {detik, n1} seconds ahead, {beda, select, 1 {a lap} other {{beda} laps}} down.} other {{n} lapped cars ahead, the first is {nama}, {detik, n1} seconds.}}",
   "lap_depan_kosong": "No lapped cars close ahead of you.",
