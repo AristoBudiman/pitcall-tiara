@@ -97,6 +97,8 @@ Tren dan laporan dihitung dari lap yang sudah tersimpan di laptopmu, dan tidak a
 
 **Kru hanya tampil sebagai teks.** Untuk bahasa Indonesia, PitCall memakai suara Windows. Bila belum ada, lihat [Suara bahasa Indonesia](#suara-bahasa-indonesia).
 
+**Kru berkata Gemini lambat, penuh, atau kuotanya habis.** Key-mu tidak bermasalah. Coba lagi sebentar lagi. Dengan pengenal ucapan terunduh, kru tetap bisa menjawab dari data di laptopmu.
+
 **Pertama kali dibuka terasa lama.** Aplikasi baru bisa tertahan sekitar satu menit di pembukaan pertama. Bila belum juga muncul, tutup lewat Task Manager lalu buka lagi. Sesudah itu biasanya di bawah 30 detik.
 
 **PitCall tidak terbuka atau berhenti.** Pilih **Coba lagi** atau **Buka log** di layar kesalahannya.

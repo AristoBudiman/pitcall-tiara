@@ -37,7 +37,10 @@
 !macroend
 
 ; ---- pintasan di Desktop: yang sudah ada dan bukan milik pemasangan ini tidak pernah ditimpa ----
+; Pelepas versi lama menyuruh Windows memuat ulang semua ikon tepat saat exe-nya sudah tidak ada, jadi pintasannya digambar sebagai kertas kosong.
+; Jadi pintasannya ditulis ulang sesudah exe-nya ada, lalu Windows diberi tahu (0x2000 berkas berubah, 1 berganti nama, 0x8000000 semua ikon).
 !macro customInstall
+  System::Call 'shell32::SHChangeNotify(i 0x2000, i 0x3005, w "$appExe", p 0)'
   ReadRegStr $R5 HKCU "${KUNCI_REG}" "Pintasan"
   ${if} $R5 == ""
     StrCpy $R5 "$DESKTOP\${SHORTCUT_NAME}.lnk"
@@ -50,10 +53,30 @@
     WinShell::SetLnkAUMI "$R5" "${APP_ID}"
     WriteRegStr HKCU "${KUNCI_REG}" "Pintasan" "$R5"
   ${elseif} ${FileExists} "$R5"
-    ; diperbarui: yang sudah dihapus pemakai tidak dibuat lagi
+    ; diperbarui: yang sudah dihapus pemakai tidak dibuat lagi, dan nama "(2)" dilepas bila nama aslinya sudah kosong
+    StrCpy $R6 "$DESKTOP\${SHORTCUT_NAME}.lnk"
+    ${if} $R5 != $R6
+    ${andIfNot} ${FileExists} "$R6"
+      ClearErrors
+      Rename "$R5" "$R6"
+      ${ifNot} ${Errors}
+        System::Call 'shell32::SHChangeNotify(i 1, i 0x3005, w "$R5", w "$R6")'
+        StrCpy $R5 $R6
+        WriteRegStr HKCU "${KUNCI_REG}" "Pintasan" "$R5"
+      ${endIf}
+      ClearErrors
+    ${endIf}
     CreateShortCut "$R5" "$appExe" "" "$appExe" 0 "" "" "${APP_DESCRIPTION}"
     WinShell::SetLnkAUMI "$R5" "${APP_ID}"
   ${endIf}
+  ${if} ${FileExists} "$newStartMenuLink"   ; saat memperbarui, electron-builder membiarkan yang lama apa adanya
+    CreateShortCut "$newStartMenuLink" "$appExe" "" "$appExe" 0 "" "" "${APP_DESCRIPTION}"
+    WinShell::SetLnkAUMI "$newStartMenuLink" "${APP_ID}"
+    System::Call 'shell32::SHChangeNotify(i 0x2000, i 0x3005, w "$newStartMenuLink", p 0)'
+  ${endIf}
+  System::Call 'shell32::SHChangeNotify(i 0x2000, i 0x3005, w "$R5", p 0)'
+  System::Call 'shell32::SHChangeNotify(i 0x8000000, i 0x3000, p 0, p 0)'   ; juga ikon yang disematkan di taskbar
+  ClearErrors
 !macroend
 
 ; ---- mencopot: data pemakai tetap ada kecuali pemakai sendiri memilih menghapusnya ----

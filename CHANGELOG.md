@@ -7,6 +7,10 @@
 - Flashback yang mundur melewati garis start tidak lagi memotong rekaman lapnya.
 - **Petunjuk suara Indonesia lebih jelas.** Bila suaranya belum ada di Windows, layar mengatakannya, dengan tombol ke setelan suara Windows, **Periksa lagi**, dan **Coba suara**.
 - PitCall tidak lagi berhenti mendadak saat suara Indonesia dari Windows dan pengenal ucapan di laptop dipakai bersama.
+- **Kru lebih cepat menjawab lewat Gemini.** Model yang paling cepat dipakai lebih dulu, dan model yang macet segera diganti. Setelan bawaan yang lama ikut diperbarui; model pilihanmu sendiri tidak diubah.
+- Bila Gemini lambat, sibuk, habis kuota, atau tidak terjangkau, kru mengatakan sebabnya, bukan lagi "tanpa Gemini".
+- **Uji sambungan Gemini** tidak lagi gagal padahal key-nya benar.
+- Ikon pintasan disegarkan setelah memperbarui, tidak lagi menjadi kertas putih.
 - Tanda kuning di layar HP kembali melebar, tidak lagi menjadi kolom sempit yang menutupi tulisan.
 
 ## 1.1.0
