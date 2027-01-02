@@ -7,6 +7,7 @@
 - Flashback yang mundur melewati garis start tidak lagi memotong rekaman lapnya.
 - **Petunjuk suara Indonesia lebih jelas.** Bila suaranya belum ada di Windows, layar mengatakannya, dengan tombol ke setelan suara Windows, **Periksa lagi**, dan **Coba suara**.
 - PitCall tidak lagi berhenti mendadak saat suara Indonesia dari Windows dan pengenal ucapan di laptop dipakai bersama.
+- Tanda kuning di layar HP kembali melebar, tidak lagi menjadi kolom sempit yang menutupi tulisan.
 
 ## 1.1.0
 
