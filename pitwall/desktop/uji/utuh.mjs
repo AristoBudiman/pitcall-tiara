@@ -45,7 +45,8 @@ try {
   cek("pertama kali: bahasa, lalu AI, lalu telemetri", !paket || langkah.slice(0, 3).join() === [K.tur.awal.judul, K.tur.ai.judul, K.tur.game.judul].join(), langkah.join(", "));
 
   // ---- unduh pengenal ucapan, tombol setir, Tentang ----
-  await p.evaluate(() => fetch("/pitwall/aksi/pengaturan", { method: "POST" })); await p.waitForSelector(".tentang", { timeout: 15000 }); const tentang = await p.innerText(".tentang"); cek("Tentang: nama, versi, dan pembuat", tentang.includes("PitCall") && tentang.includes(ps.versi) && /Tiara/.test(tentang) && /Qvist_designs/.test(tentang));
+  await p.evaluate(() => fetch("/pitwall/aksi/pengaturan", { method: "POST" })); await p.waitForSelector(".tentang", { timeout: 15000 }); await p.waitForFunction((v) => document.querySelector(".tentang")?.innerText.includes(v), ps.versi, { timeout: 10000 }).catch(() => {}); const tentang = await p.innerText(".tentang");   // nomor versinya menyusul sesudah panel terbuka
+  cek("Tentang: nama, versi, dan pembuat", tentang.includes("PitCall") && tentang.includes(ps.versi) && /Tiara/.test(tentang) && /Qvist_designs/.test(tentang));
   await p.locator(".tentang").scrollIntoViewIfNeeded(); await foto("tentang"); await p.locator(".tombol-setir").scrollIntoViewIfNeeded(); await foto("radio");
   if (paket) { await p.click(".pengenal button"); const x = await sampai(async () => { const y = (await minta("/pitwall/pemasangan")).pengenal; return y.keadaan !== "unduh" && y; }, A.internet ? 90 : 30); if (A.luring) { await tidur(600); const t = await p.innerText(".pengenal"); cek("tanpa internet: unduhan gagal dengan penjelasan, bisa dicoba lagi", x && x.keadaan !== "ada" && x.sebab && (await p.$(".pengenal button")), t.replace(/\s+/g, " ")); } else cek("pengenal ucapan terunduh dengan kemajuan", x?.keadaan === "ada", JSON.stringify(x)); }
   await p.keyboard.press("Escape");
