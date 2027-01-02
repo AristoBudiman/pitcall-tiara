@@ -162,7 +162,7 @@ def _synthetic_trace(extra_time_s: float = 0.0, brake_shift_m: float = 0.0) -> R
         brakes.append(br)
         steers.append(st)
         gears.append(gr)
-        rpms.append(10500)
+        rpms.append(10500 + int(d) % 70)   # rpm sungguhan tidak pernah diam; yang rata sejauh ini berarti data hilang
         xs.append(d)
         zs.append(0.0)
     return ResampledTrace(

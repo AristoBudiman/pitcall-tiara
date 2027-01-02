@@ -81,6 +81,11 @@ function kumpulkan(s: LiveSnapshot) {
 }
 
 const SAMA_OUTLINE = { n: 0, a: 0 };
+/** Server hanya mengganti outline dengan yang lebih benar. Yang sudah tampil diganti bila bentuknya memang lain, misalnya tadinya lewat pit lane; selisih jalur balap dibiarkan supaya tidak berkedip. */
+function beda(o: readonly (readonly number[])[]): boolean {
+  const T = trek!.titik, jauh = (x: number, z: number, t: readonly (readonly number[])[], iz: number) => { let d = Infinity; for (let i = 0; i < t.length; i++) { const a = t[i], b = t[(i + 1) % t.length], dx = b[0] - a[0], dz = b[iz] - a[iz], u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[iz]) * dz) / (dx * dx + dz * dz || 1))); d = Math.min(d, Math.hypot(a[0] + dx * u - x, a[iz] + dz * u - z)); } return d; };
+  return o.filter((p) => jauh(p[0], p[1], T, 2) > 12).length > 2 || T.filter((p) => jauh(p[0], p[2], o, 1) > 12).length > 4;
+}
 /** Dipanggil tiap snapshot masuk. */
 export function serap(s: LiveSnapshot, bolehDatabase: boolean) {
   const u = s.session.session_uid, id = s.session.track_id, L = s.session.track_length;
@@ -95,8 +100,8 @@ export function serap(s: LiveSnapshot, bolehDatabase: boolean) {
   }
   const o = s.track_outline;
   if (o.length > 40) {
-    const tanda = o[0][0] + o[o.length >> 1][1];
-    if (trek?.sumber !== "live" || SAMA_OUTLINE.n !== o.length || Math.abs(SAMA_OUTLINE.a - tanda) > 0.5) { SAMA_OUTLINE.n = o.length; SAMA_OUTLINE.a = tanda; if (trek?.sumber !== "live") pasang(o, true, "live"); }
+    let tanda = 0; for (const p of o) tanda += p[0] + 2 * p[1];
+    if (trek?.sumber !== "live" || SAMA_OUTLINE.n !== o.length || Math.abs(SAMA_OUTLINE.a - tanda) > 0.5) { SAMA_OUTLINE.n = o.length; SAMA_OUTLINE.a = tanda; if (trek?.sumber !== "live" || beda(o)) pasang(o, true, "live"); }
     else if (!trek.tinggi || tinggi.size > tinggiDipasang + 20) pasangTinggi();
     return;
   }
@@ -110,12 +115,12 @@ export function serap(s: LiveSnapshot, bolehDatabase: boolean) {
   }
 }
 
-/** Jejak lap valid dari trek yang sama di database, hanya dibaca. */
+/** Jejak lap utuh dari trek yang sama di database, hanya dibaca. Server yang menilai utuh tidaknya (trace_complete). */
 async function dariDatabase(id: number, L: number) {
   try {
-    const r = await fetch("/api/laps");
+    const r = await fetch(`/api/laps?track_id=${id}&with_trace=true`);
     if (!r.ok) return;
-    const lap = ((await r.json()) as { id: number; track_id: number; is_valid: number; is_pit_lap: number; lap_time_ms: number }[]).filter((l) => l.track_id === id && !l.is_pit_lap && l.lap_time_ms > 0).sort((a, b) => b.is_valid - a.is_valid || a.lap_time_ms - b.lap_time_ms);
+    const lap = ((await r.json()) as { id: number; track_id: number; is_valid: number; is_pit_lap: number; lap_time_ms: number; trace_complete?: boolean }[]).filter((l) => l.track_id === id && l.trace_complete !== false && !l.is_pit_lap && l.lap_time_ms > 0).sort((a, b) => b.is_valid - a.is_valid || a.lap_time_ms - b.lap_time_ms);
     for (const l of lap.slice(0, 3)) {
       const j = await fetch(`/api/laps/${l.id}/trace`);
       if (!j.ok) continue;

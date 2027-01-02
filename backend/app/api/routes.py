@@ -12,7 +12,7 @@ from app.api.ws import build_live_snapshot
 from app.coach.corners import CornerDefinition, detect_corners
 from app.coach.cues import CoachEngine
 from app.coach.metrics import analyze_lap_corners, summarize_worst_corners
-from app.coach.reference import resolve_reference_lap
+from app.coach.reference import corners_for_track, resolve_reference_lap
 from app.config import AppConfig, SwapMode, UdpConfig, save_config
 from app.state.live_state import LiveState
 from app.store.db import TelemetryStore
@@ -95,12 +95,14 @@ def list_laps(
     track_id: int | None = None,
     team_id: int | None = None,
     valid_only: bool = False,
+    with_trace: bool = False,
 ) -> list[dict[str, Any]]:
     return _get_store(request).list_laps(
         session_uid=session_uid,
         track_id=track_id,
         team_id=team_id,
         valid_only=valid_only,
+        with_trace=with_trace,
     )
 
 
@@ -127,6 +129,9 @@ def compare_laps(
     store = _get_store(request)
     meta_a = store.get_lap(lap_a)
     meta_b = store.get_lap(lap_b)
+    for meta in (meta_a, meta_b):
+        if meta is not None:
+            meta["trace_complete"] = store.lap_trace_complete(int(meta["id"]))
     if meta_a is None:
         raise HTTPException(status_code=404, detail=f"Lap A ({lap_a}) tidak ditemukan")
     if meta_b is None:
@@ -157,7 +162,7 @@ def get_lap_trace(request: Request, lap_id: int) -> dict[str, Any]:
     trace = _get_store(request).get_lap_trace(lap_id)
     if trace is None:
         raise HTTPException(status_code=404, detail=f"Jejak lap {lap_id} tidak ditemukan")
-    return trace.to_dict()
+    return {**trace.to_dict(), "trace_complete": _get_store(request).lap_trace_complete(lap_id)}
 
 
 class CornerPayload(BaseModel):
@@ -171,7 +176,7 @@ class CornerPayload(BaseModel):
 
 @router.get("/tracks/{track_id}/corners")
 def get_track_corners(request: Request, track_id: int) -> list[dict[str, Any]]:
-    return _get_store(request).get_corners(track_id)
+    return [{"track_id": track_id, **c.to_dict()} for c in corners_for_track(_get_store(request), track_id)]
 
 
 @router.put("/tracks/{track_id}/corners")
@@ -291,15 +296,16 @@ def analyze_lap_with_coach(
             "source_lap_ids": ref.source_lap_ids,
         }
 
-    corner_rows = store.get_corners(track_id)
-    if corner_rows:
-        corners = [CornerDefinition.from_dict(r) for r in corner_rows]
-    else:
+    corners = corners_for_track(store, track_id, ref if ref_lap_id is None else None)
+    if not corners and store.lap_trace_complete(ref_lap_id or ref_info["source_lap_ids"][0]):
         corners = detect_corners(ref_trace)
         if corners:
             store.save_corners(track_id, [c.to_dict() for c in corners])
 
-    metrics = analyze_lap_corners(corners, lap_trace, ref_trace)
+    # Lubang pada jejak separuh diisi garis lurus, jadi rugi waktu per tikungannya bukan data sungguhan
+    lap["trace_complete"] = store.lap_trace_complete(lap_id)
+    utuh = lap["trace_complete"] and (ref_lap_id is None or store.lap_trace_complete(ref_lap_id))
+    metrics = analyze_lap_corners(corners, lap_trace, ref_trace) if utuh else []
     worst = summarize_worst_corners(metrics, top_n=3)
     return {
         "lap": lap,

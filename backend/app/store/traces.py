@@ -216,6 +216,53 @@ def resample_trace(
     )
 
 
+# Bagian lap yang boleh hilang di awal, di akhir, atau di tengah sebelum jejaknya dianggap tidak utuh.
+COMPLETE_GAP_M = 150.0
+
+
+def _longest_filled_gap(trace: ResampledTrace) -> float:
+    """Lubang terpanjang yang diisi garis lurus oleh resample_trace, dalam meter.
+
+    Di dalam lubang semua kanal berubah rata dan rpm paling banyak berganti sekali. Mobil sungguhan tidak pernah
+    begitu sejauh ratusan meter, jadi lubangnya tetap dikenali pada jejak yang sudah lama tersimpan.
+    """
+    d, t, v, x, z, rpm = trace.distances, trace.times_s, trace.speed, trace.x, trace.z, trace.rpm
+    longest, start, changed = 0.0, 0, -1
+    for i in range(1, len(d) - 1):
+        if (
+            abs(t[i + 1] - 2 * t[i] + t[i - 1]) > 4e-4
+            or abs(v[i + 1] - 2 * v[i] + v[i - 1]) > 0.04
+            or abs(x[i + 1] - 2 * x[i] + x[i - 1]) > 0.005
+            or abs(z[i + 1] - 2 * z[i] + z[i - 1]) > 0.005
+        ):
+            start, changed = i, -1
+            continue
+        if rpm[i + 1] != rpm[i]:
+            if changed >= 0:
+                start = changed
+            changed = i
+        if d[i + 1] - d[start] > longest:
+            longest = d[i + 1] - d[start]
+    return longest
+
+
+def trace_is_complete(trace: ResampledTrace, lap_time_ms: int | None = None) -> bool:
+    """Apakah jejaknya mencakup satu lap penuh, sehingga boleh menjadi bentuk lintasan atau acuan."""
+    d, t = trace.distances, trace.times_s
+    if len(d) < 20:
+        return False
+    # Di sebagian sirkuit grid berada ratusan meter sesudah garis, jadi lap 1 mulai di sana pada detik pertama.
+    if d[0] > COMPLETE_GAP_M and not (t[0] <= 3.0 and d[0] <= 4 * COMPLETE_GAP_M):
+        return False
+    if d[-1] < trace.track_length_m - COMPLETE_GAP_M:
+        return False
+    # Tanpa panjang trek dari game, panjangnya hanya jarak terakhir yang terekam; waktu lap yang membuktikan ujungnya.
+    length_unproven = trace.track_length_m - d[-1] < trace.step_m
+    if length_unproven and lap_time_ms and lap_time_ms / 1000.0 - t[-1] > 3.0:
+        return False
+    return _longest_filled_gap(trace) <= COMPLETE_GAP_M
+
+
 def interpolate_time_at_distance(trace: ResampledTrace, distance_m: float) -> float | None:
     """Cari waktu (detik) pada jarak tertentu dari ResampledTrace via interpolasi linear."""
     dists = trace.distances

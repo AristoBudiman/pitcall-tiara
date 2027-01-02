@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from typing import Any
 
@@ -133,4 +134,15 @@ def detect_corners(
     return corners
 
 
-__all__ = ["CornerDefinition", "detect_corners"]
+def corners_look_partial(saved: Sequence[CornerDefinition], detected: Sequence[CornerDefinition]) -> bool:
+    """Daftar lama yang dulu dideteksi dari jejak separuh: beberapa tikungan pertama atau terakhir tidak ada.
+
+    Daftar yang namanya pernah diubah dianggap buatan pemakai dan tidak dinilai.
+    """
+    if not saved or any(c.name != f"T{c.corner_number}" for c in saved):
+        return False
+    start, end = min(c.brake_start_m for c in saved), max(c.exit_end_m for c in saved)
+    return sum(c.exit_end_m < start for c in detected) >= 2 or sum(c.brake_start_m > end for c in detected) >= 2
+
+
+__all__ = ["CornerDefinition", "corners_look_partial", "detect_corners"]

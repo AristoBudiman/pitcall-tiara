@@ -9,13 +9,13 @@ from typing import Any
 from app.bahasa import asal, u
 from app.coach.corners import CornerDefinition, detect_corners
 from app.coach.metrics import CornerMetrics, analyze_lap_corners, summarize_worst_corners
-from app.coach.reference import ReferenceLap, resolve_reference_lap
+from app.coach.reference import ReferenceLap, corners_for_track, resolve_reference_lap
 from app.config import CoachConfig
 from app.parser.header import WHEEL_FL, WHEEL_FR, WHEEL_RL, WHEEL_RR
 from app.state.lap_tracker import CompletedLap
 from app.state.live_state import LiveState
 from app.store.db import TelemetryStore
-from app.store.traces import interpolate_time_at_distance
+from app.store.traces import interpolate_time_at_distance, trace_is_complete
 from app.voice.queue import VoicePriority, VoiceQueue
 
 
@@ -187,6 +187,7 @@ class CoachEngine:
         self._current_lap_num: int = 0
 
         self.reference: ReferenceLap | None = None
+        self._best_ms_without_trace: int | None = None
         self.corners: list[CornerDefinition] = []
         self.last_lap_metrics: list[CornerMetrics] = []
         self.last_lap_summary: list[CornerMetrics] = []
@@ -217,6 +218,7 @@ class CoachEngine:
         self._formula = None
         self._current_lap_num = 0
         self.reference = None
+        self._best_ms_without_trace = None
         self.corners = []
         self.last_lap_metrics = []
         self.last_lap_summary = []
@@ -302,8 +304,7 @@ class CoachEngine:
 
     def reload_corners(self, track_id: int) -> None:
         if track_id == self._track_id and track_id >= 0:
-            rows = self.store.get_corners(track_id)
-            self.corners = [CornerDefinition.from_dict(r) for r in rows]
+            self.corners = corners_for_track(self.store, track_id, self.reference)
 
     def refresh_reference(
         self,
@@ -335,9 +336,9 @@ class CoachEngine:
         return ref
 
     def _ensure_corners(self, track_id: int, ref: ReferenceLap) -> None:
-        rows = self.store.get_corners(track_id)
-        if rows:
-            self.corners = [CornerDefinition.from_dict(r) for r in rows]
+        saved = corners_for_track(self.store, track_id, ref)
+        if saved:
+            self.corners = saved
             return
         detected = detect_corners(ref.trace)
         if detected:
@@ -416,13 +417,25 @@ class CoachEngine:
                 formula=lap.formula,
             )
 
+        trace_ok = trace_is_complete(lap.trace, lap.lap_time_ms)
+        # Waktu lap datang dari game, jadi tetap dihitung sebagai yang terbaik walau jejaknya tidak bisa menjadi acuan
+        if (
+            not trace_ok
+            and lap.is_valid
+            and lap.lap_time_ms > 0
+            and not lap.is_pit_lap
+            and (self._best_ms_without_trace is None or lap.lap_time_ms < self._best_ms_without_trace)
+        ):
+            self._best_ms_without_trace = lap.lap_time_ms
+
         metrics: list[CornerMetrics] = []
         self.pending_cues.clear()
         self.delivered_corners_in_lap.clear()
 
         min_streak = max(1, int(self.config.min_consistent_laps))
         skip_lap_for_cues = (
-            lap.is_pit_lap
+            not trace_ok
+            or lap.is_pit_lap
             or lap_compromised
             or (is_race_multi and lap.lap_number <= 1)
         )
@@ -488,7 +501,7 @@ class CoachEngine:
                 formula=lap.formula,
             )
             if self.reference is not None:
-                state.best_lap_ms = self.reference.lap_time_ms
+                state.best_lap_ms = min(self.reference.lap_time_ms, self._best_ms_without_trace or self.reference.lap_time_ms)
 
         return metrics
 

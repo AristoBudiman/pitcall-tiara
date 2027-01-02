@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import struct
 import threading
+import zlib
 from collections.abc import Sequence
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from app.store.traces import ResampledTrace, compress_trace, decompress_trace
+from app.store.traces import ResampledTrace, compress_trace, decompress_trace, trace_is_complete
 
 if TYPE_CHECKING:
     from app.state.lap_tracker import CompletedLap
@@ -32,6 +34,7 @@ class TelemetryStore:
         self.db_path = Path(db_path)
         self._lock = threading.RLock()
         self._conn: sqlite3.Connection | None = None
+        self._trace_complete: dict[int, bool] = {}
 
     def init_db(self) -> None:
         with self._lock:
@@ -245,6 +248,7 @@ class TelemetryStore:
                     """,
                     (lap_id, lap.trace.step_m, num_points, sqlite3.Binary(blob)),
                 )
+            self._trace_complete.pop(lap_id, None)
         return lap_id
 
     def save_event(self, event: RecordedEvent) -> int:
@@ -318,6 +322,7 @@ class TelemetryStore:
         track_id: int | None = None,
         team_id: int | None = None,
         valid_only: bool = False,
+        with_trace: bool = False,
     ) -> list[dict[str, Any]]:
         clauses: list[str] = []
         params: list[Any] = []
@@ -338,7 +343,11 @@ class TelemetryStore:
         with self._lock:
             conn = self._require_conn()
             rows = conn.execute(sql, params).fetchall()
-        return [dict(r) for r in rows]
+        out = [dict(r) for r in rows]
+        if with_trace:
+            for lap in out:
+                lap["trace_complete"] = self.lap_trace_complete(int(lap["id"]))
+        return out
 
     def get_lap(self, lap_id: int) -> dict[str, Any] | None:
         with self._lock:
@@ -379,6 +388,20 @@ class TelemetryStore:
         if row is None:
             return None
         return decompress_trace(bytes(row["data_blob"]))
+
+    def lap_trace_complete(self, lap_id: int) -> bool:
+        """Apakah jejak lap ini utuh. Dihitung dari data yang tersimpan, jadi berlaku juga untuk lap lama."""
+        known = self._trace_complete.get(lap_id)
+        if known is None:
+            lap = self.get_lap(lap_id)
+            try:
+                trace = self.get_lap_trace(lap_id)
+            except (ValueError, struct.error, zlib.error):
+                trace = None
+            known = lap is not None and trace is not None and trace_is_complete(trace, int(lap["lap_time_ms"]))
+            if lap is not None:
+                self._trace_complete[lap_id] = known
+        return known
 
     def list_events(self, session_uid: int | str, limit: int = 200) -> list[dict[str, Any]]:
         uid = _uid_str(session_uid)

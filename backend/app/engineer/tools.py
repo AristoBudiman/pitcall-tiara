@@ -653,8 +653,9 @@ class EngineerToolbox:
         worst_corners: list[dict[str, Any]] = []
         if self.coach is not None:
             if self.coach.reference is not None:
-                best_ms = self.coach.reference.lap_time_ms
                 ref_mode = self.coach.reference.mode
+                ref_ms = self.coach.reference.lap_time_ms
+                best_ms = min(ref_ms, best_ms or ref_ms) if ref_mode == "best" else ref_ms
             worst_corners = [
                 {
                     "corner": m.name,

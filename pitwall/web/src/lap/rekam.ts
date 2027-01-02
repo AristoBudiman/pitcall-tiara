@@ -32,7 +32,7 @@ export class Perekam {
   private tutup(s: LiveSnapshot): boolean {
     const k = this.kini, L = s.session.track_length, ms = s.player.last_lap_time_ms;
     // lap yang terpotong (halaman dibuka di tengah lap, atau replay dilompati) tidak dipakai
-    if (ms <= 0 || k.d.length < 60 || k.d[0] > 120 || k.d[k.d.length - 1] < L * 0.95) return false;
+    if (ms <= 0 || k.d.length < 60 || k.d[0] > 120 || k.d[k.d.length - 1] < L * 0.95 || k.d.some((d, i) => i > 0 && d - k.d[i - 1] > 150)) return false;
     // ujungnya disamakan dengan garis start dan finis supaya total grafik sama dengan selisih waktu lap
     if (k.d[0] > 0) { k.d.unshift(0); k.t.unshift(0); for (const n of ["laju", "gas", "rem", "gigi", "setir", "x", "z"] as const) k[n].unshift(k[n][0]); }
     k.d.push(L); k.t.push(ms / 1000); for (const n of ["laju", "gas", "rem", "gigi", "setir", "x", "z"] as const) k[n].push(k[n][k[n].length - 1]);

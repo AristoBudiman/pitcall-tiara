@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal
 
+from app.coach.corners import CornerDefinition, corners_look_partial, detect_corners
 from app.store.db import TelemetryStore
 from app.store.traces import ResampledTrace
 
@@ -171,7 +172,10 @@ def resolve_reference_lap(
     exclude_lap1: bool = False,
     excluded_lap_numbers: set[int] | None = None,
 ) -> ReferenceLap | None:
-    """Ambil lap acuan terbaik atau bangun lap ideal dari DB untuk (trek, mobil, sesi/kompon) yang valid."""
+    """Ambil lap acuan terbaik atau bangun lap ideal dari DB untuk (trek, mobil, sesi/kompon) yang valid.
+
+    Hanya lap dengan jejak utuh yang dipakai; lap yang terekam separuh dilewati tanpa diubah.
+    """
     normalized_mode: ReferenceMode = "ideal" if str(mode).lower() == "ideal" else "best"
     excl_nums = excluded_lap_numbers or set()
     session_uid_str = str(session_uid) if session_uid is not None else None
@@ -196,7 +200,7 @@ def resolve_reference_lap(
         return out
 
     all_laps = store.list_laps(track_id=track_id, team_id=team_id, valid_only=True)
-    clean_laps = _filter_candidates(all_laps)
+    clean_laps = [l for l in _filter_candidates(all_laps) if store.lap_trace_complete(int(l["id"]))]
     if not clean_laps:
         return None
 
@@ -258,4 +262,18 @@ def resolve_reference_lap(
     )
 
 
-__all__ = ["ReferenceLap", "ReferenceMode", "build_ideal_trace", "resolve_reference_lap"]
+def corners_for_track(
+    store: TelemetryStore,
+    track_id: int,
+    ref: ReferenceLap | None = None,
+) -> list[CornerDefinition]:
+    """Tikungan tersimpan, kecuali bila daftarnya ternyata berasal dari jejak separuh dan sudah ada lap acuan yang utuh."""
+    saved = [CornerDefinition.from_dict(r) for r in store.get_corners(track_id)]
+    if not saved:
+        return []
+    ref = ref or resolve_reference_lap(store, track_id=track_id)
+    detected = detect_corners(ref.trace) if ref is not None else []
+    return detected if corners_look_partial(saved, detected) else saved
+
+
+__all__ = ["ReferenceLap", "ReferenceMode", "build_ideal_trace", "corners_for_track", "resolve_reference_lap"]

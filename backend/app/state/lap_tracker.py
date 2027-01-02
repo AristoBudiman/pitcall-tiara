@@ -15,10 +15,12 @@ from app.parser.packets import (
 )
 from app.state.live_state import LiveState
 from app.store.traces import (
+    COMPLETE_GAP_M,
     RawTraceSample,
     ResampledTrace,
     interpolate_time_at_distance,
     resample_trace,
+    trace_is_complete,
 )
 
 
@@ -99,8 +101,11 @@ class LapTracker:
         self._last_frame_id: int = 0
         self._last_overall_frame_id: int = 0
         self._raw_samples: list[RawTraceSample] = []
+        self._previous_lap: tuple[int, list[RawTraceSample], bool, float] | None = None
         self._reference_trace: ResampledTrace | None = None
         self._reference_lap_time_ms: int | None = None
+        self._best_lap_time_ms: int | None = None
+        self._outline_rank: int = 0
 
     def reset(self, session_uid: int = 0) -> None:
         self._session_uid = session_uid
@@ -114,9 +119,12 @@ class LapTracker:
         self._fuel_start_kg = 0.0
         self._last_frame_id = 0
         self._last_overall_frame_id = 0
-        self._raw_samples.clear()
+        self._raw_samples = []
+        self._previous_lap = None
         self._reference_trace = None
         self._reference_lap_time_ms = None
+        self._best_lap_time_ms = None
+        self._outline_rank = 0
 
     def _discard_samples_after(self, target_frame_id: int, target_session_time: float | None = None) -> int:
         before = len(self._raw_samples)
@@ -272,18 +280,27 @@ class LapTracker:
                 )
                 update.completed_lap = completed
 
-                if is_valid and (
-                    self._reference_lap_time_ms is None or lap_time_ms < self._reference_lap_time_ms
-                ):
-                    self._reference_lap_time_ms = lap_time_ms
-                    self._reference_trace = trace
+                if is_valid and (self._best_lap_time_ms is None or lap_time_ms < self._best_lap_time_ms):
+                    self._best_lap_time_ms = lap_time_ms
                     state.best_lap_ms = lap_time_ms
 
-                if len(trace.x) >= 20 and (not state.track_outline or not self._current_lap_had_pit):
-                    state.track_outline = _downsample_outline(trace.x, trace.z)
+                # Jejak separuh, misalnya karena aplikasi dibuka di tengah lap, hanya menyumbang waktunya.
+                if trace_is_complete(trace, lap_time_ms):
+                    if is_valid and (
+                        self._reference_lap_time_ms is None or lap_time_ms < self._reference_lap_time_ms
+                    ):
+                        self._reference_lap_time_ms = lap_time_ms
+                        self._reference_trace = trace
+                    # Bentuknya hanya diganti oleh yang lebih baik, jadi tidak berubah-ubah tiap lap.
+                    rank = 1 if (self._current_lap_had_pit or not is_valid) else 2 if trace.distances[0] > COMPLETE_GAP_M else 3
+                    titik = [(x, z) for x, z in zip(trace.x, trace.z, strict=True) if x or z]
+                    if rank > self._outline_rank and len(titik) >= 20:
+                        self._outline_rank = rank
+                        state.track_outline = _downsample_outline([p[0] for p in titik], [p[1] for p in titik])
 
-                # Reset untuk lap baru
-                self._raw_samples.clear()
+                # Reset untuk lap baru; lap lama disimpan karena flashback bisa kembali melewati garis start
+                self._previous_lap = (self._current_lap_num, self._raw_samples, self._current_lap_had_pit, self._fuel_start_kg)
+                self._raw_samples = []
                 self._current_lap_num = lap.current_lap_num
                 self._current_lap_invalid = lap.current_lap_invalid != 0
                 self._current_lap_had_pit = lap.pit_status != 0
@@ -296,6 +313,12 @@ class LapTracker:
                 self._current_lap_num = lap.current_lap_num
                 self._current_lap_invalid = lap.current_lap_invalid != 0
                 self._current_lap_had_pit = lap.pit_status != 0
+                self._raw_samples = []
+                if self._previous_lap is not None and self._previous_lap[0] == lap.current_lap_num:
+                    _, samples, had_pit, self._fuel_start_kg = self._previous_lap
+                    self._raw_samples = [s for s in samples if s.frame_id < header.frame_identifier]
+                    self._current_lap_had_pit = had_pit or lap.pit_status != 0
+                self._previous_lap = None
 
             # Deteksi transisi masuk / keluar pit
             prev_pit = self._last_pit_status

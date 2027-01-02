@@ -37,7 +37,7 @@ class Jejak:
 
     def _tutup(self, s: dict[str, Any]) -> None:
         ms, L = s["player"]["last_lap_time_ms"], s["session"]["track_length"]
-        if not self.bersih or ms <= 0 or not L or len(self.kini) < L / LANGKAH * .8:
+        if not self.bersih or ms <= 0 or not L or not self._utuh(L):
             return
         if self.acuan:
             self.rugi = self._bandingkan(s, L)
@@ -45,6 +45,11 @@ class Jejak:
         self.selesai = {"lap": self.lap, "ms": ms, "selisih": beda if beda is None else round(beda, 3), "di": self.rugi["di"] if self.rugi and beda and beda > 0 else None, "meter": self.rugi["meter"] if self.rugi else None, "rugi": self.rugi["rugi"] if self.rugi else None}
         if not self.acuan_ms or ms < self.acuan_ms:
             self.acuan, self.acuan_ms = self.kini, ms
+
+    def _utuh(self, L: float) -> bool:
+        """Dari awal sampai akhir lap tanpa lubang besar. Lap yang mulai direkam di tengah jalan tidak boleh menjadi acuan."""
+        q = sorted(self.kini)
+        return bool(q) and len(q) >= L / LANGKAH * .8 and all(b - a <= 150 / LANGKAH for a, b in zip([0, *q], [*q, int(L / LANGKAH)], strict=True))
 
     def _bandingkan(self, s: dict[str, Any], L: float) -> dict[str, Any] | None:
         """Ruas dengan kehilangan waktu terbesar dibanding acuan. Pembagiannya sama dengan grafik: satu ruas per tikungan, sejak keluar tikungan sebelumnya."""
