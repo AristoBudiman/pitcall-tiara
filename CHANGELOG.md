@@ -7,7 +7,9 @@
 - Flashback yang mundur melewati garis start tidak lagi memotong rekaman lapnya.
 - **Petunjuk suara Indonesia lebih jelas.** Bila suaranya belum ada di Windows, layar mengatakannya, dengan tombol ke setelan suara Windows, **Periksa lagi**, dan **Coba suara**.
 - PitCall tidak lagi berhenti mendadak saat suara Indonesia dari Windows dan pengenal ucapan di laptop dipakai bersama.
-- **Kru lebih cepat menjawab lewat Gemini.** Model yang paling cepat dipakai lebih dulu, dan model yang macet segera diganti. Setelan bawaan yang lama ikut diperbarui; model pilihanmu sendiri tidak diubah.
+- **Kru menunggu Gemini sampai menjawab.** Model yang paling cepat dipakai lebih dulu dan diberi waktu sampai 20 detik. Bila butuh lebih dari 3 detik, kru berkata "Sebentar, kucek dulu." dan layar menunjukkan ia sedang mencari. Model cadangan hanya dipakai bila Google menolak. Setelan bawaan yang lama ikut diperbarui; model pilihanmu sendiri tidak diubah.
+- Selama kru mencari, peringatan genting tetap terdengar dan pertanyaan berikutnya tetap direkam dengan benar.
+- **Kru tidak lagi mengarang saat tidak ada sesi.** Bila game tertutup, dijeda, atau sesinya sudah selesai, kru mengatakannya.
 - Bila Gemini lambat, sibuk, habis kuota, atau tidak terjangkau, kru mengatakan sebabnya, bukan lagi "tanpa Gemini".
 - **Uji sambungan Gemini** tidak lagi gagal padahal key-nya benar.
 - Ikon pintasan disegarkan setelah memperbarui, tidak lagi menjadi kertas putih.

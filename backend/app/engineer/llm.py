@@ -7,7 +7,7 @@ import re
 import time
 from abc import ABC, abstractmethod
 from collections import deque
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -359,6 +359,27 @@ def _is_network_connection_error(exc: BaseException) -> bool:
     )
 
 
+def _is_stale_connection_error(exc: BaseException) -> bool:
+    """Sambungan yang dipakai ulang ternyata sudah ditutup server sebelum satu byte pun dijawab."""
+    return type(exc).__name__ in ("RemoteProtocolError", "ReadError", "WriteError")
+
+
+def _open_stream(client: Any, **request: Any) -> Iterator[Any]:
+    """Aliran jawaban Gemini. Permintaan baru dikirim saat potongan pertama dibaca, jadi sambungan basi diulang di sini, satu kali."""
+    try:
+        stream = iter(client.models.generate_content_stream(**request))
+        first = next(stream, None)
+    except Exception as exc:
+        if not _is_stale_connection_error(exc):
+            raise
+        logger.info("Sambungan lama ke Gemini sudah tertutup; dibuka lagi.")
+        stream = iter(client.models.generate_content_stream(**request))
+        first = next(stream, None)
+    if first is not None:
+        yield first
+        yield from stream
+
+
 def _is_retryable_overload_error(exc: BaseException) -> bool:
     """Deteksi error sementara 503/429/timeout agar langsung beralih ke model cadangan."""
     if isinstance(exc, TimeoutError):
@@ -424,7 +445,7 @@ DRIVER_PHONETIC_HINTS: dict[str, str] = {
     "BORTOLETO": "Bortoleto/Bortuleto",
     "VERSTAPPEN": "Ferstapen/Verstapen",
     "LECLERC": "Lekler/Leklerk",
-    "RUSSELL": "Rasel",
+    "RUSSELL": "Rasel/Restrasal",
     "HAMILTON": "Hemilton",
     "NORRIS": "Noris",
     "PIASTRI": "Piastri",
@@ -448,7 +469,7 @@ DRIVER_PHONETIC_HINTS: dict[str, str] = {
 F1_AUDIO_GLOSSARY: str = (
     "teammate (oleh penutur/TTS Indonesia sering terdengar 'timet'/'tim meit'/'temate'/'temat'/'mata'/'temanya'/'teumata'/'tiamat'/'kamu mat' "
     "— JANGAN dengar sebagai 'mata'/'gimana'/'kamu mat'/'temanya', artinya SELALU 'teammate' = rekan setim!), "
-    "rekan setim, box, pit, pit window, gap, interval, undercut, overcut, "
+    "rekan setim, pace (sering terdengar 'pes'/'peis'), box, pit, pit window, gap, interval, undercut, overcut, "
     "soft, medium, hard, inters, wets, ERS, DRS, lift and coast, trail braking, "
     "Safety Car, VSC, fastest lap, track limits, penalti, wear, top 5, top 10"
 )
@@ -608,9 +629,7 @@ class GeminiEngineerLlm(BaseEngineerLlm):
         max_output_tokens: int = 80,
         thinking_level: str = "minimal",
         timeout_s: float = 10.0,
-        model_wait_s: float | None = None,
     ) -> None:
-        """model_wait_s: batas menunggu satu model yang masih punya cadangan. None berarti satu model boleh memakai seluruh timeout_s."""
         self.api_key = api_key
         self.model = model.strip()
         seen: set[str] = set()
@@ -626,7 +645,6 @@ class GeminiEngineerLlm(BaseEngineerLlm):
         self.max_output_tokens = max(16, int(max_output_tokens))
         self.thinking_level = (thinking_level or "minimal").strip().lower()
         self.timeout_s = max(10.0, float(timeout_s))
-        self.model_wait_s = model_wait_s
         self._slow_until: dict[str, float] = {}
         self._client: Any = None
         # Ingatan percakapan 3 tanya-jawab terakhir untuk pertanyaan lanjutan (Item 36)
@@ -650,9 +668,18 @@ class GeminiEngineerLlm(BaseEngineerLlm):
             from google import genai  # type: ignore[import-not-found]
             from google.genai import types  # type: ignore[import-not-found]
 
-            http_opts = types.HttpOptions(timeout=int(self.timeout_s * 1000))
+            http_opts = types.HttpOptions(timeout=int(self.timeout_s * 1000), **self._connection_options())
             self._client = genai.Client(api_key=self.api_key, http_options=http_opts)
         return self._client
+
+    def _connection_options(self) -> dict[str, Any]:
+        """Kait untuk PitCall: pengaturan sambungan tambahan bagi klien Google."""
+        return {}
+
+    def _try_next_model(self, exc: BaseException) -> bool:
+        """Apakah kegagalan ini pantas dilanjutkan ke model cadangan."""
+        _ = exc
+        return True
 
     def _ordered_models(self) -> list[str]:
         """Model yang baru saja macet atau penuh dicoba paling akhir sampai masa istirahatnya lewat."""
@@ -1019,9 +1046,11 @@ class GeminiEngineerLlm(BaseEngineerLlm):
                 "Gunakan ringkasan telemetri berikut TANPA memanggil tool jika sudah cukup:\n"
                 f"Telemetri live saat ini: {'; '.join(parts)}."
             )
+        roster_str = _format_audio_driver_roster(cars_list)
         return (
             f"{history_line}"
-            f"Telemetri live saat ini: {'; '.join(parts)}.\n"
+            + (f"Nama pembalap dan ejaan yang sering salah dengar: {roster_str}.\n" if roster_str else "")
+            + f"Telemetri live saat ini: {'; '.join(parts)}.\n"
             f"Jawab langsung dari data di atas TANPA memanggil tool jika sudah cukup; "
             f"panggil tool hanya jika butuh detail lain (mis. compare_with_car untuk sektor/mini-sektor/top speed, atau get_team).\n"
             f"Pertanyaan pembalap: {question}"
@@ -1140,11 +1169,6 @@ class GeminiEngineerLlm(BaseEngineerLlm):
             thinking_cfg = _build_thinking_config(types, model_name, self.thinking_level)
             if thinking_cfg is not None:
                 cfg_kwargs["thinking_config"] = thinking_cfg
-            if self.model_wait_s is not None and has_next:
-                # Google menolak tenggat di bawah 10 detik, jadi batas pendek ini hanya berlaku di sisi laptop.
-                cfg_kwargs["http_options"] = types.HttpOptions(
-                    timeout=int(self.model_wait_s * 1000), headers={"X-Server-Timeout": "10"}
-                )
             gen_cfg = types.GenerateContentConfig(**cfg_kwargs)
 
             contents: list[Any] = list(initial_contents)
@@ -1154,7 +1178,8 @@ class GeminiEngineerLlm(BaseEngineerLlm):
                     if time.perf_counter() > deadline:
                         raise TimeoutError(f"Gemini timeout (> {self.timeout_s:.1f}s)")
 
-                    stream = client.models.generate_content_stream(
+                    stream = _open_stream(
+                        client,
                         model=model_name,
                         contents=contents,
                         config=gen_cfg,
@@ -1167,7 +1192,8 @@ class GeminiEngineerLlm(BaseEngineerLlm):
                     answer_stream_started = not parse_audio_transcript
 
                     for chunk in stream:
-                        if time.perf_counter() > deadline:
+                        # batasnya sampai kalimat pertama; yang sudah mulai bicara diberi waktu untuk selesai
+                        if time.perf_counter() > (deadline + self.timeout_s if spoken else deadline):
                             raise TimeoutError(f"Gemini stream timeout (> {self.timeout_s:.1f}s)")
                         chunk_texts, chunk_calls, chunk_content = _extract_chunk_parts(chunk)
                         if chunk_calls:
@@ -1271,6 +1297,9 @@ class GeminiEngineerLlm(BaseEngineerLlm):
                     break
                 if _is_retryable_overload_error(exc):
                     self._slow_until[model_name] = time.monotonic() + SLOW_MODEL_REST_S
+                if has_next and not self._try_next_model(exc):
+                    logger.warning("Gemini '%s' gagal dalam %.1fs: %s", model_name, time.perf_counter() - t0, exc)
+                    break
                 if has_next and _is_retryable_overload_error(exc):
                     logger.warning(
                         "Model Gemini '%s' sibuk (503/429: %s); langsung beralih ke model cadangan '%s'.",

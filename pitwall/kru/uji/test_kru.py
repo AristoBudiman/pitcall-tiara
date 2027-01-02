@@ -112,7 +112,7 @@ def test_semua_maksud_dijawab_dari_data(tmp_path, bahasa):
     kru.pakai_bahasa(bahasa)
     with TestClient(app, client=LOKAL):
         kosong = [kru.otak.ask(t).answer for t in SEMUA[:-1]]
-        assert all(k.pesan["k"] == "jawab.belum_ada" for k in kosong), "sebelum ada data, tidak ada yang dikarang"
+        assert all(k.pesan["k"] == "jawab.tanpa_sesi" for k in kosong), "sebelum ada data, tidak ada yang dikarang"
         isi_balapan(app)
         for t in SEMUA:
             r = kru.otak.ask(t)
@@ -341,7 +341,7 @@ def test_gemini_macet_tidak_menahan_dan_tidak_menyusul(tmp_path):
 
 
 # ---------- Gemini lambat, sibuk, atau tidak terjangkau: pustaka google-genai yang asli terhadap server di laptop ini ----------
-CEPAT, MACET, MEMBISU = "cepat", "macet", "membisu"
+CEPAT, MEMBISU = "cepat", "membisu"
 
 
 @pytest.fixture
@@ -369,11 +369,10 @@ def google_lokal(monkeypatch):
             diminta.append(model)
             assert int(self.headers["X-Server-Timeout"]) >= 10, "Google menolak tenggat di bawah 10 detik"
             s = sifat.get(model, CEPAT)
-            if s == MACET:
-                lepas.wait(10)
-                return
+            if (kunci := self.headers.get("x-goog-api-key", "")).startswith("tunda-"):   # lama jawabannya dititipkan di key, supaya beberapa kelambatan diuji bersamaan
+                lepas.wait(float(kunci[6:]))
             if isinstance(s, int):
-                nama = {429: "RESOURCE_EXHAUSTED", 503: "UNAVAILABLE"}.get(s, "INTERNAL")
+                nama = {404: "NOT_FOUND", 429: "RESOURCE_EXHAUSTED", 503: "UNAVAILABLE"}.get(s, "INTERNAL")
                 return self.kirim(s, json.dumps({"error": {"code": s, "status": nama, "message": "uji"}}).encode())
             teks = "TRANSKRIP: posisi berapa\nJAWABAN: Kamu memimpin. " + ("" if s == MEMBISU else "Ban aman.")
             self.kirim(200, b"data: " + json.dumps({"candidates": [{"content": {"role": "model", "parts": [{"text": teks}]}}]}).encode() + b"\r\n\r\n", "text/event-stream")
@@ -407,7 +406,7 @@ SATU, DUA, TIGA = "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-hydroge
 
 @pytest.mark.parametrize("pengenal", [True, False])
 @pytest.mark.parametrize("nama, sifat, sebab", [
-    ("cepat", {}, ""), ("pertama macet", {SATU: MACET}, ""), ("semua macet", {SATU: MACET, DUA: MACET, TIGA: MACET}, "lama"),
+    ("cepat", {}, ""), ("pertama sibuk", {SATU: 503}, ""), ("pertama tidak ada", {SATU: 404}, ""),
     ("kuota", {SATU: 429, DUA: 429, TIGA: 429}, "kuota"), ("sibuk", {SATU: 503, DUA: 503, TIGA: 503}, "penuh"), ("rusak", {SATU: 500, DUA: 500, TIGA: 500}, "penuh"), ("tanpa internet", None, "internet")])
 def test_keadaan_gemini_dikatakan_apa_adanya(tmp_path, google_lokal, nama, sifat, sebab, pengenal):
     import wave, io
@@ -427,9 +426,10 @@ def test_keadaan_gemini_dikatakan_apa_adanya(tmp_path, google_lokal, nama, sifat
         assert lama < (5.5 if pengenal else 9), f"{nama}: {lama:.1f} detik"
         if not sebab:
             assert r.model_used == (DUA if sifat else SATU) and " ".join(ucap) == r.answer == "Kamu memimpin. Ban aman."
-            if sifat:   # yang baru saja macet tidak dicoba lebih dulu pada pertanyaan berikutnya
+            if sifat:   # model utamanya tetap dicoba lebih dulu pada pertanyaan berikutnya
+                google_lokal.sifat.clear()
                 google_lokal.diminta.clear()
-                assert o.ask_audio(f.getvalue()).model_used == DUA and google_lokal.diminta == [DUA]
+                assert o.ask_audio(f.getvalue()).model_used == SATU and google_lokal.diminta == [SATU]
             return
         assert not ucap and r.model_used == "lokal" and "anpa Gemini" not in r.answer
         p = r.answer.pesan
@@ -440,6 +440,177 @@ def test_keadaan_gemini_dikatakan_apa_adanya(tmp_path, google_lokal, nama, sifat
             assert o.ask_audio(f.getvalue()).answer.pesan == {"k": f"jawab.sebab.{sebab}"}, "tawarannya tidak diulang"
             from pitwall_kru.keadaan import ucapkan
             assert "ithout Gemini" not in ucapkan("en", p) and "Gemini" in ucapkan("en", p) or sebab == "internet"
+
+
+def _wav(pcm=b"\x00\x10" * 8000):
+    import io
+    import wave
+    f = io.BytesIO()
+    with wave.open(f, "wb") as w:
+        w.setparams((1, 2, 16000, 0, "NONE", ""))
+        w.writeframes(pcm)
+    return f.getvalue()
+
+
+def test_gemini_yang_lambat_tetap_ditunggu(tmp_path, google_lokal):
+    """Satu model diberi waktu penuh. Jawaban yang datang dalam 20 detik selalu terdengar, dan tidak ada model lain yang dipanggil."""
+    from concurrent.futures import ThreadPoolExecutor
+    app, kru = buat(tmp_path)
+    with TestClient(app, client=LOKAL):
+        isi_balapan(app)
+        app.state.pipeline.state._lap_data_at += 60   # di balapan sungguhan datanya terus masuk selama menunggu
+        from pitwall_kru.otak import OtakKru
+
+        def tanya(detik):
+            ucap, sela = [], []
+            dengar = N(bisa=True, belum_diunduh=False, transcribe=lambda _w: N(text="Restrasal berapa."))
+            o = OtakKru(kru.otak.lokal, dengar, gemini=kru._gemini, key=f"tunda-{detik}", sebentar=lambda: sela.append(1) or True)
+            t = time.perf_counter()
+            r = o.ask_audio(_wav(), on_sentence=ucap.append)
+            return detik, r, ucap, len(sela), time.perf_counter() - t, o.halangan
+        with ThreadPoolExecutor(5) as ex:
+            hasil = list(ex.map(tanya, (1, 4, 8, 15, 30)))
+        for detik, r, ucap, sela, lama, halangan in hasil[:4]:
+            assert r.model_used == SATU and ucap == ["Kamu memimpin.", "Ban aman."], detik
+            assert sela == (detik > 3) and lama < detik + 2, (detik, sela, lama)
+        _, r, ucap, sela, lama, halangan = hasil[4]
+        assert not ucap and sela == 1 and 19 < lama < 23 and halangan == "", "yang lambat tidak membuat pertanyaan berikutnya ditolak"
+        assert r.answer.pesan == {"k": "jawab.tanya_lagi", "n": {"sebab": {"k": "jawab.sebab.lama"}}}, "tidak disebut di luar data"
+        assert google_lokal.diminta == [SATU] * 5
+
+
+def test_sambungan_yang_sudah_ditutup_dibuka_lagi():
+    import httpx2
+    from app.engineer.llm import _open_stream
+    kali = []
+
+    def alir(**_):
+        kali.append(1)
+        if len(kali) == 1:
+            raise httpx2.RemoteProtocolError("Server disconnected without sending a response.")
+        yield "a"
+        yield "b"
+    assert list(_open_stream(N(models=N(generate_content_stream=alir)), model="x")) == ["a", "b"] and len(kali) == 2
+
+    def putus(**_):
+        kali.append(1)
+        raise httpx2.ConnectError("getaddrinfo failed")
+        yield
+    kali.clear()
+    with pytest.raises(httpx2.ConnectError):
+        list(_open_stream(N(models=N(generate_content_stream=putus)), model="x"))
+    assert len(kali) == 1
+
+
+def _tunggu(syarat, detik=5.0):
+    batas = time.time() + detik
+    while not syarat() and time.time() < batas:
+        time.sleep(.01)
+    assert syarat()
+
+
+def test_dua_pertanyaan_dan_peringatan_selama_menunggu(tmp_path):
+    from pitwall_kru.otak import OtakKru
+    app, kru = buat(tmp_path)
+    s, q = app.state.voice_service, app.state.voice_queue
+    with TestClient(app, client=LOKAL):
+        isi_balapan(app)
+        lepas, diterima = {1: threading.Event(), 2: threading.Event()}, []
+
+        class Lambat:
+            is_mock = False
+
+            def ask_audio(self, wav, *, on_sentence=None):
+                diterima.append(wav)
+                n = len(diterima)
+                lepas[n].wait(10)
+                on_sentence(f"Jawaban {n}.")
+                return EngineerReply(question="", answer=f"Jawaban {n}.", model_used="palsu", transcript=f"tanya {n}")
+        s.llm = kru.otak = OtakKru(kru.otak.lokal, kru.otak.dengar, gemini=lambda _k: Lambat(), key="x", sebentar=kru._sebentar, jeda_sebentar=.2)
+        rekaman = [_wav(b"\x01\x10" * 8000), _wav(b"\x02\x10" * 9000)]
+        antre = list(rekaman)
+        s.recorder.stop = lambda: antre.pop(0)
+        terucap = lambda: [m["text"] for m in q.recent_spoken()][::-1]   # noqa: E731
+        s.ptt.trigger_press()
+        s.ptt.trigger_release()
+        _tunggu(lambda: "Sebentar, kucek dulu." in terucap())
+        assert s.status_snapshot()["kru"] == "cari", "layar menunjukkan kru sedang mencari"
+        q.enqueue(VoicePriority.CRITICAL, "auto:x", "Bendera merah.")
+        _tunggu(lambda: "Bendera merah." in terucap())
+        assert not lepas[1].is_set(), "peringatan genting terdengar selama menunggu"
+        s.ptt.trigger_press()
+        s.ptt.trigger_release()
+        assert antre == [], "rekaman kedua langsung diambil, tidak menunggu jawaban pertama"
+        lepas[1].set()
+        _tunggu(lambda: len(diterima) == 2)
+        assert s.status_snapshot()["kru"] in ("jawab", "cari"), "pertanyaan kedua masih ditunggu"
+        lepas[2].set()
+        _tunggu(lambda: "Jawaban 2." in terucap())
+        assert diterima == rekaman and [x for x in terucap() if x.startswith("Jawaban")] == ["Jawaban 1.", "Jawaban 2."]
+        _tunggu(lambda: s.status_snapshot()["kru"] is None)
+        assert kru._terakhir() == "Jawaban 2."
+
+
+def test_jawaban_tidak_memotong_peringatan_genting(tmp_path):
+    app, kru = buat(tmp_path)
+    q, henti = app.state.voice_queue, []
+    q._tts = N(stop=lambda: henti.append(1))
+    for prioritas, dipotong in ((VoicePriority.CRITICAL, 0), (VoicePriority.COACH, 1)):
+        q._currently_speaking = N(id=int(prioritas), priority=prioritas, source="auto:x", text="Box.", metadata={})
+        q.enqueue(VoicePriority.ENGINEER, "engineer", f"Jawaban {int(prioritas)}.")
+        assert len(henti) == dipotong
+        assert kru._sebentar() is False, "tidak menyela yang sedang bicara"
+    q._currently_speaking = q._tts = None
+
+
+# ---------- tanpa sesi yang berjalan ----------
+def test_tanpa_sesi_gemini_tidak_ditanya(tmp_path):
+    app, kru = buat(tmp_path)
+    st = app.state.pipeline.state
+
+    def jawab(teks="kondisi sekarang bagaimana"):
+        o, g = otak(kru, lambda q, _s: EngineerReply(question=q, answer="Kamu P1, memimpin balapan.", model_used="g"))
+        o.dengar = N(bisa=False, belum_diunduh=True)
+        x = [o.ask(teks), o.ask_audio(b"")]
+        o.dengar = N(bisa=True, belum_diunduh=False, transcribe=lambda _w: N(text=teks))
+        x.append(o.ask_audio(b""))
+        assert g.panggil in (0, 3)
+        return g.panggil, {(r.answer if isinstance(r.answer, str) and not hasattr(r.answer, "pesan") else r.answer.pesan["k"]) for r in x}
+    with TestClient(app, client=LOKAL):
+        assert jawab() == (0, {"jawab.tanpa_sesi"}), "game tertutup"
+        st.packets_processed = 5   # di menu hanya ada paket lain, tidak ada data lap
+        assert jawab() == (0, {"jawab.tanpa_sesi"}), "di menu"
+        isi_balapan(app)
+        assert jawab()[0] == 3, "sesi berjalan"
+        st._lap_data_at -= 11
+        assert jawab() == (0, {"jawab.sesi_berhenti"}) and jawab("gap depan") == (0, {"jawab.sesi_berhenti"}), "game ditutup di tengah sesi"
+        assert kru.otak.ask("copy").answer.pesan["k"] == "jawab.copy", "perintah tidak butuh data"
+        st._lap_data_at = time.monotonic()
+        st._session_ended = True
+        assert jawab()[0] == 3, "pemimpin sudah finis, pemain masih balapan"
+        st.final_classification_num_cars = 20
+        st.player_car.final_classification = N(position=7)
+        assert jawab() == (0, {"jawab.sesi_selesai"}) and kru.otak.lokal.ask("gap depan").answer == "Sesinya sudah selesai, kamu P7."
+        st.reset_for_session(99)
+        assert jawab() == (0, {"jawab.tanpa_sesi"}), "sesi baru belum mengirim data lap"
+
+
+def test_data_sebagian_dan_contoh_prompt_bukan_data(tmp_path):
+    from pitwall_kru.gemini import SISTEM_EN
+    app, kru = buat(tmp_path)
+    isi_balapan(app)
+    g, st = kru._gemini("x"), app.state.pipeline.state
+    utuh = g._build_live_context_prompt("ban gimana")
+    p = st.player_car
+    p.damage = p.status = p.telemetry = None
+    bolong = g._build_live_context_prompt("ban gimana")
+    assert "; ban=" in utuh and "; fuel=" in utuh and "; ban=" not in bolong and "; fuel=" not in bolong and "klasemen=[" in bolong
+    for aturan in (g._system_prompt(), SISTEM_EN):
+        assert not re.search(r"memimpin balapan|\b(?:wear|lap|gap|plus|ahead,) \d", aturan), "contoh kalimat tidak memuat angka yang bisa disangka data"
+    g.record_turn("posisi", "Kamu P3.")
+    assert "Kamu P3." in g._build_live_context_prompt("dan sekarang")
+    st.session.session_uid += 1
+    assert "Kamu P3." not in g._build_live_context_prompt("dan sekarang"), "jawaban sesi lama tidak terbawa"
 
 
 @pytest.mark.parametrize("pengenal", [True, False])

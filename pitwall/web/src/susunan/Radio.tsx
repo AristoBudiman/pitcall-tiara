@@ -10,7 +10,7 @@ import { ucapanKini } from "./kini";
 
 export const ASAL: Record<string, Kunci | ""> = { rapat: "ucapan.rapat", ptt: "ucapan.ptt", otomatis: "", santai: "" };
 export function UcapanRadio({ lihat, titik }: { lihat: (p: Peran) => void; titik: RefObject<Partial<Record<Peran, TitikLabel>>> }) {
-  const r = pakai(ucapanKini, (a, b) => a === b || (!!a && !!b && dangkal(a, b))), ptt = pakai((k) => !!k.langsung?.voice?.ptt_pressed), bisu = pakai((k) => k.bisu), kosong = pakai((k) => !!k.langsung?.voice?.tts_status?.suara_kosong), jawab = pakai((k) => k.langsung?.voice?.kru === "jawab"), sibuk = ptt || jawab, el = useRef<HTMLButtonElement>(null), garis = useRef<SVGPathElement>(null), ada = !!r || sibuk;
+  const r = pakai(ucapanKini, (a, b) => a === b || (!!a && !!b && dangkal(a, b))), ptt = pakai((k) => !!k.langsung?.voice?.ptt_pressed), bisu = pakai((k) => k.bisu), kosong = pakai((k) => !!k.langsung?.voice?.tts_status?.suara_kosong), cari = pakai((k) => k.langsung?.voice?.kru === "cari"), jawab = pakai((k) => k.langsung?.voice?.kru === "jawab") || cari, sibuk = ptt || jawab, el = useRef<HTMLButtonElement>(null), garis = useRef<SVGPathElement>(null), ada = !!r || sibuk;
   useEffect(() => {
     if (!ada) return;
     let id = 0, x = NaN, y = NaN;
@@ -30,7 +30,7 @@ export function UcapanRadio({ lihat, titik }: { lihat: (p: Peran) => void; titik
     <>
       <svg className="ucapan-garis" aria-hidden="true"><path ref={garis} /></svg>
       <button ref={el} type="button" className="ucapan" style={{ visibility: "hidden" }} onClick={() => lihat("engineer")} data-ptt={ptt || undefined} data-jawab={jawab && !ptt || undefined}>
-        <b aria-live="polite" data-ukur="radio">{ptt ? tx("ucapan.dengar") : jawab ? tx("ucapan.menjawab") : <Tulisan x={r!.teks} bahasa={r!.bahasa} />}</b>
+        <b aria-live="polite" data-ukur="radio">{ptt ? tx("ucapan.dengar") : jawab ? tx(cari ? "ucapan.mencari" : "ucapan.menjawab") : <Tulisan x={r!.teks} bahasa={r!.bahasa} />}</b>
         <small>Race Engineer{!sibuk && ASAL[r!.asal] ? `, ${tx(ASAL[r!.asal] as Kunci)}` : ""}{!sibuk && r!.tanya ? `: “${r!.tanya}”` : ""}{!sibuk && bisu ? `, ${tx("ucapan.bisu")}` : !sibuk && kosong ? `, ${tx("ucapan.kosong")}` : ""}</small>
       </button>
     </>

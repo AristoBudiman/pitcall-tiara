@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from collections import deque
 from dataclasses import asdict, dataclass, field, is_dataclass
 from typing import Any
@@ -796,6 +797,9 @@ def _format_event_summary(code: str, details: Any, cars: list[CarState]) -> str:
     return f"Event {code}"
 
 
+SESSION_FRESH_S: float = 10.0  # game yang dijeda atau ditutup berhenti mengirim data lap
+
+
 class LiveState:
     """State gabungan satu sesi F1 25 / 2026 untuk dashboard, pelacak lap, dan engineer."""
 
@@ -807,6 +811,8 @@ class LiveState:
         self.last_event: RecordedEvent | None = None
         self.packets_processed: int = 0
         self.last_packet_time_ns: int = 0
+        self._lap_data_at: float | None = None  # jam laptop saat data lap terakhir tiba
+        self._session_ended: bool = False
         self.best_lap_ms: int | None = None
         self.live_delta_s: float | None = None
         self.track_outline: list[tuple[float, float]] = []
@@ -879,6 +885,16 @@ class LiveState:
             "gap_behind_trend": behind_trend,
         }
 
+    def session_phase(self, max_age_s: float = SESSION_FRESH_S) -> str:
+        """"none" belum pernah ada sesi, "ended" sesinya sudah selesai, "stale" datanya berhenti masuk, "running" sedang berjalan."""
+        if self._lap_data_at is None:
+            return "none"
+        lap = self.player_car.lap
+        still_racing = lap is not None and lap.result_status == 2
+        if self.final_classification_num_cars > 0 or (self._session_ended and not still_racing):
+            return "ended"
+        return "running" if time.monotonic() - self._lap_data_at <= max_age_s else "stale"
+
     def reset_for_session(self, session_uid: int = 0, packet_format: int = 2025) -> None:
         max_cars = max_cars_for_format(packet_format)
         self.session = SessionState(session_uid=session_uid, packet_format=packet_format)
@@ -897,6 +913,8 @@ class LiveState:
         self.lap_positions = None
         self.gap_history_by_lap = {}
         self._last_gap_lap_num = 0
+        self._lap_data_at = None
+        self._session_ended = False
 
     def _ensure_car_capacity(self, packet_format: int) -> None:
         needed = max_cars_for_format(packet_format)
@@ -1180,6 +1198,8 @@ class LiveState:
             s.weather_forecast = list(packet.weather_forecast_samples[:n_wf])
 
         elif isinstance(packet, PacketLapData):
+            if header.session_uid != 0:
+                self._lap_data_at = time.monotonic()
             active_count = 0
             p_idx = self.session.player_car_index
             prev_player_lap = (
@@ -1274,6 +1294,11 @@ class LiveState:
             )
             self.events.append(ev)
             self.last_event = ev
+            if packet.event_string_code == "SEND":
+                self._session_ended = True
+            elif packet.event_string_code == "SSTA":
+                self._session_ended = False
+                self.final_classification_num_cars = 0
             if packet.event_string_code == "DRSE":
                 self.session.drs_disabled = False
             elif packet.event_string_code == "DRSD":

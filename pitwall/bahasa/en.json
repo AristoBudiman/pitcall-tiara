@@ -1349,6 +1349,7 @@
   "dengar": "I'm listening, go ahead",
   "ptt": "answering you",
   "menjawab": "The crew is answering…",
+  "mencari": "The crew is looking that up…",
   "bisu": "muted, the answer is on screen only"
  },
  "replay": {
@@ -2278,6 +2279,11 @@
   "tak_jelas": "Say again, that wasn't clear.",
   "dengan_sebab": "{sebab} {jawab}",
   "belum_ada": "No data on that yet.",
+  "tanpa_sesi": "No session is running yet.",
+  "sesi_berhenti": "No session is running. The game has stopped sending data.",
+  "sesi_selesai": "The session is over{posisi, select, kosong {} other {, you were P{posisi}}}.",
+  "sebentar": "Stand by, checking.",
+  "tanya_lagi": "{sebab} Ask me again.",
   "sebab": {
    "sertifikat": "Gemini's certificate was rejected, check your antivirus.",
    "kunci": "Gemini rejected the key.",

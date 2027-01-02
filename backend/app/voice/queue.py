@@ -149,6 +149,12 @@ class VoiceQueue:
                     self._tts.stop()
 
     @property
+    def is_engineer_busy(self) -> bool:
+        """True sejak PTT ditekan sampai semua pertanyaan selesai dijawab."""
+        with self._lock:
+            return self._engineer_busy_flag
+
+    @property
     def currently_speaking(self) -> VoiceMessage | None:
         with self._lock:
             return self._currently_speaking
@@ -262,6 +268,7 @@ class VoiceQueue:
                 self._tts is not None
                 and cur is not None
                 and int(priority) < int(cur.priority)
+                and cur.priority != VoicePriority.CRITICAL  # peringatan genting diselesaikan dulu; hanya tombol bicara yang memotongnya
                 and self._last_interrupted_msg_id != cur.id
             ):
                 self._last_interrupted_msg_id = cur.id

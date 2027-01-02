@@ -117,6 +117,7 @@ class VoiceEngineerService:
         self._preload_thread: threading.Thread | None = None
         self._ptt_executor: ThreadPoolExecutor | None = None
         self._bahasa_giliran: str | None = None  # hanya terisi bila dijalankan bersama PitCall
+        self._giliran = 0  # pertanyaan yang sudah dilepas tetapi belum selesai dijawab
 
     def preload_models(self) -> None:
         """Preload & warm-up mesin suara saat aplikasi start (Whisper di-skip bila stt_engine='gemini')."""
@@ -166,6 +167,7 @@ class VoiceEngineerService:
                 self.voice_queue.stop_worker()
             self.tts.set_radio_busy(False, source="engineer")
             self.voice_queue.set_engineer_busy(False)
+            self._giliran = 0
             self._started = False
 
     def _on_ptt_press(self) -> None:
@@ -178,34 +180,63 @@ class VoiceEngineerService:
             logger.exception("Gagal memulai perekaman audio saat PTT ditekan")
 
     def _on_ptt_release(self, _hold_duration_s: float = 0.0) -> None:
+        # Rekaman dan bahasanya diambil sekarang juga: pertanyaan sebelumnya mungkin masih ditunggu jawabannya.
+        try:
+            wav: bytes | None = self.recorder.stop()
+        except Exception:
+            logger.exception("Gagal menghentikan perekaman audio saat PTT dilepas")
+            wav = None
+        kode, self._bahasa_giliran = self._bahasa_giliran, None
+        t_release = time.perf_counter()
         executor = self._ptt_executor
         if executor is not None and self._start_tts_worker:
+            self._mulai_giliran()
             try:
-                executor.submit(self._safe_process_ptt_release)
+                executor.submit(self._safe_process_ptt_release, wav, kode, t_release)
                 return
             except RuntimeError:
-                pass
-        self._safe_process_ptt_release()
+                self._selesai_giliran()
+        self._mulai_giliran()
+        self._safe_process_ptt_release(wav, kode, t_release)
 
-    def _safe_process_ptt_release(self) -> None:
+    def _mulai_giliran(self) -> None:
+        with self._lock:
+            self._giliran += 1
+
+    def _selesai_giliran(self) -> None:
+        """Radio dianggap bebas hanya bila tidak ada pertanyaan lain yang menunggu dan tombolnya tidak sedang ditahan."""
+        with self._lock:
+            self._giliran = max(0, self._giliran - 1)
+            if self._giliran:
+                return
+        if not self.ptt.is_pressed:
+            self.tts.set_radio_busy(False, source="engineer")
+            self.voice_queue.set_engineer_busy(False)
+
+    def _tandai_sibuk(self) -> None:
+        if not self.voice_queue.is_engineer_busy:  # menandai dua kali akan memotong peringatan yang sedang diucapkan
+            self.voice_queue.set_engineer_busy(True)
+        self.tts.set_radio_busy(True, source="engineer")
+
+    def _safe_process_ptt_release(self, wav: bytes | None, kode: str | None, t_release: float) -> None:
         try:
-            self.process_ptt_release()
+            with bahasa.giliran(kode):
+                self._process_ptt_release(wav, t_release)
         except Exception:
             logger.exception("Error tak terduga pada callback rilis PTT")
 
     def process_ptt_release(self) -> VoiceInteractionResult:
         """Alur penuh setelah PTT dilepas, dalam bahasa yang berlaku saat tombol ditekan."""
         kode, self._bahasa_giliran = self._bahasa_giliran, None
+        self._mulai_giliran()
         with bahasa.giliran(kode):
-            return self._process_ptt_release()
+            return self._process_ptt_release(None, time.perf_counter())
 
-    def _process_ptt_release(self) -> VoiceInteractionResult:
+    def _process_ptt_release(self, wav: bytes | None, t_release: float) -> VoiceInteractionResult:
         """Jalankan alur penuh setelah PTT dilepas: Gemini Audio 1-call (utama) atau Whisper -> LLM."""
-        t_release = time.perf_counter()
-        self.voice_queue.set_engineer_busy(True)
-        self.tts.set_radio_busy(True, source="engineer")
+        self._tandai_sibuk()
         try:
-            wav_bytes = self.recorder.stop()
+            wav_bytes = wav if wav is not None else self.recorder.stop()
             min_dur_s = max(0.0, float(self.config.voice.min_ptt_duration_s))
             wav_dur = wav_duration_seconds(wav_bytes)
             if min_dur_s > 0.0 and wav_dur < min_dur_s:
@@ -285,14 +316,13 @@ class VoiceEngineerService:
                 self._interactions.append(result)
             return result
         finally:
-            self.tts.set_radio_busy(False, source="engineer")
-            self.voice_queue.set_engineer_busy(False)
+            self._selesai_giliran()
 
     def ask_text(self, question: str) -> VoiceInteractionResult:
         """Ajukan pertanyaan teks langsung ke Race Engineer (untuk uji & API) dan kirim ke VoiceQueue."""
         t_start = time.perf_counter()
-        self.voice_queue.set_engineer_busy(True)
-        self.tts.set_radio_busy(True, source="engineer")
+        self._mulai_giliran()
+        self._tandai_sibuk()
         try:
             return self._respond_to_transcript(
                 transcript=question.strip(),
@@ -300,8 +330,7 @@ class VoiceEngineerService:
                 stt_s=0.0,
             )
         finally:
-            self.tts.set_radio_busy(False, source="engineer")
-            self.voice_queue.set_engineer_busy(False)
+            self._selesai_giliran()
 
     def _respond_to_audio_gemini(
         self,

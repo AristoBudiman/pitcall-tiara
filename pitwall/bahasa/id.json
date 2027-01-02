@@ -1349,6 +1349,7 @@
   "dengar": "Aku dengar, bicaralah",
   "ptt": "menjawabmu",
   "menjawab": "Kru sedang menjawab…",
+  "mencari": "Kru sedang mencari jawabannya…",
   "bisu": "suara dibisukan, jawabannya hanya di layar"
  },
  "replay": {
@@ -2278,6 +2279,11 @@
   "tak_jelas": "Ulangi pesan, suara tidak jelas.",
   "dengan_sebab": "{sebab} {jawab}",
   "belum_ada": "Data belum tersedia.",
+  "tanpa_sesi": "Belum ada sesi yang berjalan.",
+  "sesi_berhenti": "Tidak ada sesi yang berjalan. Data dari game berhenti masuk.",
+  "sesi_selesai": "Sesinya sudah selesai{posisi, select, kosong {} other {, kamu P{posisi}}}.",
+  "sebentar": "Sebentar, kucek dulu.",
+  "tanya_lagi": "{sebab} Coba tanya lagi.",
   "sebab": {
    "sertifikat": "Sertifikat Gemini ditolak, cek antivirus.",
    "kunci": "Kunci Gemini ditolak.",

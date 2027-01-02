@@ -1,4 +1,4 @@
-"""Memilih siapa yang menjawab: Gemini bila ada key dan sedang bisa, selain itu jawaban lokal. Pemakai tidak pernah menunggu lama atau mendapat jawaban tiruan.
+"""Memilih siapa yang menjawab: Gemini bila ada key, dan jawaban lokal hanya bila Gemini benar-benar gagal. Gemini yang lambat ditunggu, dan kru mengatakan bahwa ia sedang mencari.
 
 Tanpa key, modul Gemini tidak dibuat, jadi tidak ada satu sambungan pun ke Google.
 """
@@ -16,23 +16,27 @@ from app.bahasa import aktif, isi, u
 from app.engineer.llm import BaseEngineerLlm, EngineerReply
 
 from .dengar import PendengarKru
+from .gemini import BATAS_JAWAB
 from .keadaan import aksi_rencana, periksa
 from .lokal import JawabLokal
 
 logger = logging.getLogger(__name__)
-TUNGGU_AWAL = 4.5      # detik sampai kalimat pertama; lewat dari ini jawaban lokal yang bicara. Cukup untuk satu model macet dan satu cadangan
-TUNGGU_SENDIRI = 8.0   # bila ucapan hanya bisa dikenali Gemini, tidak ada yang bisa menggantikannya, jadi ditunggu lebih lama
-ISTIRAHAT = {"kuota": 120.0, "kunci": 600.0, "sertifikat": 600.0, "internet": 20.0, "penuh": 20.0, "lama": 10.0}
+TUNGGU = BATAS_JAWAB + 1.0   # detik sampai kalimat pertama; sedikit lebih lama dari batas Gemini sendiri, supaya sebab gagalnya sempat diketahui
+SELESAIKAN = BATAS_JAWAB     # detik untuk menyelesaikan jawaban yang sudah mulai terucap
+SEBENTAR = 3.0               # detik diam sebelum kru berkata bahwa ia sedang mencari
+ISTIRAHAT = {"kuota": 60.0, "kunci": 600.0, "sertifikat": 600.0}   # hanya penolakan yang pasti terulang; lambat, penuh, dan putus selalu dicoba lagi
 ULANG_SEBAB = 120.0    # sebab yang sama tidak diucapkan lagi di setiap jawaban
 
 
 class OtakKru(BaseEngineerLlm):
     is_mock = False
 
-    def __init__(self, lokal: JawabLokal, dengar: PendengarKru, *, gemini: Callable[[str], BaseEngineerLlm] | None = None, key: str = "", habis: Callable[[], bool] = lambda: False, tunggu: float = TUNGGU_AWAL, tunggu_sendiri: float = TUNGGU_SENDIRI, jam: Callable[[], float] = time.monotonic,
-                 mikrofon: Callable[[], bool] = lambda: True) -> None:
-        self.lokal, self.dengar, self._buat, self._habis, self._tunggu, self._tunggu_sendiri, self._jam, self._mikrofon = lokal, dengar, gemini, habis, tunggu, tunggu_sendiri, jam, mikrofon
+    def __init__(self, lokal: JawabLokal, dengar: PendengarKru, *, gemini: Callable[[str], BaseEngineerLlm] | None = None, key: str = "", habis: Callable[[], bool] = lambda: False, tunggu: float = TUNGGU, jam: Callable[[], float] = time.monotonic,
+                 mikrofon: Callable[[], bool] = lambda: True, sebentar: Callable[[], bool] = lambda: True, jeda_sebentar: float = SEBENTAR) -> None:
+        """sebentar: mengucapkan "sebentar, kucek dulu"; menjawab False bila belum bisa karena ada yang sedang bicara."""
+        self.lokal, self.dengar, self._buat, self._habis, self._tunggu, self._jam, self._mikrofon, self._sebentar, self._jeda_sebentar = lokal, dengar, gemini, habis, tunggu, jam, mikrofon, sebentar, jeda_sebentar
         self.gemini: BaseEngineerLlm | None = None
+        self.mencari = False   # Gemini belum menjawab dan sudah cukup lama ditunggu; tampil di layar
         self._istirahat, self._sebab_istirahat = 0.0, ""
         self._sebab_diucap: tuple[str, float] = ("", -1e9)
         self.pakai_key(key)
@@ -59,15 +63,15 @@ class OtakKru(BaseEngineerLlm):
             logger.warning("Kalimat Gemini tidak diucapkan (%s): %s", sebab, kalimat)
         return not sebab
 
-    # ---------- Gemini dengan batas waktu ----------
-    def _coba(self, kerja: Callable[[BaseEngineerLlm, Callable[[str], None]], EngineerReply], on_sentence: Callable[[str], None] | None, *, sendiri: bool = False) -> tuple[EngineerReply | None, str]:
-        """(jawaban, "") bila Gemini yang menjawab; (None, nama sebab) bila harus lokal. sendiri: tidak ada pengganti, jadi gangguan sesaat langsung dicoba lagi."""
+    # ---------- menunggu Gemini ----------
+    def _coba(self, kerja: Callable[[BaseEngineerLlm, Callable[[str], None]], EngineerReply], on_sentence: Callable[[str], None] | None) -> tuple[EngineerReply | None, str]:
+        """(jawaban, "") bila Gemini yang menjawab; (None, nama sebab) bila Gemini gagal. Sebab kosong: tidak ada key."""
         g = self.gemini
         if g is None:
             return None, ""
         if self._habis():
             return None, "batas"
-        if self._jam() < self._istirahat and not (sendiri and self._sebab_istirahat in ("lama", "penuh", "internet", "")):
+        if self._jam() < self._istirahat:
             return None, self._sebab_istirahat
         kunci, mulai, selesai, kotak = threading.Lock(), threading.Event(), threading.Event(), {"batal": False}
         hasil: list[Any] = []
@@ -96,30 +100,37 @@ class OtakKru(BaseEngineerLlm):
             finally:
                 selesai.set()
         threading.Thread(target=contextvars.copy_context().run, args=(jalan,), name="gemini-kru", daemon=True).start()
-        batas = time.perf_counter() + (self._tunggu_sendiri if sendiri else self._tunggu)
-        while not mulai.is_set() and not selesai.is_set() and (sisa := batas - time.perf_counter()) > 0:
-            selesai.wait(min(sisa, .02))
+        t0, sudah = time.perf_counter(), False
+        while not mulai.is_set() and not selesai.is_set() and (lewat := time.perf_counter() - t0) < self._tunggu:
+            if not sudah and lewat >= self._jeda_sebentar:
+                self.mencari = True
+                sudah = self._sebentar()
+            selesai.wait(.02)
+        self.mencari = False
         if mulai.is_set():
-            selesai.wait(20)
+            selesai.wait(SELESAIKAN)
         with kunci:
             if not selesai.is_set() and not mulai.is_set():
                 kotak["batal"] = True
         r: EngineerReply | None = hasil[0] if hasil else None
         if kotak.get("tolak") or r is not None and r.model_used and not mulai.is_set() and not self._layak(r.answer):
-            return None, ""
+            return None, "lain"
         if r is not None and r.model_used:
             self._istirahat, self._sebab_istirahat = 0.0, ""
             return (replace(r, answer=" ".join(ucap)) if kotak.get("buang") else r), ""
         if mulai.is_set():   # sebagian sudah terucap: jangan ditimpa jawaban kedua
             return r, ""
         sebab = (getattr(r.cause, "pesan", None) or {}).get("k", "").rsplit(".", 1)[-1] if r is not None and r.cause else "lama" if not selesai.is_set() else ""
-        self._istirahat, self._sebab_istirahat = self._jam() + ISTIRAHAT.get(sebab, 10.0), sebab
-        return None, sebab
+        self._istirahat, self._sebab_istirahat = self._jam() + ISTIRAHAT.get(sebab, 0.0), sebab
+        return None, sebab or "lain"
 
     def _lokal(self, tanya: str, sebab: str) -> EngineerReply:
         r = self.lokal.ask(tanya)
         if not sebab:
             return r
+        if (getattr(r.answer, "pesan", None) or {}).get("k") == "jawab.tak_tahu":   # pertanyaannya wajar, hanya Gemini yang gagal: jangan disebut di luar data
+            self._sebab_diucap = (sebab, self._jam())
+            return replace(r, answer=u("jawab.tanya_lagi", "", sebab=isi(u(f"jawab.sebab.{sebab}", ""))))
         lama, kapan = self._sebab_diucap
         if sebab == lama and self._jam() - kapan < ULANG_SEBAB:
             return r
@@ -136,7 +147,9 @@ class OtakKru(BaseEngineerLlm):
         return u("jawab.tawar_pengenal", "", sebab=isi(s)) if getattr(self.dengar, "belum_diunduh", False) else s
 
     def _cepat(self, tanya: str) -> bool:
-        """Perintah singkat dijawab di laptop walaupun ada key: tidak perlu AI dan tidak memakan jatah."""
+        """Perintah singkat dijawab di laptop walaupun ada key: tidak perlu AI dan tidak memakan jatah. Tanpa sesi yang berjalan, tidak ada data yang bisa ditanyakan ke Gemini."""
+        if self.lokal.tanpa_sesi():
+            return True
         m = self.lokal.maksud(tanya)
         return m is not None and m.kunci in ("ulangi", "diam", "bicara", "copy")
 
@@ -150,7 +163,10 @@ class OtakKru(BaseEngineerLlm):
     def ask_audio(self, wav_bytes: bytes, *, on_sentence: Callable[[str], None] | None = None) -> EngineerReply:
         if not self._mikrofon():
             return EngineerReply(question="", answer=u("jawab.mikrofon", ""), model_used="lokal")
-        r, sebab = self._coba(lambda g, k: g.ask_audio(wav_bytes, on_sentence=k), on_sentence, sendiri=not self.dengar.bisa)
+        kosong = self.lokal.tanpa_sesi() if self.ada_gemini else None
+        if kosong and not self.dengar.bisa:
+            return EngineerReply(question="", answer=kosong, model_used="lokal")
+        r, sebab = (None, "") if kosong else self._coba(lambda g, k: g.ask_audio(wav_bytes, on_sentence=k), on_sentence)
         if r is not None:
             return r
         if not self.dengar.bisa and self.ada_gemini:

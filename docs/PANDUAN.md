@@ -97,6 +97,10 @@ Tren dan laporan dihitung dari lap yang sudah tersimpan di laptopmu, dan tidak a
 
 **Kru hanya tampil sebagai teks.** Untuk bahasa Indonesia, PitCall memakai suara Windows. Bila belum ada, lihat [Suara bahasa Indonesia](#suara-bahasa-indonesia).
 
+**Kru berkata "Sebentar, kucek dulu."** Gemini butuh lebih dari 3 detik. Jawabannya ditunggu sampai 20 detik, dan peringatan genting tetap terdengar selama itu.
+
+**Kru berkata tidak ada sesi yang berjalan.** PitCall tidak menerima data dari game selama 10 detik, misalnya karena gamenya dijeda. Lanjutkan sesinya, lalu tanya lagi.
+
 **Kru berkata Gemini lambat, penuh, atau kuotanya habis.** Key-mu tidak bermasalah. Coba lagi sebentar lagi. Dengan pengenal ucapan terunduh, kru tetap bisa menjawab dari data di laptopmu.
 
 **Pertama kali dibuka terasa lama.** Aplikasi baru bisa tertahan sekitar satu menit di pembukaan pertama. Bila belum juga muncul, tutup lewat Task Manager lalu buka lagi. Sesudah itu biasanya di bawah 30 detik.

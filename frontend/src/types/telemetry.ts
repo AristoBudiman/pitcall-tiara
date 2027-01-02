@@ -392,7 +392,7 @@ export interface VoiceStatusPayload {
   ptt_mode: string;
   ptt_pressed: boolean;
   /** Hanya dari PitCall: yang sedang dilakukan kru setelah tombol bicara. */
-  kru?: "dengar" | "jawab" | "bicara" | null;
+  kru?: "dengar" | "jawab" | "cari" | "bicara" | null;
   tenang?: boolean;
   ptt_device_name?: string;
   detected_joysticks?: string[];

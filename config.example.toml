@@ -34,11 +34,11 @@ exclude_race_lap1_reference = true  # abaikan lap 1 standing start balapan sebag
 
 [engineer]
 model = "gemini-3.5-flash-lite"   # yang paling cepat menjawab untuk radio; boleh diganti model Flash lain di akunmu
-fallback_models = ["gemini-3.8-flash", "gemini-4-hydrogen"]  # otomatis dicoba saat 503/429/timeout
+fallback_models = ["gemini-3.8-flash", "gemini-4-hydrogen"]  # dicoba hanya bila Google menolak (404/429/5xx), bukan karena lambat
 max_words = 20
 max_output_tokens = 80        # batasi token output agar respon cepat & singkat
 thinking_level = "minimal"    # minimal (otomatis LOW untuk model yang tidak mendukung MINIMAL)
-timeout_s = 10.0              # minimal 10.0 s sesuai batas deadline Gemini API
+timeout_s = 10.0              # minimal 10.0 s sesuai batas deadline Gemini API; kru PitCall menunggu paling sedikit 20 s
 radio_chatter = "normal"      # kabar otomatis engineer: "off" | "minimal" | "normal" | "full"
 
 [voice]

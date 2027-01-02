@@ -34,10 +34,11 @@ class Kru:
         tiruan = self.svc.tts.is_mock and self.svc.recorder.is_mock and self.svc.ptt.is_mock   # peluncur uji: tanpa perangkat sama sekali
         dengar = PendengarKru(self.svc.stt, tiruan=tiruan)
         lokal = JawabLokal(self.svc.toolbox, self.keadaan, terakhir=self._terakhir, tenang=self._tenang)
-        self.otak = OtakKru(lokal, dengar, gemini=self._gemini, key=self._key(), habis=self.pakai.habis, mikrofon=lambda: tiruan or not self.svc.recorder.is_mock)
+        self.otak = OtakKru(lokal, dengar, gemini=self._gemini, key=self._key(), habis=self.pakai.habis, mikrofon=lambda: tiruan or not self.svc.recorder.is_mock, sebentar=self._sebentar)
         self.suara = SuaraKru(self.svc.tts, self.cfg, lambda: self.keadaan.bahasa, tiruan=tiruan)
         self.svc.tts, self.svc.stt, self.svc.llm = self.suara, dengar, self.otak
         self._perangkat, self.svc.device_warnings = self.svc.device_warnings, self.perangkat
+        self.svc.ptt.set_callbacks(on_press=self._tekan, on_release=self.svc._on_ptt_release)
         status = self.svc.status_snapshot
         self.svc.status_snapshot = lambda: {**status(), "jawaban_lokal": not self.otak.ada_gemini, "kru": self._sedang(), "tenang": self.keadaan.tenang}
         siapkan = self.svc.preload_models
@@ -52,11 +53,23 @@ class Kru:
         self.antre._is_expired_for_playback = lambda m, t: basi(m, t) or self.keadaan.tenang and m.priority in (VoicePriority.UPDATE, VoicePriority.COACH, VoicePriority.INFO)
 
     def _sedang(self) -> str | None:
-        """Yang sedang dilakukan kru setelah tombol bicara: dengar, jawab (sejak dilepas sampai bunyinya keluar), atau bicara."""
+        """Yang sedang dilakukan kru setelah tombol bicara: dengar, jawab (sejak dilepas sampai bunyinya keluar), cari (Gemini masih ditunggu), atau bicara."""
         if self.svc.ptt.is_pressed:
             return "dengar"
         m = self.antre.currently_speaking
-        return "jawab" if self.antre._engineer_busy_flag else "bicara" if m is not None and m.priority == VoicePriority.ENGINEER else None
+        return "cari" if self.otak.mencari else "jawab" if self.antre._engineer_busy_flag else "bicara" if m is not None and m.priority == VoicePriority.ENGINEER else None
+
+    def _tekan(self) -> None:
+        self.svc._on_ptt_press()
+        if isinstance(g := self.otak.gemini, GeminiKru) and self.otak.lokal.tanpa_sesi() is None:
+            g.siapkan()
+
+    def _sebentar(self) -> bool:
+        """Diucapkan sekali selama Gemini mencari. Tidak memotong siapa pun: bila ada yang sedang bicara, ditunda."""
+        if self.antre.currently_speaking is not None or self.antre.pending_count():
+            return False
+        self.antre.enqueue(VoicePriority.ENGINEER, "engineer", pintu.u("jawab.sebentar", ""), metadata={"sela": True})
+        return True
 
     # ---------- key ----------
     def _key(self) -> str:
@@ -102,7 +115,7 @@ class Kru:
         """Ucapan terakhir yang benar-benar dibacakan, untuk "ulangi"."""
         with self.antre._lock:
             for m in reversed(self.antre._spoken_history):
-                if (getattr(m.text, "pesan", None) or {}).get("k") not in ("jawab.kosong_ulang", "jawab.tak_jelas"):
+                if (getattr(m.text, "pesan", None) or {}).get("k") not in ("jawab.kosong_ulang", "jawab.tak_jelas", "jawab.sebentar"):
                     return m.text
         return None
 
@@ -130,7 +143,7 @@ class Kru:
         """Pasang ulang pemantau tombol menurut setelan sekarang, tanpa memulai ulang aplikasi."""
         self.svc.ptt.stop()
         self.svc.ptt = create_ptt_controller(self.cfg.ptt)
-        self.svc.ptt.set_callbacks(on_press=self.svc._on_ptt_press, on_release=self.svc._on_ptt_release)
+        self.svc.ptt.set_callbacks(on_press=self._tekan, on_release=self.svc._on_ptt_release)
         self.svc.ptt.start()
 
     # ---------- keadaan perangkat, tanpa menyebut mode tiruan ----------

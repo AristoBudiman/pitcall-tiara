@@ -48,15 +48,26 @@ class JawabLokal(BaseEngineerLlm):
             dipakai.append({"name": nama, "args": a, "result": r})
             return r
         m = self.maksud(question)
-        jawab = S("tak_jelas") if not question.strip() else S("tak_tahu") if m is None else self.jawab(m, alat)
+        jawab = S("tak_jelas") if not question.strip() else (self.tanpa_sesi() or S("tak_tahu")) if m is None else self.jawab(m, alat)
         return EngineerReply(question=question, answer=jawab, tool_calls=dipakai, latency_s=time.perf_counter() - t0, model_used="lokal")
 
     def jawab(self, m: Maksud, alat: Callable[..., dict[str, Any]]) -> str:
         if m.kunci in ("ulangi", "diam", "bicara", "copy", "nama_ragu", "nama_asing"):
             return self._perintah(m.kunci)
-        if self.toolbox.state.packets_processed <= 0:
-            return S("belum_ada")
+        if x := self.tanpa_sesi():
+            return x
         return getattr(self, f"_{m.kunci}")(m.arg, alat)
+
+    def tanpa_sesi(self) -> str | None:
+        """Jawaban untuk semua pertanyaan bila tidak ada data sesi yang masih segar; None bila sesinya sedang berjalan."""
+        st = self.toolbox.state
+        tahap = st.session_phase()
+        if tahap == "running":
+            return None
+        if tahap == "ended":
+            x = st.player_car.final_classification
+            return S("sesi_selesai", posisi=x.position if x is not None and x.position > 0 else None)
+        return S("sesi_berhenti" if tahap == "stale" else "tanpa_sesi")
 
     def _perintah(self, k: str) -> str:
         if k == "ulangi":
