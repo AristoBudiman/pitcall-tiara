@@ -2462,6 +2462,7 @@
    "salah": "The key was rejected. Check the copy; a brand-new key can take about a minute.",
    "dibatasi": "The key is valid but restricted. Allow the Gemini API for this key in Google AI Studio.",
    "kuota": "The key is right but its quota is used up. The crew uses local answers until it resets.",
+   "sibuk": "Google is busy right now. Your key isn't the problem; try again in a moment.",
    "internet": "Google can't be reached. Check your internet connection.",
    "antivirus": "Your antivirus is inspecting the connection and its certificate was rejected. Exclude PitCall from its HTTPS scanning.",
    "lain": "Google answered with an unknown error. Try again in a moment."

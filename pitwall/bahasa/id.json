@@ -2462,6 +2462,7 @@
    "salah": "Key ditolak. Periksa salinannya; key yang baru dibuat bisa butuh sekitar semenit.",
    "dibatasi": "Key dikenali, tetapi dibatasi. Izinkan Gemini API untuk key ini di Google AI Studio.",
    "kuota": "Key benar, tetapi jatahnya habis. Kru memakai jawaban lokal sampai jatahnya kembali.",
+   "sibuk": "Google sedang sibuk. Key tidak bermasalah; coba lagi sebentar lagi.",
    "internet": "Google tidak bisa dihubungi. Periksa sambungan internet.",
    "antivirus": "Sambungannya diperiksa antivirus dan sertifikatnya ditolak. Kecualikan PitCall dari pemeriksaan HTTPS antivirusmu.",
    "lain": "Google menjawab dengan galat yang tidak dikenal. Coba lagi sebentar lagi."

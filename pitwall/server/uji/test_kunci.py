@@ -115,6 +115,61 @@ def test_coba_sambungan_tidak_meminta_teks():
     assert ai.coba_gemini(KEY, klien=lambda **_: N(models=M())) == "berhasil" and panggil == ["list"]
 
 
+@pytest.fixture
+def google_lokal(monkeypatch):
+    """Server HTTP di laptop ini yang menjawab pustaka google-genai yang asli, jadi umur klien dan bentuk galatnya sungguhan."""
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from google import genai
+    from google.genai import types as jenis
+    balas, diminta = {"kode": 200, "isi": {"models": [{"name": "models/uji"}]}}, []
+
+    class Jawab(BaseHTTPRequestHandler):
+        def do_GET(self):
+            diminta.append(self.path)
+            b = json.dumps(balas["isi"]).encode()
+            self.send_response(balas["kode"])
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(b)))
+            self.end_headers()
+            self.wfile.write(b)
+
+        def log_message(self, *_):
+            pass
+    s = ThreadingHTTPServer(("127.0.0.1", 0), Jawab)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    asli, dibuat = genai.Client, []
+
+    def klien_lokal(api_key, http_options):
+        k = asli(api_key=api_key, http_options=jenis.HttpOptions(timeout=http_options.timeout, base_url=f"http://127.0.0.1:{s.server_port}"))
+        dibuat.append(k._api_client)
+        return k
+    monkeypatch.setattr(genai, "Client", klien_lokal)
+    yield balas, diminta, dibuat
+    s.shutdown()
+    s.server_close()
+
+
+@pytest.mark.parametrize("kode, status, pesan, hasil", [
+    (200, "", "", "berhasil"), (400, "INVALID_ARGUMENT", "API key not valid. Please pass a valid API key.", "salah"), (400, "INVALID_ARGUMENT", "API key expired. Please renew the API key.", "salah"),
+    (403, "PERMISSION_DENIED", "Requests to this API are blocked.", "dibatasi"), (429, "RESOURCE_EXHAUSTED", "Quota exceeded.", "kuota"), (503, "UNAVAILABLE", "The service is currently unavailable.", "sibuk"),
+    (500, "INTERNAL", "Internal error.", "sibuk"), (418, "ANEH", f"tidak dikenal untuk {KEY}", "lain")])
+def test_coba_sambungan_dengan_pustaka_google_asli(google_lokal, caplog, kode, status, pesan, hasil):
+    balas, diminta, dibuat = google_lokal
+    if kode != 200:
+        balas.update(kode=kode, isi={"error": {"code": kode, "status": status, "message": pesan}})
+    assert ai.coba_gemini(KEY) == hasil and hasil in ai.HASIL
+    assert diminta and "models" in diminta[0] and dibuat[0]._httpx_client.is_closed, "ditutup sesudah selesai"
+    catatan = caplog.text
+    assert KEY not in catatan and ("418" in catatan and "[key]" in catatan) == (hasil == "lain")
+
+
+def test_setiap_hasil_coba_punya_kalimat():
+    for b in ("id", "en"):
+        x = json.loads((REPO / f"pitwall/bahasa/{b}.json").read_text(encoding="utf-8"))["kunci"]["hasil"]
+        assert set(x) == set(ai.HASIL)
+
+
 def test_key_tidak_bocor_ke_mana_pun(tmp_path, peti, monkeypatch, caplog):
     """Kenari: key palsu dipasang, dipakai rapat yang gagal dengan galat yang menyebut key, dicoba, lalu dicari di semua keluaran."""
     monkeypatch.setenv("GEMINI_API_KEY", " ")
