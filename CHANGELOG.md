@@ -6,6 +6,7 @@
 - Bila ada lap lengkap dari sirkuit yang sama, bentuk lintasannya langsung dipakai sejak PitCall dibuka.
 - Flashback yang mundur melewati garis start tidak lagi memotong rekaman lapnya.
 - **Petunjuk suara Indonesia lebih jelas.** Bila suaranya belum ada di Windows, layar mengatakannya, dengan tombol ke setelan suara Windows, **Periksa lagi**, dan **Coba suara**.
+- PitCall tidak lagi berhenti mendadak saat suara Indonesia dari Windows dan pengenal ucapan di laptop dipakai bersama.
 
 ## 1.1.0
 

@@ -2,16 +2,30 @@
 
 from __future__ import annotations
 
+import ctypes
 import logging
+import os
 import threading
 import time
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 from app.voice.tts import BaseTtsEngine, _play_wav_bytes, make_silent_wav
 
 logger = logging.getLogger(__name__)
 CARI_LAGI_S = 10.0  # jeda memeriksa apakah suaranya baru ditambahkan pemakai
+
+
+def _pustaka_c_windows() -> None:
+    """Muat msvcp140.dll milik Windows sebelum winrt memuat salinan lama di paketnya.
+
+    Satu proses hanya memakai satu salinan. Dengan yang lama, Whisper yang dimuat sesudahnya menjatuhkan seluruh proses.
+    """
+    try:
+        ctypes.WinDLL(str(Path(os.environ["SystemRoot"]) / "System32" / "msvcp140.dll"))
+    except (KeyError, OSError) as e:
+        logger.warning("msvcp140.dll milik Windows tidak bisa dimuat: %s", e)
 
 
 class WindowsTtsEngine(BaseTtsEngine):
@@ -33,6 +47,7 @@ class WindowsTtsEngine(BaseTtsEngine):
     @staticmethod
     def daftar() -> list[tuple[str, str, Any]]:
         """Nama, bahasa, dan objek tiap suara yang terpasang di Windows."""
+        _pustaka_c_windows()
         from winrt.windows.media.speechsynthesis import SpeechSynthesizer
 
         return [(v.display_name, v.language, v) for v in SpeechSynthesizer.all_voices]

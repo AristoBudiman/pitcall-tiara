@@ -8,6 +8,7 @@ import ast
 import json
 import os
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -645,6 +646,25 @@ def test_suara_windows_ditemukan_sesudah_ditambahkan(monkeypatch):
     wav = m.synthesize("Box this lap.")
     from app.voice.tts import wav_duration_seconds
     assert wav_duration_seconds(wav) > .5
+
+
+def test_suara_windows_tidak_memuat_pustaka_c_lama():
+    """Paket winrt membawa msvcp140.dll lama. Bila itu yang termuat lebih dulu, Whisper menjatuhkan seluruh proses."""
+    kode = """if 1:
+        import ctypes, sys
+        sys.path.insert(0, sys.argv[1])
+        from app.voice.tts_windows import WindowsTtsEngine
+        WindowsTtsEngine.daftar()
+        k = ctypes.WinDLL("kernel32")
+        k.GetModuleHandleW.restype = ctypes.c_void_p
+        nama = ctypes.create_unicode_buffer(1024)
+        k.GetModuleFileNameW(ctypes.c_void_p(k.GetModuleHandleW("msvcp140.dll")), nama, 1024)
+        print(nama.value)"""
+    if not (Path(os.environ["SystemRoot"]) / "System32" / "msvcp140.dll").is_file():
+        pytest.skip("Windows ini tidak punya msvcp140.dll")
+    h = subprocess.run([sys.executable, "-c", kode, str(PW.parent / "backend")], capture_output=True, text=True, timeout=60)
+    assert h.returncode == 0, h.stderr
+    assert Path(h.stdout.strip()).parent.name.lower() == "system32", h.stdout
 
 
 def test_suara_indonesia_yang_belum_ada_terbaca_dan_bisa_diperiksa_lagi(tmp_path, monkeypatch):
