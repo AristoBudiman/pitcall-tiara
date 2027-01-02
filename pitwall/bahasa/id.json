@@ -612,6 +612,7 @@
   "kenali": "Kenali PitCall Pro"
  },
  "galat": {
+  "speech_gagal": "Settings Windows tidak bisa dibuka. Buka sendiri: Settings, Time & language, Speech.",
   "pro_bukan": "Ini bukan lisensi PitCall Pro. Pilih berkas .lisensi, atau salin seluruh kodenya.",
   "pro_rusak": "Lisensi ini rusak. Unduh lagi berkasnya dari tempat kamu membelinya.",
   "pro_lain": "Lisensi ini untuk {nama}, bukan PitCall Pro.",
@@ -1291,6 +1292,7 @@
   }
  },
  "ucap": {
+  "coba_suara": "Radio jelas. Box lap ini, ban medium sudah siap.",
   "ringkasan": "P{posisi}, lap {lap}{dari, select, kosong {} other { dari {dari}}}. {satu}. {dua}.",
   "strategi": "Strategi bilang: {rencana}. {alasan, select, kosong {} other {{alasan}}}",
   "tadi": "Tadi aku bilang: {ucapan}",
@@ -1342,6 +1344,7 @@
   "ucapan": "Race Engineer: “{teks}”"
  },
  "ucapan": {
+  "kosong": "suara Indonesia belum ada di Windows",
   "rapat": "hasil rapat",
   "dengar": "Aku dengar, bicaralah",
   "ptt": "menjawabmu",
@@ -2354,11 +2357,27 @@
   "mikrofon": "Mikrofon tidak terdeteksi. Push-to-talk tidak bisa mendengar; yang lain tetap jalan.",
   "setir": "Setir \"{nama}\" tidak terdeteksi. Push-to-talk memakai tombol {tombol}.",
   "setir_belum": "Tombol radio di setir belum dipilih. Push-to-talk memakai tombol {tombol}; pilih tombol setirnya di Pengaturan.",
-  "suara_windows": "Suara bahasa Indonesia belum ada di Windows, jadi kru tampil sebagai teks. Tambahkan gratis: Settings Windows, Time & language, Speech, Add voices, lalu pilih Indonesian.",
+  "suara_windows": "Suara bahasa Indonesia belum ada di Windows, jadi kru hanya tampil sebagai teks. Menambah bahasa Indonesia saja belum cukup; suaranya ditambahkan terpisah. Caranya ada di Pengaturan, bagian Bahasa.",
   "piper": "Suara Piper belum terpasang, jadi kru hanya tampil sebagai teks.",
   "piper_cadangan": "Suara cadangan tanpa internet belum terpasang. Bila internet putus, kru hanya tampil sebagai teks.",
   "whisper": "Pengenal ucapan Whisper belum terpasang, jadi push-to-talk tidak bisa mendengar tanpa Gemini.",
   "whisper_unduh": "Pengenal ucapan belum diunduh, jadi push-to-talk tidak bisa mendengar tanpa Gemini. Unduh di Pengaturan."
+ },
+ "suara_windows": {
+  "kosong": "<b>Kru belum bisa bersuara.</b> Bahasa Indonesia memakai suara Windows, dan suaranya belum ada di laptop ini. Menambah bahasa Indonesia di Windows tidak selalu ikut memasang suaranya.",
+  "langkah": "Di halaman Speech, klik <b>Add voices</b>, pilih <b>Indonesian</b>, lalu <b>Add</b>. Tunggu sampai selesai diunduh, lalu klik Periksa lagi.",
+  "buka": "Buka setelan suara Windows",
+  "periksa": "Periksa lagi",
+  "memeriksa": "Memeriksa…",
+  "masih": "Belum ada. Bila baru saja dipasang, tunggu unduhannya selesai. Bila sudah selesai, tutup PitCall lalu buka lagi.",
+  "jalan_dua": "Tidak ada Indonesian di daftarnya, atau tetap tidak muncul?",
+  "perintah": "Klik kanan tombol Start, pilih <b>Terminal (Admin)</b>, lalu tempel perintah ini. PitCall sendiri tidak pernah meminta hak administrator.",
+  "salin": "Salin perintah",
+  "disalin": "Disalin",
+  "ada": "Kru memakai suara {nama} dari Windows.",
+  "coba": "Coba suara",
+  "dicoba": "Kalimat contoh sedang dibacakan.",
+  "dicoba_bisu": "Suara sedang dibisukan, jadi contohnya tidak terdengar."
  },
  "suara_aksen": {
   "gb": "aksen Inggris",
@@ -2533,6 +2552,9 @@
   "sesi_baru": "Sesi baru, susunan otomatis lagi"
  },
  "tanda": {
+  "suara": "Kru belum bisa bersuara: suara Indonesia belum ada di Windows",
+  "suara_buka": "buka setelan suara",
+  "suara_nanti": "nanti",
   "bisu": "Suara dibisukan",
   "bisu_lepas": "bunyikan",
   "susunan": "Susunan dikunci: {nama}",

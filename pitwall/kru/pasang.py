@@ -88,6 +88,9 @@ class Kru:
             threading.Thread(target=self.suara.warmup, name="kru-suara", daemon=True).start()
         return ganti
 
+    def ucapkan(self, pesan: dict[str, Any]) -> str:
+        return ucapkan(self.keadaan.bahasa, pesan)
+
     def _terakhir(self) -> str | None:
         """Ucapan terakhir yang benar-benar dibacakan, untuk "ulangi"."""
         with self.antre._lock:

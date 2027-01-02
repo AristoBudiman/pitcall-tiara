@@ -470,7 +470,14 @@ class SuaraKru(BaseTtsEngine):
                 f(reason=reason)
 
     def tts_status(self) -> dict[str, Any]:
-        return {**self._aktif.tts_status(), "bahasa": self._kini(), "cadangan_terpasang": self.cadangan_terpasang(), "edge": isinstance(self._aktif, Gesit | EdgeTtsEngine)}
+        return {**self._aktif.tts_status(), "bahasa": self._kini(), "cadangan_terpasang": self.cadangan_terpasang(), "edge": isinstance(self._aktif, Gesit | EdgeTtsEngine), "suara_kosong": self.suara_windows()["ada"] is False}
+
+    def suara_windows(self, periksa: bool = False) -> dict[str, Any]:
+        """Suara Windows untuk bahasa kru. ada: None bila bahasa ini tidak memakai suara Windows."""
+        m = self._aktif
+        if not isinstance(m, WindowsTtsEngine):
+            return {"bahasa": self._kini(), "ada": None, "nama": ""}
+        return {"bahasa": self._kini(), "ada": m.periksa() if periksa else m.tersedia, "nama": m.nama}
 
     def cadangan_terpasang(self) -> bool:
         """Apakah kru masih bersuara dalam bahasa ini bila internet putus."""

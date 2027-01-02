@@ -58,13 +58,22 @@ Supaya kru bisa mendengarmu, pilih salah satu:
 
 ### Suara bahasa Indonesia
 
-Suara Inggris sudah ikut di PitCall. Suara Indonesia memakai suara bawaan Windows, yang perlu ditambahkan sekali:
+Suara Inggris sudah ikut di PitCall. Suara Indonesia memakai suara dari Windows, yang perlu ditambahkan sekali.
 
-1. Buka **Settings** Windows, **Time & language**, lalu **Speech**.
+Menambah **bahasa** dan menambah **suara** adalah dua hal yang berbeda. Bahasa Indonesia di **Language & region** mengatur tampilan dan papan ketik, dan tidak selalu ikut memasang suaranya. Yang dibutuhkan PitCall adalah suaranya:
+
+1. Di PitCall, buka **Pengaturan**, bagian **Bahasa**, lalu klik **Buka setelan suara Windows**. Jalan lainnya: **Settings** Windows, **Time & language**, lalu **Speech**.
 2. Di bagian **Manage voices**, klik **Add voices**.
-3. Pilih **Indonesian**, lalu **Add**.
+3. Pilih **Indonesian**, lalu **Add**, dan tunggu sampai selesai diunduh.
+4. Kembali ke PitCall, klik **Periksa lagi**, lalu **Coba suara**.
 
-Setelah terpasang, kru langsung bersuara. Bila belum, tutup PitCall lalu buka lagi. Tanpa suara itu, semua ucapan kru tetap tampil sebagai teks.
+Bila Indonesian tidak ada di daftar atau suaranya tetap tidak muncul, klik kanan tombol Start, pilih **Terminal (Admin)**, lalu jalankan:
+
+```powershell
+Add-WindowsCapability -Online -Name "Language.TextToSpeech~~~id-ID~0.0.1.0"
+```
+
+Bila sudah terpasang tetapi PitCall belum menemukannya, tutup PitCall lalu buka lagi. Tanpa suara itu, semua ucapan kru tetap tampil sebagai teks.
 
 ## Panel tombol
 

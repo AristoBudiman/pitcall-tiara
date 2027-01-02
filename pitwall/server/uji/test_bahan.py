@@ -83,6 +83,28 @@ def test_versi_folder_tanpa_unduhan_dan_versi_dari_paket(tmp_path):
     asyncio.run(f())
 
 
+def test_setelan_suara_windows_hanya_satu_alamat(tmp_path, monkeypatch):
+    from server import bahan
+    dibuka = []
+    monkeypatch.setattr(bahan, "buka_windows", dibuka.append)
+
+    async def f():
+        async with klien(tmp_path) as c:
+            assert (await c.post("/pitwall/pemasangan/suara/buka", json={"alamat": "calc.exe"})).json() == {"dibuka": True}
+            assert dibuka == ["ms-settings:speech"]
+            x = await c.get("/pitwall/pemasangan/suara")
+            assert x.status_code == 502 and x.json()["pesan"]["k"] == "galat.telemetri_mati"
+
+            def gagal(_):
+                raise OSError
+            monkeypatch.setattr(bahan, "buka_windows", gagal)
+            assert (await c.post("/pitwall/pemasangan/suara/buka")).json()["pesan"]["k"] == "galat.speech_gagal"
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(c._transport.app, client=("192.168.1.7", 5)), base_url="http://t") as hp:
+            assert (await hp.post("/pitwall/pemasangan/suara/buka")).status_code == 403
+    asyncio.run(f())
+    assert len(dibuka) == 1
+
+
 def test_sambungan_putus_dilanjutkan(tmp_path, asal, monkeypatch):
     diminta = []
 

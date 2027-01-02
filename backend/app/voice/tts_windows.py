@@ -24,6 +24,7 @@ class WindowsTtsEngine(BaseTtsEngine):
         self.bahasa, self.rate = bahasa, rate
         self._pembicara: Any = None
         self._dicari = -1e9
+        self.nama = ""
         self._kunci = threading.Lock()
         self._lock = threading.Lock()
         self._stop_event = threading.Event()
@@ -48,7 +49,7 @@ class WindowsTtsEngine(BaseTtsEngine):
                         p = SpeechSynthesizer()
                         p.voice = cocok[0][2]
                         p.options.speaking_rate = self.rate
-                        self._pembicara = p
+                        self._pembicara, self.nama = p, cocok[0][0]
                         logger.info("Suara Windows untuk bahasa %s: %s", self.bahasa, cocok[0][0])
                 except (ImportError, OSError) as e:
                     logger.warning("Suara Windows tidak bisa dipakai: %s", e)
@@ -57,6 +58,12 @@ class WindowsTtsEngine(BaseTtsEngine):
     @property
     def tersedia(self) -> bool:
         return self._siap() is not None
+
+    def periksa(self) -> bool:
+        """Cari sekarang juga, atas permintaan pemakai yang baru menambahkan suaranya."""
+        with self._kunci:
+            self._dicari = -1e9
+        return self.tersedia
 
     def warmup(self) -> bool:
         if self.tersedia:

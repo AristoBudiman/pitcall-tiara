@@ -1,6 +1,7 @@
 /** Yang disiapkan sekali setelah memasang: telemetri di gamenya, tombol radio di setir, pengenal ucapan, dan siapa pembuatnya. */
 import { useEffect, useState } from "react";
-import { bilangan, tp, tx, type Teks } from "../bahasa";
+import { bukaSuaraWindows } from "../aksi/kabar";
+import { bilangan, tp, tx, useBahasa, type Teks } from "../bahasa";
 import { Kaya } from "../bahasa/Tulisan";
 import { BISA } from "../sumber/mulai";
 
@@ -31,6 +32,29 @@ export function PengenalUcapan() {
         : p.keadaan !== "ada" && BISA.tulis && <button type="button" onClick={() => kerja("POST")}>{p.keadaan === "gagal" ? tx("pasang.ulang") : tx("pasang.unduh")}</button>}
       {p.keadaan === "gagal" && p.sebab && <p role="alert" data-nada="buruk">{tp(p.sebab)}</p>}
       {diam && <p role="alert" data-nada="buruk">{tx("pasang.diam")}</p>}
+    </div>
+  );
+}
+
+const PERINTAH = 'Add-WindowsCapability -Online -Name "Language.TextToSpeech~~~id-ID~0.0.1.0"';
+/** Suara Indonesia datang dari Windows. Bila belum ada, di sini sebabnya, cara memasangnya, dan cara memastikannya. */
+export function SuaraWindows() {
+  const { kru } = useBahasa(), [x, setX] = useState<{ ada: boolean | null; nama: string } | null>(null), [kerja, setKerja] = useState(false), [kabar, setKabar] = useState<{ teks: string; baik?: boolean } | null>(null);
+  const tanya = async (jalur: string, cara = "GET") => { const r = await minta<{ ada: boolean | null; nama: string; bisu: boolean }>(`/suara${jalur}`, cara); if (r?.ok) setX(r.x); return r; };
+  useEffect(() => { setKabar(null); void tanya(""); }, [kru]);
+  if (!x || x.ada === null) return null;
+  const periksa = async () => { setKerja(true); setKabar(null); const r = await tanya("?periksa=true"); setKerja(false); if (!r?.ok || !r.x.ada) setKabar({ teks: r?.ok ? tx("suara_windows.masih") : r?.x.pesan ? tp(r.x.pesan) : tx("pasang.diam") }); };
+  const coba = async () => { const r = await tanya("", "POST"); setKabar(!r?.ok ? { teks: r?.x.pesan ? tp(r.x.pesan) : tx("pasang.diam") } : r.x.bisu ? { teks: tx("suara_windows.dicoba_bisu") } : r.x.ada ? { teks: tx("suara_windows.dicoba"), baik: true } : null); };
+  return (
+    <div className="suara-windows">
+      {x.ada ? <><p>{tx("suara_windows.ada", { nama: x.nama })}</p>{BISA.tulis && <button type="button" onClick={() => void coba()}>{tx("suara_windows.coba")}</button>}</>
+        : <>
+          <p data-nada="buruk"><Kaya x={tx("suara_windows.kosong")} /></p>
+          <p><Kaya x={tx("suara_windows.langkah")} /></p>
+          {BISA.tulis && <div className="deret"><button type="button" onClick={() => void bukaSuaraWindows()}>{tx("suara_windows.buka")}</button><button type="button" disabled={kerja} onClick={() => void periksa()}>{kerja ? tx("suara_windows.memeriksa") : tx("suara_windows.periksa")}</button></div>}
+          <details><summary>{tx("suara_windows.jalan_dua")}</summary><p><Kaya x={tx("suara_windows.perintah")} /></p><p><code>{PERINTAH}</code></p><button type="button" className="taut" onClick={() => void navigator.clipboard.writeText(PERINTAH).then(() => setKabar({ teks: tx("suara_windows.disalin"), baik: true }), () => {})}>{tx("suara_windows.salin")}</button></details>
+        </>}
+      {kabar && <p role="status" data-nada={kabar.baik ? "baik" : "buruk"}>{kabar.teks}</p>}
     </div>
   );
 }

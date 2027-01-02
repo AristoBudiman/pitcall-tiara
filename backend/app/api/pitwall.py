@@ -185,6 +185,26 @@ def kunci_berganti(request: Request) -> dict[str, Any]:
     return {"gemini": _kru(request).key_berganti()}
 
 
+@router.get("/suara")
+def suara_windows(request: Request, periksa: bool = False) -> dict[str, Any]:
+    """Apakah Windows punya suara untuk bahasa kru."""
+    _pastikan_lokal(request)
+    return _kru(request).suara.suara_windows(periksa)
+
+
+@router.post("/suara")
+def coba_suara(request: Request) -> dict[str, Any]:
+    """Satu kalimat contoh lewat antrean yang sama dengan radio, atas permintaan pemakai."""
+    _pastikan_lokal(request)
+    kru = _kru(request)
+    x = kru.suara.suara_windows(True)
+    if x["ada"] is not False:
+        pesan = {"k": "ucap.coba_suara"}
+        kalimat = Kalimat(kru.ucapkan(pesan), pesan, x["bahasa"])
+        request.app.state.voice_queue.enqueue(VoicePriority.ENGINEER, "pitwall", kalimat, metadata={"dedup_key": "pitwall:coba"})
+    return x
+
+
 @router.post("/setir")
 def cari_setir(request: Request) -> dict[str, Any]:
     """Menunggu satu tombol setir ditekan lalu memakainya untuk radio."""

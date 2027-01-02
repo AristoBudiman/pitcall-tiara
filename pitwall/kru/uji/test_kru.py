@@ -647,6 +647,34 @@ def test_suara_windows_ditemukan_sesudah_ditambahkan(monkeypatch):
     assert wav_duration_seconds(wav) > .5
 
 
+def test_suara_indonesia_yang_belum_ada_terbaca_dan_bisa_diperiksa_lagi(tmp_path, monkeypatch):
+    from app.voice.tts_windows import WindowsTtsEngine
+    ada = []
+    monkeypatch.setattr(WindowsTtsEngine, "daftar", staticmethod(lambda: list(ada)))
+    app, kru = buat(tmp_path)
+    kru.suara._mesin["id"] = m = WindowsTtsEngine("id")
+    masuk = []
+    monkeypatch.setattr(app.state.voice_queue, "enqueue", lambda p, asal, teks, **a: masuk.append(teks))
+    c = TestClient(app, client=("127.0.0.1", 5))
+    kru.pakai_bahasa("id")
+    assert c.get("/api/pitwall/suara").json() == {"bahasa": "id", "ada": False, "nama": ""}
+    assert kru.suara.tts_status()["suara_kosong"] is True
+    assert c.post("/api/pitwall/suara").json()["ada"] is False and not masuk, "tidak ada yang dibacakan tanpa suaranya"
+    ada.append(("Microsoft Andika", "id-ID", SuaraPalsu("Andika", "id-ID")))
+    assert c.get("/api/pitwall/suara").json()["ada"] is False, "pencarian biasa dijarangkan"
+
+    def siap(self):   # pembicara WinRT yang asli tidak menerima suara palsu
+        if self._pembicara is None and self._dicari < 0 and self.daftar():
+            self._pembicara, self.nama = object(), self.daftar()[0][0]
+        return self._pembicara
+    monkeypatch.setattr(WindowsTtsEngine, "_siap", siap)
+    assert c.get("/api/pitwall/suara", params={"periksa": True}).json() == {"bahasa": "id", "ada": True, "nama": "Microsoft Andika"}
+    assert c.post("/api/pitwall/suara").json()["ada"] and len(masuk) == 1 and masuk[0].bahasa == "id" and "ban medium" in masuk[0]
+    assert kru.suara.tts_status()["suara_kosong"] is False and m.tersedia
+    kru.pakai_bahasa("en")
+    assert c.get("/api/pitwall/suara").json()["ada"] is None and kru.suara.tts_status()["suara_kosong"] is False, "bahasa Inggris tidak memakai suara Windows"
+
+
 def test_pilihan_bawaan_tanpa_edge_dan_tanpa_suara_nonkomersial(tmp_path, monkeypatch):
     import json as j
     import tomllib

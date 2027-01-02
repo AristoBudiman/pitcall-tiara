@@ -612,6 +612,7 @@
   "kenali": "About PitCall Pro"
  },
  "galat": {
+  "speech_gagal": "Couldn't open Windows Settings. Open it yourself: Settings, Time & language, Speech.",
   "pro_bukan": "This isn't a PitCall Pro licence. Choose the .lisensi file, or copy the whole code.",
   "pro_rusak": "This licence is damaged. Download the file again from where you bought it.",
   "pro_lain": "This licence is for {nama}, not PitCall Pro.",
@@ -1291,6 +1292,7 @@
   }
  },
  "ucap": {
+  "coba_suara": "Radio check. Box this lap, the mediums are ready.",
   "ringkasan": "P{posisi}, lap {lap}{dari, select, kosong {} other { of {dari}}}. {satu}. {dua}.",
   "strategi": "Strategy says: {rencana}. {alasan, select, kosong {} other {{alasan}}}",
   "tadi": "I said earlier: {ucapan}",
@@ -1342,6 +1344,7 @@
   "ucapan": "Race Engineer: “{teks}”"
  },
  "ucapan": {
+  "kosong": "Windows has no Indonesian voice yet",
   "rapat": "meeting result",
   "dengar": "I'm listening, go ahead",
   "ptt": "answering you",
@@ -2354,11 +2357,27 @@
   "mikrofon": "No microphone detected. Push-to-talk can't hear you; everything else still works.",
   "setir": "Wheel \"{nama}\" not detected. Push-to-talk uses the {tombol} key.",
   "setir_belum": "No radio button chosen on your wheel yet. Push-to-talk uses the {tombol} key; choose a wheel button in Settings.",
-  "suara_windows": "Windows has no Indonesian voice yet, so the crew appears as text. Add one for free: Windows Settings, Time & language, Speech, Add voices, then choose Indonesian.",
+  "suara_windows": "Windows has no Indonesian voice yet, so the crew only appears as text. Adding the Indonesian language isn't enough; its voice is added separately. See Settings, under Language.",
   "piper": "The Piper voice isn't installed, so the crew only appears as text.",
   "piper_cadangan": "The offline backup voice isn't installed. If the internet drops, the crew only appears as text.",
   "whisper": "Whisper speech recognition isn't installed, so push-to-talk can't hear you without Gemini.",
   "whisper_unduh": "Speech recognition isn't downloaded yet, so push-to-talk can't hear you without Gemini. Download it in Settings."
+ },
+ "suara_windows": {
+  "kosong": "<b>The crew can't speak yet.</b> Indonesian uses a Windows voice, and this laptop doesn't have one. Adding the Indonesian language to Windows doesn't always install its voice.",
+  "langkah": "On the Speech page, click <b>Add voices</b>, choose <b>Indonesian</b>, then <b>Add</b>. Wait for the download to finish, then click Check again.",
+  "buka": "Open Windows speech settings",
+  "periksa": "Check again",
+  "memeriksa": "Checking…",
+  "masih": "Not there yet. If you just added it, wait for the download to finish. If it has finished, close PitCall and open it again.",
+  "jalan_dua": "Indonesian isn't in the list, or it still doesn't show up?",
+  "perintah": "Right-click the Start button, choose <b>Terminal (Admin)</b>, then paste this command. PitCall itself never asks for administrator rights.",
+  "salin": "Copy command",
+  "disalin": "Copied",
+  "ada": "The crew uses the {nama} voice from Windows.",
+  "coba": "Try the voice",
+  "dicoba": "Playing a sample line.",
+  "dicoba_bisu": "Sound is muted, so you won't hear the sample."
  },
  "suara_aksen": {
   "gb": "British accent",
@@ -2533,6 +2552,9 @@
   "sesi_baru": "New session, automatic layout again"
  },
  "tanda": {
+  "suara": "The crew can't speak yet: Windows has no Indonesian voice",
+  "suara_buka": "open speech settings",
+  "suara_nanti": "later",
   "bisu": "Sound muted",
   "bisu_lepas": "unmute",
   "susunan": "Layout locked: {nama}",

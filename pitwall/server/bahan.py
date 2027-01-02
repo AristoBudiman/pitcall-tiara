@@ -9,6 +9,7 @@ import asyncio
 import importlib
 import json
 import logging
+import os
 import sys
 import threading
 from collections.abc import Callable
@@ -28,6 +29,13 @@ if str(AKAR) not in sys.path:
 ambil: Any = importlib.import_module("pemasangan.ambil")
 logger = logging.getLogger(__name__)
 NAMA = "whisper-base"
+SPEECH = "ms-settings:speech"
+
+
+def buka_windows(alamat: str) -> None:
+    if sys.platform != "win32":
+        raise OSError("hanya ada di Windows")
+    os.startfile(alamat)
 
 
 def versi(st: Setelan) -> str:
@@ -127,6 +135,32 @@ def pasang(app: FastAPI, inti: Any, galat: Callable[..., JSONResponse]) -> None:
             if pengenal._t is not None:
                 await asyncio.to_thread(pengenal._t.join, 5)
         return JSONResponse(ringkas())
+
+    async def suara_lama(cara: str, **a: Any) -> Response:
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(10, connect=1)) as c:
+                r = await c.request(cara, f"http://{st.hulu}/api/pitwall/suara", **a)
+        except httpx.HTTPError:
+            return galat("telemetri_mati", 502)
+        return JSONResponse({**r.json(), "bisu": inti.bisu}) if r.status_code == 200 else galat("telemetri_mati", 502)
+
+    @app.get("/pitwall/pemasangan/suara")
+    async def suara(periksa: bool = False) -> Response:
+        """Apakah Windows punya suara untuk bahasa kru."""
+        return await suara_lama("GET", params={"periksa": periksa})
+
+    @app.post("/pitwall/pemasangan/suara")
+    async def coba_suara() -> Response:
+        return await suara_lama("POST")
+
+    @app.post("/pitwall/pemasangan/suara/buka")
+    async def buka_suara() -> Response:
+        """Halaman Speech di Settings Windows. Alamatnya tetap, tidak pernah datang dari permintaan."""
+        try:
+            await asyncio.to_thread(buka_windows, SPEECH)
+        except OSError:
+            return galat("speech_gagal", 502)
+        return JSONResponse({"dibuka": True})
 
     @app.post("/pitwall/pemasangan/setir")
     async def setir() -> Response:

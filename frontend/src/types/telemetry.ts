@@ -374,6 +374,7 @@ export interface VoiceDeviceWarning {
 
 export interface VoiceTtsStatus {
   edge?: boolean;
+  suara_kosong?: boolean;
   engine: string;
   voice?: string;
   rate?: string;

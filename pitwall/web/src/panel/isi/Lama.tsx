@@ -13,7 +13,7 @@ import { AMBANG, baca, isikan, pakai } from "../../sumber/toko";
 import { IsiTweaks } from "../../susunan/Tweaks";
 import { Kaya } from "../../bahasa/Tulisan";
 import { KunciAI } from "../../susunan/KunciAI";
-import { CaraTelemetri, PengenalUcapan, Tentang, TombolSetir } from "../../susunan/Pemasangan";
+import { CaraTelemetri, PengenalUcapan, SuaraWindows, Tentang, TombolSetir } from "../../susunan/Pemasangan";
 import { PilihBahasa } from "../../susunan/PilihBahasa";
 import { AturPro, TrenPro, useAdaPro } from "../../susunan/Pro";
 import { koma } from "../../susunan/alat/umum";
@@ -84,7 +84,7 @@ export function Pengaturan() {
   return (
     <>
       <Bagian judul={tx("pasang.tentang")}><Tentang /></Bagian>
-      <Bagian judul={tx("atur.bahasa")}><PilihBahasa kru /></Bagian>
+      <Bagian judul={tx("atur.bahasa")}><PilihBahasa kru />{BISA.server && <SuaraWindows />}</Bagian>
       <Bagian judul={tx("kunci.judul")}><KunciAI /></Bagian>
       {BISA.server && <Bagian judul={tx("pasang.radio")}><TombolSetir hidup={d === "hidup"} /><PengenalUcapan /></Bagian>}
       <Bagian judul={tx("pasang.game")}><CaraTelemetri /></Bagian>
